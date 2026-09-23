@@ -6,6 +6,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'app.dart';
 import 'core/assets/asset_registry.dart';
 import 'features/meta/player_state.dart';
+import 'features/vocab/vocab_state.dart';
 import 'games/games.dart';
 
 Future<void> main() async {
@@ -17,6 +18,7 @@ Future<void> main() async {
 
   await Hive.initFlutter();
   await Hive.openBox(kPlayerBox);
+  await Hive.openBox(kVocabBox);
   await AssetRegistry.init();
   registerBuiltInGames();
 

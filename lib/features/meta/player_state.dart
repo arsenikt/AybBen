@@ -302,6 +302,23 @@ class PlayerNotifier extends Notifier<PlayerState> {
     return RewardSummary(coins: coins, xp: xp, newMeme: meme, dailyCompleted: !wasDone && nowDone);
   }
 
+  /// A finished dictionary session: XP for the level and the weekly chart, and it keeps the streak alive.
+  void recordPractice(int xp) {
+    final s = _rollDaily(state);
+    final now = DateTime.now();
+    final today = DailyChallenge.dateKey(now);
+    final streak = s.lastActive == today ? s.streak : s.liveStreak(now) + 1;
+    _save(
+      s.copyWith(
+        xp: s.xp + xp,
+        streak: streak,
+        bestStreak: math.max(s.bestStreak, streak),
+        lastActive: today,
+        activity: {...s.activity, today: (s.activity[today] ?? 0) + xp},
+      ),
+    );
+  }
+
   void selectUnit(String unitId) {
     if (state.currentUnit != unitId) _save(state.copyWith(currentUnit: unitId));
   }

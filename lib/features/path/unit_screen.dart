@@ -15,6 +15,10 @@ import '../../course/lesson_generator.dart';
 import '../../data/armenian_alphabet.dart';
 import '../feed/feed_screen.dart';
 import '../meta/player_state.dart';
+import '../vocab/deck_screen.dart';
+import '../vocab/srs.dart';
+import '../vocab/vocab_state.dart';
+import '../vocab/vocab_widgets.dart';
 
 /// One topic: its lesson path, dictionary and cheat sheet.
 class UnitScreen extends ConsumerWidget {
@@ -62,7 +66,7 @@ class UnitScreen extends ConsumerWidget {
               body: TabBarView(
                 children: [
                   _LessonPath(unit: unit, player: player, onPlay: play),
-                  _Dictionary(unit: unit, learned: player.learnedItems(course)),
+                  _Dictionary(unit: unit),
                   _CheatSheet(unit: unit),
                 ],
               ),
@@ -374,38 +378,117 @@ class _ReviewNode extends StatelessWidget {
 // --- Dictionary ---------------------------------------------------------------
 
 class _Dictionary extends StatelessWidget {
-  const _Dictionary({required this.unit, required this.learned});
+  const _Dictionary({required this.unit});
 
   final CourseUnit unit;
-  final Set<String> learned;
 
   @override
   Widget build(BuildContext context) {
     final letters = unit.letters.map(letterByUpper).whereType<ArmLetter>().toList();
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
-      children: [
-        if (letters.isNotEmpty) ...[
-          const _Heading('Буквы'),
-          Wrap(spacing: 10, runSpacing: 10, children: [for (final l in letters) _LetterChip(letter: l)]),
-          const SizedBox(height: 18),
-        ],
-        if (unit.words.isNotEmpty) ...[
-          _Heading(letters.isEmpty ? 'Слова' : 'Слова для чтения'),
-          for (final w in unit.words) _WordRow(item: w, learned: learned.contains(w.hy)),
-        ],
+    void open(VocabItem w) => showWordSheet(context, w);
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+          sliver: SliverList.list(
+            children: [
+              if (unit.words.isNotEmpty || unit.phrases.isNotEmpty) ...[
+                _StudyWordsCard(unit: unit),
+                const SizedBox(height: 16),
+              ],
+              if (letters.isNotEmpty) ...[
+                const _Heading('Буквы'),
+                Wrap(spacing: 10, runSpacing: 10, children: [for (final l in letters) _LetterChip(letter: l)]),
+                const SizedBox(height: 18),
+              ],
+              if (unit.words.isNotEmpty) _Heading(letters.isEmpty ? 'Слова' : 'Слова для чтения'),
+            ],
+          ),
+        ),
+        if (unit.words.isNotEmpty)
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            sliver: SliverWordGrid(items: unit.words, onTap: open),
+          ),
         if (unit.phrases.isNotEmpty) ...[
-          const SizedBox(height: 18),
-          const _Heading('Фразы'),
-          for (final p in unit.phrases) _WordRow(item: p, learned: learned.contains(p.hy)),
+          const SliverPadding(
+            padding: EdgeInsets.fromLTRB(16, 18, 16, 0),
+            sliver: SliverToBoxAdapter(child: _Heading('Фразы')),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            sliver: SliverList.list(children: [for (final p in unit.phrases) _WordRow(item: p, onTap: () => open(p))]),
+          ),
         ],
         if (unit.sentences.isNotEmpty) ...[
-          const SizedBox(height: 18),
-          const _Heading('Примеры'),
-          for (final s in unit.sentences)
-            _WordRow(item: VocabItem.fromJson({...s, 'tr': s['tr'] ?? ''}), learned: false, showMark: false),
+          const SliverPadding(
+            padding: EdgeInsets.fromLTRB(16, 18, 16, 0),
+            sliver: SliverToBoxAdapter(child: _Heading('Примеры')),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            sliver: SliverList.list(
+              children: [
+                for (final s in unit.sentences)
+                  _WordRow(item: VocabItem.fromJson({...s, 'tr': s['tr'] ?? ''}), showMark: false),
+              ],
+            ),
+          ),
         ],
+        const SliverToBoxAdapter(child: SizedBox(height: 40)),
       ],
+    );
+  }
+}
+
+/// "Learn these words" — the topic as a spaced-repetition deck.
+class _StudyWordsCard extends ConsumerWidget {
+  const _StudyWordsCard({required this.unit});
+
+  final CourseUnit unit;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final deck = ref.watch(vocabLibraryProvider)?.deck(topicDeckId(unit), DateTime.now());
+    if (deck == null) return const SizedBox.shrink();
+    final stats = DeckStats(deck, ref.watch(vocabProvider), DateTime.now());
+    return GestureDetector(
+      onTap: () => Navigator.of(context).push(fadeRoute(DeckScreen(deckId: deck.id))),
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(colors: [Color(0xFF2E7D55), Color(0xFF1F5A3E)]),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppColors.mint, width: 2),
+          boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 10, offset: Offset(0, 4))],
+        ),
+        child: Row(
+          children: [
+            ProgressRing(
+              value: stats.mastery,
+              size: 60,
+              color: AppColors.gold,
+              child: const ArtIcon('ico_k_learn', size: 38, fallback: '🃏'),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Учить слова темы', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+                  Text(
+                    stats.due > 0
+                        ? 'К повторению: ${stats.due} · выучено ${stats.learned}/${stats.total}'
+                        : 'Карточки, тесты, сборка слов · выучено ${stats.learned}/${stats.total}',
+                    style: const TextStyle(fontSize: 13, color: AppColors.tuffLight),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right_rounded, size: 30),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -451,46 +534,46 @@ class _LetterChip extends StatelessWidget {
   }
 }
 
-class _WordRow extends StatelessWidget {
-  const _WordRow({required this.item, required this.learned, this.showMark = true});
+class _WordRow extends ConsumerWidget {
+  const _WordRow({required this.item, this.showMark = true, this.onTap});
 
   final VocabItem item;
-  final bool learned;
   final bool showMark;
+  final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: .06),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: learned ? AppColors.mint.withValues(alpha: .5) : Colors.white12),
-      ),
-      child: Row(
-        children: [
-          if (item.emoji != null) ...[WordIcon(item.emoji!, size: 40), const SizedBox(width: 12)],
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(item.hy, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
-                if (item.tr.isNotEmpty)
-                  Text(
-                    item.tr,
-                    style: const TextStyle(fontSize: 13, fontStyle: FontStyle.italic, color: AppColors.tuffLight),
-                  ),
-                Text(item.ru, style: const TextStyle(fontSize: 15, color: AppColors.apricotLight)),
-              ],
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = showMark ? ref.watch(vocabProvider.select((s) => s.cards[item.hy])) : null;
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: .06),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: p != null ? strengthColor(p.strength).withValues(alpha: .6) : Colors.white12),
+        ),
+        child: Row(
+          children: [
+            if (item.emoji != null) ...[WordIcon(item.emoji!, size: 56), const SizedBox(width: 12)],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(item.hy, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
+                  if (item.tr.isNotEmpty)
+                    Text(
+                      item.tr,
+                      style: const TextStyle(fontSize: 13, fontStyle: FontStyle.italic, color: AppColors.tuffLight),
+                    ),
+                  Text(item.ru, style: const TextStyle(fontSize: 15, color: AppColors.apricotLight)),
+                ],
+              ),
             ),
-          ),
-          if (showMark)
-            Icon(
-              learned ? Icons.check_circle_rounded : Icons.circle_outlined,
-              color: learned ? AppColors.mint : Colors.white24,
-            ),
-        ],
+            if (showMark) StrengthMeter(strength: p?.strength ?? Strength.fresh),
+          ],
+        ),
       ),
     );
   }

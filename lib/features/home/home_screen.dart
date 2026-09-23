@@ -20,6 +20,8 @@ import '../meta/player_state.dart';
 import '../path/path_screen.dart';
 import '../path/unit_screen.dart';
 import '../progress/progress_screen.dart';
+import '../vocab/vocab_hub_screen.dart';
+import '../vocab/vocab_state.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -29,6 +31,11 @@ class HomeScreen extends ConsumerWidget {
     final player = ref.watch(playerProvider);
     final course = ref.watch(courseProvider).valueOrNull;
     final unit = course == null ? null : player.currentUnitIn(course);
+    // Words from each passed lesson join the dictionary's spaced review.
+    ref.listen(playerProvider.select((p) => p.completedLessons), (_, _) {
+      final c = ref.read(courseProvider).valueOrNull;
+      if (c != null) ref.read(vocabProvider.notifier).importLearned(ref.read(playerProvider).learnedItems(c));
+    });
 
     return Scaffold(
       body: Stack(
@@ -89,6 +96,8 @@ class HomeScreen extends ConsumerWidget {
                     onTap: () => Navigator.of(context).push(fadeRoute(const FeedScreen())),
                   ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(end: 1.03, duration: 900.ms),
                   const SizedBox(height: 14),
+                  const _VocabButton(),
+                  const SizedBox(height: 10),
                   Row(
                     children: [
                       Expanded(
@@ -436,6 +445,47 @@ class _RoundIcon extends StatelessWidget {
         onTap: onTap,
         child: Padding(padding: const EdgeInsets.all(10), child: Icon(icon, color: AppColors.cream)),
       ),
+    );
+  }
+}
+
+/// "Словарь" with a badge of words due for review.
+class _VocabButton extends ConsumerWidget {
+  const _VocabButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final now = DateTime.now();
+    final due = ref.watch(vocabProvider.select((s) => s.cards.values.where((p) => p.isDue(now)).length));
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        JuicyButton(
+          label: 'Словарь',
+          icon: Icons.menu_book_rounded,
+          gradient: const LinearGradient(colors: [Color(0xFF7BE0A8), Color(0xFF1F9A5A)]),
+          shadow: const Color(0xFF14613A),
+          textColor: Colors.white,
+          fontSize: 16,
+          height: 50,
+          expand: true,
+          onTap: () => Navigator.of(context).push(fadeRoute(const VocabHubScreen())),
+        ),
+        if (due > 0)
+          Positioned(
+            right: -4,
+            top: -8,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+              decoration: BoxDecoration(
+                color: AppColors.pomegranate,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.white, width: 2),
+              ),
+              child: Text('$due', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 12)),
+            ),
+          ),
+      ],
     );
   }
 }

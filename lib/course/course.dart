@@ -32,6 +32,8 @@ enum Skill {
 }
 
 class VocabItem {
+  const VocabItem({required this.hy, this.tr = '', required this.ru, this.emoji});
+
   VocabItem.fromJson(Map<String, dynamic> j)
     : hy = j['hy'] as String,
       tr = j['tr'] as String? ?? '',
