@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "levels": [
+    {
+      "id": "battle_1",
+      "type": "word_battle",
+      "topic": "История: Оборона",
+      "title": "Битва Азбуки",
+      "subtitle": "Defend Tigranakert",
+      "howTo": "Собирай слово тапами по буквам — каждое слово сбивает врага.",
+      "background": "bg_battle",
+      "palette": "sunset",
+      "host": "char_tigran",
+      "hostName": "Тигран Великий",
+      "hostEmoji": "👑",
+      "enemy": "char_legionary",
+      "enemyEmoji": "🪖",
+      "timeLimit": 25,
+      "reward": 40,
+      "fortressHp": 3,
+      "enemyTime": 7,
+      "hint": true,
+      "gridSize": 12,
+      "words": [
+        {
+          "hy": "սուր",
+          "tr": "sur",
+          "ru": "меч"
+        },
+        {
+          "hy": "նետ",
+          "tr": "net",
+          "ru": "стрела"
+        },
+        {
+          "hy": "պատ",
+          "tr": "pat",
+          "ru": "стена"
+        },
+        {
+          "hy": "բերդ",
+          "tr": "berd",
+          "ru": "крепость"
+        }
+      ],
+      "funFact": "Тигран II Великий построил столицу Тигранакерт, а его держава простиралась от Каспийского до Средиземного моря."
+    },
+    {
+      "id": "feast_1",
+      "type": "yerevan_reaction",
+      "topic": "Современная жизнь: Застолье",
+      "title": "Застолье",
+      "subtitle": "Modern Life: Feast",
+      "howTo": "Выбирай правильную реакцию, лови угощения и жми кнопку, когда она загорится!",
+      "background": "bg_feast",
+      "palette": "night",
+      "host": "char_tamada",
+      "hostName": "Тамада Ашот",
+      "hostEmoji": "🥂",
+      "timeLimit": 15,
+      "reward": 35,
+      "beats": [
+        {
+          "kind": "choice",
+          "prompt": "Тамада поднимает тост за тебя. Твой ответ?",
+          "options": [
+            {
+              "text": "Կենացդ!",
+              "sub": "Kenatsd! — За тебя!",
+              "ok": true
+            },
+            {
+              "text": "Բարի գիշեր",
+              "sub": "Bari gisher — Спокойной ночи"
+            },
+            {
+              "text": "Ցտեսություն",
+              "sub": "Tstesutyun — До свидания"
+            }
+          ]
+        },
+        {
+          "kind": "pop",
+          "prompt": "Лови угощения! Телефон за столом — нельзя 📵",
+          "count": 7,
+          "window": 1.1,
+          "items": [
+            {
+              "icon": "apricot",
+              "emoji": "🍑"
+            },
+            {
+              "icon": "grapes",
+              "emoji": "🍇"
+            },
+            {
+              "icon": "lavash",
+              "emoji": "🫓"
+            },
+            {
+              "icon": "khorovats",
+              "emoji": "🍢"
+            },
+            {
+              "icon": "phone",
+              "emoji": "📱",
+              "bad": true
+            }
+          ]
+        },
+        {
+          "kind": "qte",
+          "prompt": "Тамада: «До дна!» Жми, когда кнопка загорится!",
+          "word": "Խմենք!",
+          "translit": "Khmenk! — Выпьем!",
+          "window": 0.9
+        }
+      ],
+      "funFact": "На армянском застолье тосты ведёт тамада, а «Կենացդ!» (kenatsd) значит «За тебя!»."
+    },
+    {
+      "id": "battle_2",
+      "type": "word_battle",
+      "topic": "История: Эребуни",
+      "title": "Оборона Эребуни",
+      "subtitle": "Defend Erebuni",
+      "howTo": "Собери слово по переводу, пока враг не дошёл до стены.",
+      "background": "bg_battle",
+      "palette": "morning",
+      "host": "char_tigran",
+      "hostName": "Страж крепости",
+      "hostEmoji": "🛡️",
+      "enemy": "char_legionary",
+      "enemyEmoji": "🪖",
+      "timeLimit": 25,
+      "reward": 45,
+      "fortressHp": 3,
+      "enemyTime": 6.5,
+      "hint": true,
+      "gridSize": 12,
+      "words": [
+        {
+          "hy": "սար",
+          "tr": "sar",
+          "ru": "гора"
+        },
+        {
+          "hy": "ձի",
+          "tr": "dzi",
+          "ru": "конь"
+        },
+        {
+          "hy": "վահան",
+          "tr": "vahan",
+          "ru": "щит"
+        },
+        {
+          "hy": "զորք",
+          "tr": "zork",
+          "ru": "войско"
+        }
+      ],
+      "funFact": "Крепость Эребуни основана в 782 г. до н.э. — Ереван старше Рима на 29 лет!"
+    },
+    {
+      "id": "street_1",
+      "type": "yerevan_reaction",
+      "topic": "Современный Ереван: Улица",
+      "title": "Северный проспект",
+      "subtitle": "Modern Yerevan",
+      "howTo": "Отвечай как местный, лови кофе и такси, не врезайся в ремонт дороги!",
+      "background": "bg_yerevan_street",
+      "palette": "morning",
+      "host": "char_aram",
+      "hostName": "Арам",
+      "hostEmoji": "😎",
+      "timeLimit": 16,
+      "reward": 35,
+      "beats": [
+        {
+          "kind": "choice",
+          "prompt": "Друг кричит тебе «Բարև, ախպեր!». Что это?",
+          "options": [
+            {
+              "text": "Привет, брат!",
+              "sub": "Barev, akhper!",
+              "ok": true
+            },
+            {
+              "text": "Пока, сестра!"
+            },
+            {
+              "text": "Где метро?"
+            }
+          ]
+        },
+        {
+          "kind": "pop",
+          "prompt": "Лови кофе и такси! 🚧 не трогай",
+          "count": 6,
+          "window": 1.0,
+          "items": [
+            {
+              "icon": "coffee",
+              "emoji": "☕"
+            },
+            {
+              "icon": "taxi",
+              "emoji": "🚕"
+            },
+            {
+              "icon": "apricot",
+              "emoji": "🍑"
+            },
+            {
+              "icon": "roadworks",
+              "emoji": "🚧",
+              "bad": true
+            }
+          ]
+        },
+        {
+          "kind": "qte",
+          "prompt": "Арам угостил кофе. Ответь тепло, когда кнопка вспыхнет!",
+          "word": "Ջա՜ն!",
+          "translit": "Jan! — Дорогой!",
+          "window": 0.9
+        },
+        {
+          "kind": "choice",
+          "prompt": "Как спросить «Как дела?»",
+          "options": [
+            {
+              "text": "Ո՞նց ես",
+              "sub": "Vonts es?",
+              "ok": true
+            },
+            {
+              "text": "Ո՞վ ես",
+              "sub": "Ov es? — Кто ты?"
+            },
+            {
+              "text": "Ո՞ւր ես",
+              "sub": "Ur es? — Где ты?"
+            }
+          ]
+        }
+      ],
+      "funFact": "«Ախպեր» (akhper, брат) — самое частое обращение на улицах Еревана."
+    },
+    {
+      "id": "battle_3",
+      "type": "word_battle",
+      "topic": "История: Арташат",
+      "title": "Битва Азбуки",
+      "subtitle": "Defend Artashat",
+      "howTo": "Длинные слова — мощные удары. Не ошибайся, враг быстрее!",
+      "background": "bg_battle",
+      "palette": "sunset",
+      "host": "char_tigran",
+      "hostName": "Тигран Великий",
+      "hostEmoji": "👑",
+      "enemy": "char_legionary",
+      "enemyEmoji": "🪖",
+      "timeLimit": 28,
+      "reward": 50,
+      "fortressHp": 3,
+      "enemyTime": 6,
+      "hint": false,
+      "gridSize": 12,
+      "words": [
+        {
+          "hy": "արքա",
+          "tr": "arka",
+          "ru": "царь"
+        },
+        {
+          "hy": "աղեղ",
+          "tr": "agheg",
+          "ru": "лук (оружие)"
+        },
+        {
+          "hy": "տուն",
+          "tr": "tun",
+          "ru": "дом"
+        },
+        {
+          "hy": "հաղթանակ",
+          "tr": "haghtanak",
+          "ru": "победа"
+        }
+      ],
+      "funFact": "Арташат называли «Армянским Карфагеном»: по легенде, место для города помог выбрать сам Ганнибал."
+    },
+    {
+      "id": "feast_2",
+      "type": "yerevan_reaction",
+      "topic": "Современная жизнь: У бабушки",
+      "title": "Ещё долмы?",
+      "subtitle": "Grandma's Table",
+      "howTo": "Бабушка не поверит, что ты наелся. Реагируй быстро!",
+      "background": "bg_feast",
+      "palette": "sunset",
+      "host": "char_tatik",
+      "hostName": "Татик",
+      "hostEmoji": "👵",
+      "timeLimit": 16,
+      "reward": 40,
+      "beats": [
+        {
+          "kind": "choice",
+          "prompt": "Бабушка: «Ещё долмы?» Вежливо поблагодари:",
+          "options": [
+            {
+              "text": "Շնորհակալություն",
+              "sub": "Shnorhakalutyun — Спасибо",
+              "ok": true
+            },
+            {
+              "text": "Ոչինչ",
+              "sub": "Vochinch — Ничего"
+            },
+            {
+              "text": "Շուտ արա",
+              "sub": "Shut ara — Давай быстрее"
+            }
+          ]
+        },
+        {
+          "kind": "qte",
+          "prompt": "Бабушка несёт ещё три тарелки!",
+          "word": "Վա՜յ!",
+          "translit": "Vay! — Ой!",
+          "window": 0.85
+        },
+        {
+          "kind": "pop",
+          "prompt": "Собери сладости со стола!",
+          "count": 6,
+          "window": 1.0,
+          "items": [
+            {
+              "icon": "gata",
+              "emoji": "🥐"
+            },
+            {
+              "icon": "apricot",
+              "emoji": "🍑"
+            },
+            {
+              "icon": "coffee",
+              "emoji": "☕"
+            },
+            {
+              "icon": "sweets",
+              "emoji": "🍬"
+            },
+            {
+              "icon": "phone",
+              "emoji": "📱",
+              "bad": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "prompt": "Ты доел. Бабушка: «Անուշ լինի!» Что это значит?",
+          "options": [
+            {
+              "text": "Приятного! На здоровье!",
+              "ok": true
+            },
+            {
+              "text": "Иди спать"
+            },
+            {
+              "text": "Ты опоздал"
+            }
+          ]
+        }
+      ],
+      "funFact": "Տատիկ (tatik) — бабушка. Её «Ещё долмы?» — не вопрос, а утверждение."
+    }
+  ]
+}

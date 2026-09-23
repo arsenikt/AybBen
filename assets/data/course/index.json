@@ -1,0 +1,12 @@
+{
+  "sections": [
+    "01_alphabet.json",
+    "02_basics.json",
+    "03_grammar1.json",
+    "08_culture.json",
+    "04_daily.json",
+    "05_city.json",
+    "06_modern.json",
+    "07_grammar2.json"
+  ]
+}
