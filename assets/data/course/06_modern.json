@@ -1,7 +1,9 @@
 {
   "id": "modern",
   "title": "Современная жизнь",
+  "title_en": "Modern life",
   "subtitle": "Смартфон, соцсети, доставка, банк, хобби, эмоции",
+  "subtitle_en": "Smartphone, social media, delivery, bank, hobbies, emotions",
   "emoji": "📱",
   "level": "A2",
   "unlockAt": 18,
@@ -9,282 +11,332 @@
   "background": "bg_yerevan_street",
   "host": "char_aram",
   "hostName": "Арам",
+  "hostName_en": "Aram",
   "hostEmoji": "😎",
   "units": [
     {
       "id": "phone",
       "title": "Смартфон и интернет",
+      "title_en": "Smartphone and internet",
       "subtitle": "Зарядка, вайфай, пароль",
+      "subtitle_en": "Charger, Wi-Fi, password",
       "emoji": "📱",
       "words": [
-        { "hy": "հեռախոս", "tr": "herrakhos", "ru": "телефон", "e": "📱" },
-        { "hy": "զանգ", "tr": "zang", "ru": "звонок", "e": "📞" },
-        { "hy": "զանգել", "tr": "zangel", "ru": "звонить", "e": "☎️" },
-        { "hy": "հաղորդագրություն", "tr": "haghordagrutyun", "ru": "сообщение", "e": "💬" },
-        { "hy": "լիցքավորիչ", "tr": "litskavorich", "ru": "зарядка", "e": "🔌" },
-        { "hy": "մարտկոց", "tr": "martkots", "ru": "батарея", "e": "🔋" },
-        { "hy": "ինտերնետ", "tr": "internet", "ru": "интернет", "e": "🌐" },
-        { "hy": "վայֆայ", "tr": "vayfay", "ru": "вайфай", "e": "📶" },
-        { "hy": "գաղտնաբառ", "tr": "gaghtnabarr", "ru": "пароль", "e": "🔑" },
-        { "hy": "հավելված", "tr": "havelvats", "ru": "приложение", "e": "📲" },
-        { "hy": "էկրան", "tr": "ekran", "ru": "экран", "e": "🖥️" },
-        { "hy": "լուսանկար", "tr": "lusankar", "ru": "фото", "e": "📷" },
-        { "hy": "ներբեռնել", "tr": "nerberrnel", "ru": "скачать", "e": "⬇️" },
-        { "hy": "համար", "tr": "hamar", "ru": "номер", "e": "#️⃣" },
-        { "hy": "ուղարկել", "tr": "ugharkel", "ru": "отправить", "e": "📤" }
+        { "hy": "հեռախոս", "tr": "herrakhos", "ru": "телефон", "en": "phone", "e": "📱" },
+        { "hy": "զանգ", "tr": "zang", "ru": "звонок", "en": "phone call", "e": "📞" },
+        { "hy": "զանգել", "tr": "zangel", "ru": "звонить", "en": "to call", "e": "☎️" },
+        { "hy": "հաղորդագրություն", "tr": "haghordagrutyun", "ru": "сообщение", "en": "message", "e": "💬" },
+        { "hy": "լիցքավորիչ", "tr": "litskavorich", "ru": "зарядка", "en": "charger", "e": "🔌" },
+        { "hy": "մարտկոց", "tr": "martkots", "ru": "батарея", "en": "battery", "e": "🔋" },
+        { "hy": "ինտերնետ", "tr": "internet", "ru": "интернет", "en": "internet", "e": "🌐" },
+        { "hy": "վայֆայ", "tr": "vayfay", "ru": "вайфай", "en": "Wi-Fi", "e": "📶" },
+        { "hy": "գաղտնաբառ", "tr": "gaghtnabarr", "ru": "пароль", "en": "password", "e": "🔑" },
+        { "hy": "հավելված", "tr": "havelvats", "ru": "приложение", "en": "app", "e": "📲" },
+        { "hy": "էկրան", "tr": "ekran", "ru": "экран", "en": "screen", "e": "🖥️" },
+        { "hy": "լուսանկար", "tr": "lusankar", "ru": "фото", "en": "photo", "e": "📷" },
+        { "hy": "ներբեռնել", "tr": "nerberrnel", "ru": "скачать", "en": "to download", "e": "⬇️" },
+        { "hy": "համար", "tr": "hamar", "ru": "номер", "en": "number", "e": "#️⃣" },
+        { "hy": "ուղարկել", "tr": "ugharkel", "ru": "отправить", "en": "to send", "e": "📤" }
       ],
       "phrases": [
-        { "hy": "Վայֆայի գաղտնաբառն ի՞նչ է", "tr": "Vayfayi gaghtnabarrn inch e?", "ru": "Какой пароль от вайфая?" },
-        { "hy": "Հեռախոսս նստել է", "tr": "Herrakhoss nstel e", "ru": "У меня сел телефон" },
-        { "hy": "Ես քեզ կզանգեմ", "tr": "Yes kez kzangem", "ru": "Я тебе позвоню" },
-        { "hy": "Գրիր ինձ", "tr": "Grir indz", "ru": "Напиши мне" },
-        { "hy": "Լիցքավորիչ ունե՞ս", "tr": "Litskavorich unes?", "ru": "Есть зарядка?" }
+        { "hy": "Վայֆայի գաղտնաբառն ի՞նչ է", "tr": "Vayfayi gaghtnabarrn inch e?", "ru": "Какой пароль от вайфая?", "en": "What's the Wi-Fi password?" },
+        { "hy": "Հեռախոսս նստել է", "tr": "Herrakhoss nstel e", "ru": "У меня сел телефон", "en": "My phone has died" },
+        { "hy": "Ես քեզ կզանգեմ", "tr": "Yes kez kzangem", "ru": "Я тебе позвоню", "en": "I'll call you" },
+        { "hy": "Գրիր ինձ", "tr": "Grir indz", "ru": "Напиши мне", "en": "Text me" },
+        { "hy": "Լիցքավորիչ ունե՞ս", "tr": "Litskavorich unes?", "ru": "Есть зарядка?", "en": "Do you have a charger?" }
       ],
       "sentences": [
-        { "hy": "Ինտերնետը չի աշխատում", "ru": "Интернет не работает" },
-        { "hy": "Ուղարկիր ինձ լուսանկարը", "ru": "Отправь мне фото" },
-        { "hy": "Ես քեզ կզանգեմ երեկոյան", "ru": "Я тебе позвоню вечером" },
-        { "hy": "Հեռախոսս նստել է", "ru": "У меня сел телефон" }
+        { "hy": "Ինտերնետը չի աշխատում", "ru": "Интернет не работает", "en": "The internet isn't working" },
+        { "hy": "Ուղարկիր ինձ լուսանկարը", "ru": "Отправь мне фото", "en": "Send me the photo" },
+        { "hy": "Ես քեզ կզանգեմ երեկոյան", "ru": "Я тебе позвоню вечером", "en": "I'll call you in the evening" },
+        { "hy": "Հեռախոսս նստել է", "ru": "У меня сел телефон", "en": "My phone has died" }
       ],
       "notes": [
         "Телефон «сел» — буквально тоже «сел»: հեռախոսս նստել է.",
         "Հեռախոս = հեռու (далеко) + խոս (говорить). Прямо как греческое «теле-фон»!",
         "Повелительное наклонение на «ты»: գրիր (пиши), ուղարկիր (отправь), զանգիր (позвони)."
+      ],
+      "notes_en": [
+        "A dead phone has literally “sat down” in Armenian: հեռախոսս նստել է.",
+        "Հեռախոս = հեռու (far) + խոս (speak). Just like the Greek “tele-phone”!",
+        "The informal imperative: գրիր (write), ուղարկիր (send), զանգիր (call)."
       ]
     },
     {
       "id": "social",
       "title": "Соцсети и мессенджеры",
+      "title_en": "Social media and messengers",
       "subtitle": "Лайки, сторис, голосовые",
+      "subtitle_en": "Likes, stories, voice notes",
       "emoji": "💬",
       "words": [
-        { "hy": "սոցցանց", "tr": "sotstsants", "ru": "соцсеть", "e": "🌐" },
-        { "hy": "լայք", "tr": "layk", "ru": "лайк", "e": "❤️" },
-        { "hy": "հետևորդ", "tr": "hetevord", "ru": "подписчик", "e": "👣" },
-        { "hy": "հետևել", "tr": "hetevel", "ru": "подписаться, следить", "e": "➕" },
-        { "hy": "մեկնաբանություն", "tr": "meknabanutyun", "ru": "комментарий", "e": "💭" },
-        { "hy": "կիսվել", "tr": "kisvel", "ru": "поделиться", "e": "🔁" },
-        { "hy": "սթորի", "tr": "stori", "ru": "сторис", "e": "⭕" },
-        { "hy": "տեսանյութ", "tr": "tesanyut", "ru": "видео", "e": "🎬" },
-        { "hy": "հղում", "tr": "hghum", "ru": "ссылка", "e": "🔗" },
-        { "hy": "խումբ", "tr": "khumb", "ru": "группа, чат", "e": "👥" },
-        { "hy": "ձայնային", "tr": "dzaynayin", "ru": "голосовое", "e": "🎙️" },
-        { "hy": "նորություն", "tr": "norutyun", "ru": "новость", "e": "📰" },
-        { "hy": "օնլայն", "tr": "onlayn", "ru": "онлайн", "e": "🟢" },
-        { "hy": "տեղադրել", "tr": "teghadrel", "ru": "выложить, опубликовать", "e": "📤" }
+        { "hy": "սոցցանց", "tr": "sotstsants", "ru": "соцсеть", "en": "social network", "e": "🌐" },
+        { "hy": "լայք", "tr": "layk", "ru": "лайк", "en": "like", "e": "❤️" },
+        { "hy": "հետևորդ", "tr": "hetevord", "ru": "подписчик", "en": "follower", "e": "👣" },
+        { "hy": "հետևել", "tr": "hetevel", "ru": "подписаться, следить", "en": "to follow", "e": "➕" },
+        { "hy": "մեկնաբանություն", "tr": "meknabanutyun", "ru": "комментарий", "en": "comment", "e": "💭" },
+        { "hy": "կիսվել", "tr": "kisvel", "ru": "поделиться", "en": "to share", "e": "🔁" },
+        { "hy": "սթորի", "tr": "stori", "ru": "сторис", "en": "story", "e": "⭕" },
+        { "hy": "տեսանյութ", "tr": "tesanyut", "ru": "видео", "en": "video", "e": "🎬" },
+        { "hy": "հղում", "tr": "hghum", "ru": "ссылка", "en": "link", "e": "🔗" },
+        { "hy": "խումբ", "tr": "khumb", "ru": "группа, чат", "en": "group chat", "e": "👥" },
+        { "hy": "ձայնային", "tr": "dzaynayin", "ru": "голосовое", "en": "voice message", "e": "🎙️" },
+        { "hy": "նորություն", "tr": "norutyun", "ru": "новость", "en": "news", "e": "📰" },
+        { "hy": "օնլայն", "tr": "onlayn", "ru": "онлайн", "en": "online", "e": "🟢" },
+        { "hy": "տեղադրել", "tr": "teghadrel", "ru": "выложить, опубликовать", "en": "to post, to publish", "e": "📤" }
       ],
       "phrases": [
-        { "hy": "Հետևիր ինձ Ինստագրամում", "tr": "Hetevir indz Instagramum", "ru": "Подпишись на меня в Инстаграме" },
-        { "hy": "Հղումը ուղարկիր", "tr": "Hghumy ugharkir", "ru": "Скинь ссылку" },
-        { "hy": "Ձայնային եմ ուղարկել", "tr": "Dzaynayin em ugharkel", "ru": "Я отправил голосовое" },
-        { "hy": "Ինձ ավելացրու խմբին", "tr": "Indz avelatsru khmbin", "ru": "Добавь меня в группу" }
+        { "hy": "Հետևիր ինձ Ինստագրամում", "tr": "Hetevir indz Instagramum", "ru": "Подпишись на меня в Инстаграме", "en": "Follow me on Instagram" },
+        { "hy": "Հղումը ուղարկիր", "tr": "Hghumy ugharkir", "ru": "Скинь ссылку", "en": "Send me the link" },
+        { "hy": "Ձայնային եմ ուղարկել", "tr": "Dzaynayin em ugharkel", "ru": "Я отправил голосовое", "en": "I sent a voice message" },
+        { "hy": "Ինձ ավելացրու խմբին", "tr": "Indz avelatsru khmbin", "ru": "Добавь меня в группу", "en": "Add me to the group" }
       ],
       "sentences": [
-        { "hy": "Նա նոր տեսանյութ է տեղադրել", "ru": "Он выложил новое видео" },
-        { "hy": "Ինձ ավելացրու խմբին", "ru": "Добавь меня в группу" },
-        { "hy": "Ես քո սթորին տեսա", "ru": "Я видел твою сторис" },
-        { "hy": "Այս նորությունը հետաքրքիր է", "ru": "Эта новость интересная" }
+        { "hy": "Նա նոր տեսանյութ է տեղադրել", "ru": "Он выложил новое видео", "en": "He posted a new video" },
+        { "hy": "Ինձ ավելացրու խմբին", "ru": "Добавь меня в группу", "en": "Add me to the group" },
+        { "hy": "Ես քո սթորին տեսա", "ru": "Я видел твою сторис", "en": "I saw your story" },
+        { "hy": "Այս նորությունը հետաքրքիր է", "ru": "Эта новость интересная", "en": "This news is interesting" }
       ],
       "notes": [
         "Молодёжная речь полна англицизмов: լայք, սթորի, օնլայն. Из них даже делают глаголы: լայքել — лайкнуть.",
         "Прошедшее «видел»: տեսա. Так же: գրեցի (написал), ուղարկեցի (отправил).",
         "В Армении популярны Instagram, Telegram, WhatsApp и Facebook."
+      ],
+      "notes_en": [
+        "Young people's speech is full of English loans: լայք, սթորի, օնլայն. They even become verbs: լայքել, to like.",
+        "The past tense “I saw” is տեսա. Likewise գրեցի (I wrote), ուղարկեցի (I sent).",
+        "Instagram, Telegram, WhatsApp and Facebook are popular in Armenia."
       ]
     },
     {
       "id": "apps",
       "title": "Такси и доставка",
+      "title_en": "Taxi and delivery",
       "subtitle": "Заказ, адрес, подъезд, курьер",
+      "subtitle_en": "Order, address, entrance, courier",
       "emoji": "🛵",
       "words": [
-        { "hy": "առաքում", "tr": "arrakum", "ru": "доставка", "e": "🛵" },
-        { "hy": "պատվեր", "tr": "patver", "ru": "заказ", "e": "📦" },
-        { "hy": "հասցե", "tr": "hastse", "ru": "адрес", "e": "📍" },
-        { "hy": "մուտք", "tr": "mutk", "ru": "подъезд, вход", "e": "🚪" },
-        { "hy": "հարկ", "tr": "hark", "ru": "этаж", "e": "🏢" },
-        { "hy": "սպասել", "tr": "spasel", "ru": "ждать", "e": "⏳" },
-        { "hy": "ուշանալ", "tr": "ushanal", "ru": "опаздывать", "e": "🐌" },
-        { "hy": "չեղարկել", "tr": "chegharkel", "ru": "отменить", "e": "❌" },
-        { "hy": "վարորդ", "tr": "varord", "ru": "водитель", "e": "🚕" },
-        { "hy": "կուրիեր", "tr": "kurier", "ru": "курьер", "e": "🏃" },
-        { "hy": "գնահատական", "tr": "gnahatakan", "ru": "оценка", "e": "⭐" },
-        { "hy": "պրոմոկոդ", "tr": "promokod", "ru": "промокод", "e": "🎟️" },
-        { "hy": "կանչել", "tr": "kanchel", "ru": "вызвать", "e": "📲" },
-        { "hy": "առցանց", "tr": "arrtsants", "ru": "онлайн (оплата)", "e": "💻" }
+        { "hy": "առաքում", "tr": "arrakum", "ru": "доставка", "en": "delivery", "e": "🛵" },
+        { "hy": "պատվեր", "tr": "patver", "ru": "заказ", "en": "order", "e": "📦" },
+        { "hy": "հասցե", "tr": "hastse", "ru": "адрес", "en": "address", "e": "📍" },
+        { "hy": "մուտք", "tr": "mutk", "ru": "подъезд, вход", "en": "entrance", "e": "🚪" },
+        { "hy": "հարկ", "tr": "hark", "ru": "этаж", "en": "floor", "e": "🏢" },
+        { "hy": "սպասել", "tr": "spasel", "ru": "ждать", "en": "to wait", "e": "⏳" },
+        { "hy": "ուշանալ", "tr": "ushanal", "ru": "опаздывать", "en": "to be late", "e": "🐌" },
+        { "hy": "չեղարկել", "tr": "chegharkel", "ru": "отменить", "en": "to cancel", "e": "❌" },
+        { "hy": "վարորդ", "tr": "varord", "ru": "водитель", "en": "driver", "e": "🚕" },
+        { "hy": "կուրիեր", "tr": "kurier", "ru": "курьер", "en": "courier", "e": "🏃" },
+        { "hy": "գնահատական", "tr": "gnahatakan", "ru": "оценка", "en": "rating", "e": "⭐" },
+        { "hy": "պրոմոկոդ", "tr": "promokod", "ru": "промокод", "en": "promo code", "e": "🎟️" },
+        { "hy": "կանչել", "tr": "kanchel", "ru": "вызвать", "en": "to call, to summon", "e": "📲" },
+        { "hy": "առցանց", "tr": "arrtsants", "ru": "онлайн (оплата)", "en": "online (payment)", "e": "💻" }
       ],
       "phrases": [
-        { "hy": "Ես տաքսի եմ կանչել", "tr": "Yes taksi em kanchel", "ru": "Я вызвал такси" },
-        { "hy": "Վարորդը մոտենում է", "tr": "Varordy motenum e", "ru": "Водитель подъезжает" },
-        { "hy": "Պատվերս ուշանում է", "tr": "Patvers ushanum e", "ru": "Мой заказ опаздывает" },
-        { "hy": "Երկրորդ մուտք, չորրորդ հարկ", "tr": "Yerkrord mutk, chorrord hark", "ru": "Второй подъезд, четвёртый этаж" },
-        { "hy": "Կանխիկ կվճարեմ", "tr": "Kankhik kvcharem", "ru": "Оплачу наличными" }
+        { "hy": "Ես տաքսի եմ կանչել", "tr": "Yes taksi em kanchel", "ru": "Я вызвал такси", "en": "I've called a taxi" },
+        { "hy": "Վարորդը մոտենում է", "tr": "Varordy motenum e", "ru": "Водитель подъезжает", "en": "The driver is arriving" },
+        { "hy": "Պատվերս ուշանում է", "tr": "Patvers ushanum e", "ru": "Мой заказ опаздывает", "en": "My order is late" },
+        { "hy": "Երկրորդ մուտք, չորրորդ հարկ", "tr": "Yerkrord mutk, chorrord hark", "ru": "Второй подъезд, четвёртый этаж", "en": "Second entrance, fourth floor" },
+        { "hy": "Կանխիկ կվճարեմ", "tr": "Kankhik kvcharem", "ru": "Оплачу наличными", "en": "I'll pay in cash" }
       ],
       "sentences": [
-        { "hy": "Ես պիցցա եմ պատվիրել", "ru": "Я заказал пиццу" },
-        { "hy": "Կուրիերը դռան մոտ է", "ru": "Курьер у двери" },
-        { "hy": "Վարորդը հինգ րոպեից կգա", "ru": "Водитель приедет через пять минут" },
-        { "hy": "Խնդրում եմ, զանգեք հասնելիս", "ru": "Пожалуйста, позвоните, когда приедете" }
+        { "hy": "Ես պիցցա եմ պատվիրել", "ru": "Я заказал пиццу", "en": "I ordered a pizza" },
+        { "hy": "Կուրիերը դռան մոտ է", "ru": "Курьер у двери", "en": "The courier is at the door" },
+        { "hy": "Վարորդը հինգ րոպեից կգա", "ru": "Водитель приедет через пять минут", "en": "The driver will arrive in five minutes" },
+        { "hy": "Խնդրում եմ, զանգեք հասնելիս", "ru": "Пожалуйста, позвоните, когда приедете", "en": "Please call when you arrive" }
       ],
       "notes": [
         "Такси в Ереване почти всегда вызывают через приложения — это дёшево и удобно.",
         "Адрес диктуют так: улица, дом, подъезд (մուտք), этаж (հարկ), квартира (բնակարան).",
         "Порядковые числительные на -րորդ: երկրորդ (второй), երրորդ (третий), չորրորդ (четвёртый)."
+      ],
+      "notes_en": [
+        "In Yerevan taxis are almost always ordered through apps: cheap and convenient.",
+        "An address is given as: street, building, entrance (մուտք), floor (հարկ), flat (բնակարան).",
+        "Ordinal numbers end in -րորդ: երկրորդ (second), երրորդ (third), չորրորդ (fourth)."
       ]
     },
     {
       "id": "bank",
       "title": "Банк и оплата",
+      "title_en": "Bank and payments",
       "subtitle": "Банкомат, перевод, курс",
+      "subtitle_en": "ATM, transfer, exchange rate",
       "emoji": "🏦",
       "words": [
-        { "hy": "բանկ", "tr": "bank", "ru": "банк", "e": "🏦" },
-        { "hy": "բանկոմատ", "tr": "bankomat", "ru": "банкомат", "e": "🏧" },
-        { "hy": "հաշիվ", "tr": "hashiv", "ru": "счёт", "e": "🧾" },
-        { "hy": "փոխանցում", "tr": "pokhantsum", "ru": "перевод", "e": "💸" },
-        { "hy": "փոխարժեք", "tr": "pokharzhek", "ru": "курс валют", "e": "💱" },
-        { "hy": "դոլար", "tr": "dolar", "ru": "доллар", "e": "💵" },
-        { "hy": "ռուբլի", "tr": "rubli", "ru": "рубль", "e": "🪙" },
-        { "hy": "եվրո", "tr": "yevro", "ru": "евро", "e": "💶" },
-        { "hy": "վարկ", "tr": "vark", "ru": "кредит", "e": "📈" },
-        { "hy": "տոկոս", "tr": "tokos", "ru": "процент", "e": "％" },
-        { "hy": "գումար", "tr": "gumar", "ru": "сумма", "e": "💰" },
-        { "hy": "փոխանակել", "tr": "pokhanakel", "ru": "обменять", "e": "🔄" },
-        { "hy": "միջնորդավճար", "tr": "mijnordavchar", "ru": "комиссия", "e": "🧮" },
-        { "hy": "փոխանակման կետ", "tr": "pokhanakman ket", "ru": "обменник", "e": "🏪" }
+        { "hy": "բանկ", "tr": "bank", "ru": "банк", "en": "bank", "e": "🏦" },
+        { "hy": "բանկոմատ", "tr": "bankomat", "ru": "банкомат", "en": "ATM", "e": "🏧" },
+        { "hy": "հաշիվ", "tr": "hashiv", "ru": "счёт", "en": "account, bill", "e": "🧾" },
+        { "hy": "փոխանցում", "tr": "pokhantsum", "ru": "перевод", "en": "transfer", "e": "💸" },
+        { "hy": "փոխարժեք", "tr": "pokharzhek", "ru": "курс валют", "en": "exchange rate", "e": "💱" },
+        { "hy": "դոլար", "tr": "dolar", "ru": "доллар", "en": "dollar", "e": "💵" },
+        { "hy": "ռուբլի", "tr": "rubli", "ru": "рубль", "en": "rouble", "e": "🪙" },
+        { "hy": "եվրո", "tr": "yevro", "ru": "евро", "en": "euro", "e": "💶" },
+        { "hy": "վարկ", "tr": "vark", "ru": "кредит", "en": "loan", "e": "📈" },
+        { "hy": "տոկոս", "tr": "tokos", "ru": "процент", "en": "percent", "e": "％" },
+        { "hy": "գումար", "tr": "gumar", "ru": "сумма", "en": "amount", "e": "💰" },
+        { "hy": "փոխանակել", "tr": "pokhanakel", "ru": "обменять", "en": "to exchange", "e": "🔄" },
+        { "hy": "միջնորդավճար", "tr": "mijnordavchar", "ru": "комиссия", "en": "commission, fee", "e": "🧮" },
+        { "hy": "փոխանակման կետ", "tr": "pokhanakman ket", "ru": "обменник", "en": "currency exchange office", "e": "🏪" }
       ],
       "phrases": [
-        { "hy": "Որտե՞ղ կարող եմ փող փոխանակել", "tr": "Vortegh karogh em pogh pokhanakel?", "ru": "Где можно обменять деньги?" },
-        { "hy": "Ինչքա՞ն է դոլարի փոխարժեքը", "tr": "Inchkan e dolari pokharzheky?", "ru": "Какой курс доллара?" },
-        { "hy": "Բանկոմատը քարտս կուլ տվեց", "tr": "Bankomaty karts kul tvets", "ru": "Банкомат проглотил мою карту" },
-        { "hy": "Փոխանցիր ինձ", "tr": "Pokhantsir indz", "ru": "Переведи мне" }
+        { "hy": "Որտե՞ղ կարող եմ փող փոխանակել", "tr": "Vortegh karogh em pogh pokhanakel?", "ru": "Где можно обменять деньги?", "en": "Where can I exchange money?" },
+        { "hy": "Ինչքա՞ն է դոլարի փոխարժեքը", "tr": "Inchkan e dolari pokharzheky?", "ru": "Какой курс доллара?", "en": "What is the dollar rate?" },
+        { "hy": "Բանկոմատը քարտս կուլ տվեց", "tr": "Bankomaty karts kul tvets", "ru": "Банкомат проглотил мою карту", "en": "The ATM swallowed my card" },
+        { "hy": "Փոխանցիր ինձ", "tr": "Pokhantsir indz", "ru": "Переведи мне", "en": "Transfer it to me" }
       ],
       "sentences": [
-        { "hy": "Ես ուզում եմ դոլար փոխանակել", "ru": "Я хочу обменять доллары" },
-        { "hy": "Բանկոմատը չի աշխատում", "ru": "Банкомат не работает" },
-        { "hy": "Փողը փոխանցեցի", "ru": "Я перевёл деньги" },
-        { "hy": "Միջնորդավճար կա՞", "ru": "Есть комиссия?" }
+        { "hy": "Ես ուզում եմ դոլար փոխանակել", "ru": "Я хочу обменять доллары", "en": "I want to exchange dollars" },
+        { "hy": "Բանկոմատը չի աշխատում", "ru": "Банкомат не работает", "en": "The ATM isn't working" },
+        { "hy": "Փողը փոխանցեցի", "ru": "Я перевёл деньги", "en": "I transferred the money" },
+        { "hy": "Միջնորդավճար կա՞", "ru": "Есть комиссия?", "en": "Is there a fee?" }
       ],
       "notes": [
         "Обменники (փոխանակման կետ) в Ереване на каждом шагу; курс в городе обычно выгоднее, чем в аэропорту.",
         "Կուլ տալ — «проглотить». Банкомат, который «глотает» карту, — классика жанра.",
         "Родительный падеж на -ի: դոլար → դոլարի փոխարժեքը — курс доллара."
+      ],
+      "notes_en": [
+        "Exchange offices (փոխանակման կետ) are everywhere in Yerevan; rates in town are usually better than at the airport.",
+        "Կուլ տալ means “to swallow”. An ATM that “swallows” your card is a classic.",
+        "The genitive ends in -ի: դոլար → դոլարի փոխարժեքը, the dollar rate."
       ]
     },
     {
       "id": "sport",
       "title": "Спорт и хобби",
+      "title_en": "Sport and hobbies",
       "subtitle": "Зал, шахматы, танцы",
+      "subtitle_en": "Gym, chess, dancing",
       "emoji": "⚽",
       "words": [
-        { "hy": "մարզասրահ", "tr": "marzasrah", "ru": "спортзал", "e": "🏋️" },
-        { "hy": "ֆուտբոլ", "tr": "futbol", "ru": "футбол", "e": "⚽" },
-        { "hy": "շախմատ", "tr": "shakhmat", "ru": "шахматы", "e": "♟️" },
-        { "hy": "լողալ", "tr": "loghal", "ru": "плавать", "e": "🏊" },
-        { "hy": "վազել", "tr": "vazel", "ru": "бегать", "e": "🏃" },
-        { "hy": "պարել", "tr": "parel", "ru": "танцевать", "e": "💃" },
-        { "hy": "երգել", "tr": "yergel", "ru": "петь", "e": "🎤" },
-        { "hy": "նկարել", "tr": "nkarel", "ru": "рисовать", "e": "🎨" },
-        { "hy": "խաղալ", "tr": "khaghal", "ru": "играть", "e": "🎮" },
-        { "hy": "հոբբի", "tr": "hobbi", "ru": "хобби", "e": "🧩" },
-        { "hy": "մարզվել", "tr": "marzvel", "ru": "тренироваться", "e": "💪" },
-        { "hy": "թիմ", "tr": "tim", "ru": "команда", "e": "👕" },
-        { "hy": "հաղթել", "tr": "haghtel", "ru": "побеждать", "e": "🏆" },
-        { "hy": "զբոսնել", "tr": "zbosnel", "ru": "гулять", "e": "🚶" }
+        { "hy": "մարզասրահ", "tr": "marzasrah", "ru": "спортзал", "en": "gym", "e": "🏋️" },
+        { "hy": "ֆուտբոլ", "tr": "futbol", "ru": "футбол", "en": "football", "e": "⚽" },
+        { "hy": "շախմատ", "tr": "shakhmat", "ru": "шахматы", "en": "chess", "e": "♟️" },
+        { "hy": "լողալ", "tr": "loghal", "ru": "плавать", "en": "to swim", "e": "🏊" },
+        { "hy": "վազել", "tr": "vazel", "ru": "бегать", "en": "to run", "e": "🏃" },
+        { "hy": "պարել", "tr": "parel", "ru": "танцевать", "en": "to dance", "e": "💃" },
+        { "hy": "երգել", "tr": "yergel", "ru": "петь", "en": "to sing", "e": "🎤" },
+        { "hy": "նկարել", "tr": "nkarel", "ru": "рисовать", "en": "to draw", "e": "🎨" },
+        { "hy": "խաղալ", "tr": "khaghal", "ru": "играть", "en": "to play", "e": "🎮" },
+        { "hy": "հոբբի", "tr": "hobbi", "ru": "хобби", "en": "hobby", "e": "🧩" },
+        { "hy": "մարզվել", "tr": "marzvel", "ru": "тренироваться", "en": "to work out", "e": "💪" },
+        { "hy": "թիմ", "tr": "tim", "ru": "команда", "en": "team", "e": "👕" },
+        { "hy": "հաղթել", "tr": "haghtel", "ru": "побеждать", "en": "to win", "e": "🏆" },
+        { "hy": "զբոսնել", "tr": "zbosnel", "ru": "гулять", "en": "to go for a walk", "e": "🚶" }
       ],
       "phrases": [
-        { "hy": "Ազատ ժամանակ ի՞նչ ես անում", "tr": "Azat zhamanak inch es anum?", "ru": "Что делаешь в свободное время?" },
-        { "hy": "Ես սիրում եմ պարել", "tr": "Yes sirum em parel", "ru": "Я люблю танцевать" },
-        { "hy": "Գնանք մարզասրահ", "tr": "Gnank marzasrah", "ru": "Пошли в зал" },
-        { "hy": "Ո՞ր թիմին ես երկրպագում", "tr": "Vor timin es yerkrpagum?", "ru": "За какую команду болеешь?" }
+        { "hy": "Ազատ ժամանակ ի՞նչ ես անում", "tr": "Azat zhamanak inch es anum?", "ru": "Что делаешь в свободное время?", "en": "What do you do in your free time?" },
+        { "hy": "Ես սիրում եմ պարել", "tr": "Yes sirum em parel", "ru": "Я люблю танцевать", "en": "I love dancing" },
+        { "hy": "Գնանք մարզասրահ", "tr": "Gnank marzasrah", "ru": "Пошли в зал", "en": "Let's go to the gym" },
+        { "hy": "Ո՞ր թիմին ես երկրպագում", "tr": "Vor timin es yerkrpagum?", "ru": "За какую команду болеешь?", "en": "Which team do you support?" }
       ],
       "sentences": [
-        { "hy": "Ես ամեն օր վազում եմ", "ru": "Я бегаю каждый день" },
-        { "hy": "Մենք շաբաթ օրը ֆուտբոլ ենք խաղում", "ru": "Мы играем в футбол в субботу" },
-        { "hy": "Հայաստանում շախմատը դպրոցական առարկա է", "ru": "В Армении шахматы — школьный предмет" },
-        { "hy": "Նա լավ է պարում", "ru": "Она хорошо танцует" }
+        { "hy": "Ես ամեն օր վազում եմ", "ru": "Я бегаю каждый день", "en": "I run every day" },
+        { "hy": "Մենք շաբաթ օրը ֆուտբոլ ենք խաղում", "ru": "Мы играем в футбол в субботу", "en": "We play football on Saturday" },
+        { "hy": "Հայաստանում շախմատը դպրոցական առարկա է", "ru": "В Армении шахматы — школьный предмет", "en": "In Armenia chess is a school subject" },
+        { "hy": "Նա լավ է պարում", "ru": "Она хорошо танцует", "en": "She dances well" }
       ],
       "notes": [
         "Армения — первая страна, где шахматы стали обязательным предметом в школе (с 2011 года).",
         "Գնանք — «пойдём»: универсальное приглашение. Գնանք սուրճ խմենք — пойдём выпьем кофе.",
         "Սիրում եմ + инфинитив = «люблю делать»: սիրում եմ պարել, սիրում եմ լողալ."
+      ],
+      "notes_en": [
+        "Armenia was the first country to make chess a compulsory school subject (since 2011).",
+        "Գնանք means “let's go”, the universal invitation. Գնանք սուրճ խմենք: let's go for a coffee.",
+        "Սիրում եմ + infinitive means “I love doing”: սիրում եմ պարել, սիրում եմ լողալ."
       ]
     },
     {
       "id": "fun",
       "title": "Кино, музыка, сериалы",
+      "title_en": "Films, music, series",
       "subtitle": "Что посмотреть и куда сходить",
+      "subtitle_en": "What to watch and where to go",
       "emoji": "🎬",
       "words": [
-        { "hy": "ֆիլմ", "tr": "film", "ru": "фильм", "e": "🎬" },
-        { "hy": "սերիալ", "tr": "serial", "ru": "сериал", "e": "📺" },
-        { "hy": "կինոթատրոն", "tr": "kinotatron", "ru": "кинотеатр", "e": "🍿" },
-        { "hy": "երաժշտություն", "tr": "yerazhshtutyun", "ru": "музыка", "e": "🎵" },
-        { "hy": "երգ", "tr": "yerg", "ru": "песня", "e": "🎶" },
-        { "hy": "համերգ", "tr": "hamerg", "ru": "концерт", "e": "🎸" },
-        { "hy": "թատրոն", "tr": "tatron", "ru": "театр", "e": "🎭" },
-        { "hy": "խաղ", "tr": "khagh", "ru": "игра", "e": "🎮" },
-        { "hy": "ցուցահանդես", "tr": "tsutsahandes", "ru": "выставка", "e": "🖼️" },
-        { "hy": "դիտել", "tr": "ditel", "ru": "смотреть", "e": "👀" },
-        { "hy": "լսել", "tr": "lsel", "ru": "слушать", "e": "🎧" },
-        { "hy": "հետաքրքիր", "tr": "hetakrkir", "ru": "интересный", "e": "🤩" },
-        { "hy": "ձանձրալի", "tr": "dzandzrali", "ru": "скучный", "e": "😴" },
-        { "hy": "ծիծաղելի", "tr": "tsitsagheli", "ru": "смешной", "e": "😂" }
+        { "hy": "ֆիլմ", "tr": "film", "ru": "фильм", "en": "film", "e": "🎬" },
+        { "hy": "սերիալ", "tr": "serial", "ru": "сериал", "en": "TV series", "e": "📺" },
+        { "hy": "կինոթատրոն", "tr": "kinotatron", "ru": "кинотеатр", "en": "cinema", "e": "🍿" },
+        { "hy": "երաժշտություն", "tr": "yerazhshtutyun", "ru": "музыка", "en": "music", "e": "🎵" },
+        { "hy": "երգ", "tr": "yerg", "ru": "песня", "en": "song", "e": "🎶" },
+        { "hy": "համերգ", "tr": "hamerg", "ru": "концерт", "en": "concert", "e": "🎸" },
+        { "hy": "թատրոն", "tr": "tatron", "ru": "театр", "en": "theatre", "e": "🎭" },
+        { "hy": "խաղ", "tr": "khagh", "ru": "игра", "en": "game", "e": "🎮" },
+        { "hy": "ցուցահանդես", "tr": "tsutsahandes", "ru": "выставка", "en": "exhibition", "e": "🖼️" },
+        { "hy": "դիտել", "tr": "ditel", "ru": "смотреть", "en": "to watch", "e": "👀" },
+        { "hy": "լսել", "tr": "lsel", "ru": "слушать", "en": "to listen", "e": "🎧" },
+        { "hy": "հետաքրքիր", "tr": "hetakrkir", "ru": "интересный", "en": "interesting", "e": "🤩" },
+        { "hy": "ձանձրալի", "tr": "dzandzrali", "ru": "скучный", "en": "boring", "e": "😴" },
+        { "hy": "ծիծաղելի", "tr": "tsitsagheli", "ru": "смешной", "en": "funny", "e": "😂" }
       ],
       "phrases": [
-        { "hy": "Ի՞նչ ես դիտում", "tr": "Inch es ditum?", "ru": "Что смотришь?" },
-        { "hy": "Այս երգը շատ եմ սիրում", "tr": "Ays yergy shat em sirum", "ru": "Очень люблю эту песню" },
-        { "hy": "Գնա՞նք կինո", "tr": "Gnank kino?", "ru": "Пойдём в кино?" },
-        { "hy": "Սփոյլեր մի արա", "tr": "Spoyler mi ara", "ru": "Не спойлери" }
+        { "hy": "Ի՞նչ ես դիտում", "tr": "Inch es ditum?", "ru": "Что смотришь?", "en": "What are you watching?" },
+        { "hy": "Այս երգը շատ եմ սիրում", "tr": "Ays yergy shat em sirum", "ru": "Очень люблю эту песню", "en": "I really love this song" },
+        { "hy": "Գնա՞նք կինո", "tr": "Gnank kino?", "ru": "Пойдём в кино?", "en": "Shall we go to the cinema?" },
+        { "hy": "Սփոյլեր մի արա", "tr": "Spoyler mi ara", "ru": "Не спойлери", "en": "No spoilers" }
       ],
       "sentences": [
-        { "hy": "Այս սերիալը շատ հետաքրքիր է", "ru": "Этот сериал очень интересный" },
-        { "hy": "Երեկոյան համերգ ենք գնում", "ru": "Вечером идём на концерт" },
-        { "hy": "Ֆիլմը ձանձրալի էր", "ru": "Фильм был скучный" },
-        { "hy": "Ես հայկական երաժշտություն եմ լսում", "ru": "Я слушаю армянскую музыку" }
+        { "hy": "Այս սերիալը շատ հետաքրքիր է", "ru": "Этот сериал очень интересный", "en": "This series is very interesting" },
+        { "hy": "Երեկոյան համերգ ենք գնում", "ru": "Вечером идём на концерт", "en": "We're going to a concert tonight" },
+        { "hy": "Ֆիլմը ձանձրալի էր", "ru": "Фильм был скучный", "en": "The film was boring" },
+        { "hy": "Ես հայկական երաժշտություն եմ լսում", "ru": "Я слушаю армянскую музыку", "en": "I listen to Armenian music" }
       ],
       "notes": [
         "Запрет: մի + глагол: մի արա — не делай, մի գնա — не уходи, սփոյլեր մի արա — не спойлери.",
         "Էր = «был/была»: ֆիլմը ձանձրալի էր — фильм был скучный.",
         "Հայկական — «армянский» (о вещах): հայկական երաժշտություն, հայկական սուրճ."
+      ],
+      "notes_en": [
+        "Prohibitions are մի + verb: մի արա (don't do it), մի գնա (don't leave), սփոյլեր մի արա (don't spoil it).",
+        "Էր means “was”: ֆիլմը ձանձրալի էր, the film was boring.",
+        "Հայկական means “Armenian” for things: հայկական երաժշտություն, հայկական սուրճ."
       ]
     },
     {
       "id": "emotions",
       "title": "Эмоции и характер",
+      "title_en": "Emotions and character",
       "subtitle": "Радость, грусть и знаменитое «карот»",
+      "subtitle_en": "Joy, sadness and the famous “karot”",
       "emoji": "😊",
       "words": [
-        { "hy": "ուրախ", "tr": "urakh", "ru": "весёлый", "e": "😄" },
-        { "hy": "տխուր", "tr": "tkhur", "ru": "грустный", "e": "😢" },
-        { "hy": "բարկացած", "tr": "barkatsats", "ru": "злой, сердитый", "e": "😠" },
-        { "hy": "հոգնած", "tr": "hognats", "ru": "уставший", "e": "😩" },
-        { "hy": "զարմացած", "tr": "zarmatsats", "ru": "удивлённый", "e": "😮" },
-        { "hy": "վախեցած", "tr": "vakhetsats", "ru": "испуганный", "e": "😨" },
-        { "hy": "հանգիստ", "tr": "hangist", "ru": "спокойный", "e": "😌" },
-        { "hy": "սիրահարված", "tr": "siraharvats", "ru": "влюблённый", "e": "😍" },
-        { "hy": "բարի", "tr": "bari", "ru": "добрый", "e": "🤗" },
-        { "hy": "խելացի", "tr": "khelatsi", "ru": "умный", "e": "🧠" },
-        { "hy": "ծույլ", "tr": "tsuyl", "ru": "ленивый", "e": "🦥" },
-        { "hy": "ամաչկոտ", "tr": "amachkot", "ru": "стеснительный", "e": "😳" },
-        { "hy": "գեղեցիկ", "tr": "geghetsik", "ru": "красивый", "e": "✨" },
-        { "hy": "կարոտ", "tr": "karot", "ru": "тоска (по кому-то)", "e": "🥺" }
+        { "hy": "ուրախ", "tr": "urakh", "ru": "весёлый", "en": "cheerful", "e": "😄" },
+        { "hy": "տխուր", "tr": "tkhur", "ru": "грустный", "en": "sad", "e": "😢" },
+        { "hy": "բարկացած", "tr": "barkatsats", "ru": "злой, сердитый", "en": "angry", "e": "😠" },
+        { "hy": "հոգնած", "tr": "hognats", "ru": "уставший", "en": "tired", "e": "😩" },
+        { "hy": "զարմացած", "tr": "zarmatsats", "ru": "удивлённый", "en": "surprised", "e": "😮" },
+        { "hy": "վախեցած", "tr": "vakhetsats", "ru": "испуганный", "en": "scared", "e": "😨" },
+        { "hy": "հանգիստ", "tr": "hangist", "ru": "спокойный", "en": "calm", "e": "😌" },
+        { "hy": "սիրահարված", "tr": "siraharvats", "ru": "влюблённый", "en": "in love", "e": "😍" },
+        { "hy": "բարի", "tr": "bari", "ru": "добрый", "en": "kind", "e": "🤗" },
+        { "hy": "խելացի", "tr": "khelatsi", "ru": "умный", "en": "clever", "e": "🧠" },
+        { "hy": "ծույլ", "tr": "tsuyl", "ru": "ленивый", "en": "lazy", "e": "🦥" },
+        { "hy": "ամաչկոտ", "tr": "amachkot", "ru": "стеснительный", "en": "shy", "e": "😳" },
+        { "hy": "գեղեցիկ", "tr": "geghetsik", "ru": "красивый", "en": "beautiful", "e": "✨" },
+        { "hy": "կարոտ", "tr": "karot", "ru": "тоска (по кому-то)", "en": "longing (for someone)", "e": "🥺" }
       ],
       "phrases": [
-        { "hy": "Ինչո՞ւ ես տխուր", "tr": "Inchu es tkhur?", "ru": "Почему ты грустный?" },
-        { "hy": "Ամեն ինչ լավ կլինի", "tr": "Amen inch lav klini", "ru": "Всё будет хорошо" },
-        { "hy": "Կարոտել եմ քեզ", "tr": "Karotel em kez", "ru": "Я по тебе скучаю" },
-        { "hy": "Մի անհանգստացիր", "tr": "Mi anhangstatsir", "ru": "Не волнуйся" }
+        { "hy": "Ինչո՞ւ ես տխուր", "tr": "Inchu es tkhur?", "ru": "Почему ты грустный?", "en": "Why are you sad?" },
+        { "hy": "Ամեն ինչ լավ կլինի", "tr": "Amen inch lav klini", "ru": "Всё будет хорошо", "en": "Everything will be fine" },
+        { "hy": "Կարոտել եմ քեզ", "tr": "Karotel em kez", "ru": "Я по тебе скучаю", "en": "I miss you" },
+        { "hy": "Մի անհանգստացիր", "tr": "Mi anhangstatsir", "ru": "Не волнуйся", "en": "Don't worry" }
       ],
       "sentences": [
-        { "hy": "Ես այսօր շատ ուրախ եմ", "ru": "Я сегодня очень рад" },
-        { "hy": "Նա խելացի և բարի է", "ru": "Он умный и добрый" },
-        { "hy": "Ամեն ինչ լավ կլինի", "ru": "Всё будет хорошо" },
-        { "hy": "Կարոտել եմ քեզ", "ru": "Я по тебе скучаю" }
+        { "hy": "Ես այսօր շատ ուրախ եմ", "ru": "Я сегодня очень рад", "en": "I am very happy today" },
+        { "hy": "Նա խելացի և բարի է", "ru": "Он умный и добрый", "en": "He is clever and kind" },
+        { "hy": "Ամեն ինչ լավ կլինի", "ru": "Всё будет хорошо", "en": "Everything will be fine" },
+        { "hy": "Կարոտել եմ քեզ", "ru": "Я по тебе скучаю", "en": "I miss you" }
       ],
       "notes": [
         "Կարոտ — особое армянское слово: светлая тоска по человеку, дому, Родине. Կարոտել եմ — «я соскучился».",
         "Причастия на -ած описывают состояние: հոգնած (уставший), զարմացած (удивлённый).",
         "Ամեն ինչ = «всё»: ամեն ինչ լավ է — всё хорошо."
+      ],
+      "notes_en": [
+        "Կարոտ is a special Armenian word: a gentle longing for a person, home or homeland. Կարոտել եմ means “I miss you”.",
+        "Participles in -ած describe a state: հոգնած (tired), զարմացած (surprised).",
+        "Ամեն ինչ means “everything”: ամեն ինչ լավ է, everything is fine."
       ]
     }
   ]

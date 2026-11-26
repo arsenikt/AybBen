@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_theme.dart';
+
 /// Soft fade + zoom page transition used across the menus.
 Route<void> fadeRoute(Widget page) => PageRouteBuilder(
   transitionDuration: const Duration(milliseconds: 350),
@@ -45,7 +47,7 @@ class ProgressRing extends StatelessWidget {
                   strokeWidth: stroke,
                   strokeCap: StrokeCap.round,
                   color: color,
-                  backgroundColor: Colors.white.withValues(alpha: .15),
+                  backgroundColor: context.pal.track,
                 ),
           ),
           Center(child: child),

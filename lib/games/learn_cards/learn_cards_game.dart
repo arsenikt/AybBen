@@ -6,10 +6,13 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../../core/audio/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/art_icon.dart';
+import '../../core/widgets/glass.dart';
 import '../../core/widgets/juice.dart';
+import '../../core/widgets/speak_button.dart';
 import '../../engine/mini_game_controller.dart';
 import '../../engine/mini_game_level.dart';
 import '../../engine/mini_game_registry.dart';
+import '../../core/l10n/l10n.dart';
 
 // ---------------------------------------------------------------------------
 // Model
@@ -43,7 +46,7 @@ class LearnCardsLevel extends MiniGameLevel {
   LearnCardsLevel.fromJson(super.json)
     : cards = (json['cards'] as List).cast<Map<String, dynamic>>().map(StudyCard.fromJson).toList(),
       checkEvery = (json['checkEvery'] as num?)?.toInt() ?? 3,
-      checkPrompt = json['checkPrompt'] as String? ?? 'Что значит «%s»?',
+      checkPrompt = json['checkPrompt'] as String? ?? tr('Что значит «%s»?', 'What does “%s” mean?'),
       super.fromJson();
 
   @override
@@ -58,7 +61,7 @@ class LearnCardsLevel extends MiniGameLevel {
 
 final learnCardsDefinition = MiniGameDefinition<LearnCardsLevel>(
   type: 'learn_cards',
-  displayName: 'Новые слова',
+  name: const L('Новые слова', 'New words'),
   parse: LearnCardsLevel.fromJson,
   builder: (level, controller) => LearnCardsGame(level: level, controller: controller),
 );
@@ -179,7 +182,7 @@ class _LearnCardsGameState extends State<LearnCardsGame> {
                     key: ValueKey(_index),
                     child: switch (step) {
                       CardStep(:final card) when card.isNote => _NoteView(card: card),
-                      CardStep(:final card) => _WordView(card: card),
+                      CardStep(:final card) => _WordView(card: card, controller: _c),
                       CheckStep s => _CheckView(step: s, picked: _picked, onPick: (o) => _answer(s, o)),
                     },
                   ),
@@ -191,9 +194,9 @@ class _LearnCardsGameState extends State<LearnCardsGame> {
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: JuicyButton(
                     label: switch (step) {
-                      CardStep(:final card) when card.isNote => 'Понятно',
-                      _ when _index + 1 >= _steps.length => 'Готово',
-                      _ => 'Дальше',
+                      CardStep(:final card) when card.isNote => tr('Понятно', 'Got it'),
+                      _ when _index + 1 >= _steps.length => tr('Готово', 'Done'),
+                      _ => tr('Дальше', 'Next'),
                     },
                     icon: Icons.arrow_forward_rounded,
                     expand: true,
@@ -217,6 +220,7 @@ class _ProgressDots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
@@ -232,13 +236,18 @@ class _ProgressDots extends StatelessWidget {
                       value: v,
                       minHeight: 10,
                       color: AppColors.mint,
-                      backgroundColor: Colors.white24,
+                      backgroundColor: pal.glassStrong,
                     ),
               ),
             ),
           ),
           const SizedBox(width: 10),
-          Text('${current + 1}/$count', style: const TextStyle(fontWeight: FontWeight.w900, shadows: kTextShadow)),
+          Glass(
+            strong: true,
+            radius: 12,
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            child: Text('${current + 1}/$count', style: TextStyle(fontWeight: FontWeight.w900, color: pal.text)),
+          ),
         ],
       ),
     );
@@ -262,7 +271,7 @@ class _CardShell extends StatelessWidget {
           color: color,
           borderRadius: BorderRadius.circular(28),
           border: Border.all(color: AppColors.gold, width: 3),
-          boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 20, offset: Offset(0, 10))],
+          boxShadow: [BoxShadow(color: context.pal.shadow, blurRadius: 20, offset: const Offset(0, 10))],
         ),
         child: child,
       ),
@@ -271,50 +280,66 @@ class _CardShell extends StatelessWidget {
 }
 
 class _WordView extends StatelessWidget {
-  const _WordView({required this.card});
+  const _WordView({required this.card, required this.controller});
 
   final StudyCard card;
+  final MiniGameController controller;
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: SingleChildScrollView(
-        child: _CardShell(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (card.emoji != null)
-                WordIcon(
-                  card.emoji!,
-                  size: 96,
-                ).animate().scaleXY(begin: .4, end: 1, duration: 380.ms, curve: Curves.easeOutBack),
-              const SizedBox(height: 8),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  card.hy,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: card.hy.length > 14 ? 32 : 46,
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.plum,
-                    height: 1.1,
+    return SpeakOnShow(
+      text: card.hy,
+      listenable: controller,
+      ready: () => controller.isPlaying,
+      delay: const Duration(milliseconds: 300),
+      child: Center(
+        child: SingleChildScrollView(
+          child: _CardShell(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (card.emoji != null)
+                  WordIcon(
+                    card.emoji!,
+                    size: 96,
+                  ).animate().scaleXY(begin: .4, end: 1, duration: 380.ms, curve: Curves.easeOutBack),
+                const SizedBox(height: 8),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    card.hy,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: card.hy.length > 14 ? 32 : 46,
+                      fontWeight: FontWeight.w900,
+                      color: AppColors.plum,
+                      height: 1.1,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                card.tr,
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 19, fontStyle: FontStyle.italic, color: AppColors.dusk),
-              ),
-              const Padding(padding: EdgeInsets.symmetric(vertical: 14), child: Divider(color: AppColors.tuff)),
-              Text(
-                card.ru,
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.pomegranate),
-              ).animate().fadeIn(delay: 250.ms, duration: 300.ms),
-            ],
+                const SizedBox(height: 6),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        card.tr,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 19, fontStyle: FontStyle.italic, color: AppColors.dusk),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    SpeakButton(card.hy),
+                  ],
+                ),
+                const Padding(padding: EdgeInsets.symmetric(vertical: 14), child: Divider(color: AppColors.tuff)),
+                Text(
+                  card.ru,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.pomegranate),
+                ).animate().fadeIn(delay: 250.ms, duration: 300.ms),
+              ],
+            ),
           ),
         ),
       ),
@@ -343,7 +368,7 @@ class _NoteView extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      card.title ?? 'Правило',
+                      card.title ?? tr('Правило', 'Rule'),
                       style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.plum),
                     ),
                   ),
@@ -368,22 +393,31 @@ class _CheckView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Text(
-            'Проверка!',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.apricotLight),
+          Glass(
+            strong: true,
+            radius: 22,
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
+            child: Column(
+              children: [
+                Text(tr('Проверка!', 'Quick check!'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: pal.accentWarm)),
+                const SizedBox(height: 2),
+                Text(
+                  step.prompt,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: pal.text),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 6),
-          Text(
-            step.prompt,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900, shadows: kTextShadow),
-          ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 10),
+          SpeakButton(step.target.hy),
+          const SizedBox(height: 14),
           for (final o in step.options)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -418,10 +452,11 @@ class _Option extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (bg, fg) = switch (state) {
-      true => (AppColors.mint, Colors.white),
+      true => (AppColors.mintDeep, Colors.white),
       false => (AppColors.danger, Colors.white),
-      null => (AppColors.cream, AppColors.plum),
+      null => (AppColors.cream, AppColors.ink),
     };
+    final pal = context.pal;
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
@@ -431,8 +466,14 @@ class _Option extends StatelessWidget {
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: Colors.white.withValues(alpha: .7), width: 2),
-          boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 8, offset: Offset(0, 4))],
+          border: Border.all(
+            color:
+                state != null || pal.isDark
+                    ? Colors.white.withValues(alpha: .75)
+                    : AppColors.goldDeep.withValues(alpha: .5),
+            width: 2,
+          ),
+          boxShadow: [BoxShadow(color: pal.shadow, blurRadius: 8, offset: const Offset(0, 4))],
         ),
         child: Text(
           text,

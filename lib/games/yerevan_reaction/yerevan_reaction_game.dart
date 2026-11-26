@@ -6,12 +6,16 @@ import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../core/assets/app_assets.dart';
 import '../../core/audio/sfx.dart';
+import '../../core/audio/voice.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/game_image.dart';
+import '../../core/widgets/glass.dart';
 import '../../core/widgets/juice.dart';
+import '../../core/widgets/speak_button.dart';
 import '../../engine/mini_game_controller.dart';
 import '../../engine/mini_game_level.dart';
 import '../../engine/mini_game_registry.dart';
+import '../../core/l10n/l10n.dart';
 
 // ---------------------------------------------------------------------------
 // Model: a level is a short sequence of "beats" of different kinds.
@@ -41,12 +45,42 @@ class ChoiceOption {
   final bool ok;
 }
 
+final _armenian = RegExp('[Ա-և]');
+final _quoted = RegExp('«([^»]+)»');
+
 class ChoiceBeat extends ReactionBeat {
   ChoiceBeat.fromJson(Map<String, dynamic> j)
     : options = (j['options'] as List).cast<Map<String, dynamic>>().map(ChoiceOption.fromJson).toList(),
+      listen = j['listen'] as bool? ?? false,
+      reveal = j['reveal'] as String?,
+      _say = j['say'] as String?,
+      _sayAfter = j['sayAfter'] as String?,
       super(j['prompt'] as String? ?? '');
 
   final List<ChoiceOption> options;
+
+  /// Listening task: the Armenian is only heard ([say]) and shown after the answer ([reveal]).
+  final bool listen;
+  final String? reveal;
+
+  final String? _say;
+  final String? _sayAfter;
+
+  /// Read aloud when the beat starts: explicit, else the first «Armenian» quote of the prompt.
+  String? get say {
+    if (_say != null) return _say;
+    for (final m in _quoted.allMatches(prompt)) {
+      if (_armenian.hasMatch(m.group(1)!)) return m.group(1);
+    }
+    return null;
+  }
+
+  /// Read aloud after the answer: explicit, else the right option when it is Armenian.
+  String? get sayAfter {
+    if (_sayAfter != null) return _sayAfter;
+    final right = options.where((o) => o.ok).firstOrNull;
+    return right != null && _armenian.hasMatch(right.text) ? right.text : null;
+  }
 }
 
 class PopItem {
@@ -101,7 +135,7 @@ class ReactionLevel extends MiniGameLevel {
 
 final yerevanReactionDefinition = MiniGameDefinition<ReactionLevel>(
   type: 'yerevan_reaction',
-  displayName: 'Современный Ереван',
+  name: const L('Современный Ереван', 'Modern Yerevan'),
   parse: ReactionLevel.fromJson,
   builder: (level, controller) => YerevanReactionGame(level: level, controller: controller),
 );
@@ -133,7 +167,7 @@ class _YerevanReactionGameState extends State<YerevanReactionGame> {
       if (acc >= widget.level.minAccuracy) {
         _c.win();
       } else {
-        _c.lose('Слишком мало реакций — ещё разок!');
+        _c.lose(tr('Слишком мало реакций — ещё разок!', 'Too few reactions, one more time!'));
       }
       return;
     }
@@ -145,7 +179,12 @@ class _YerevanReactionGameState extends State<YerevanReactionGame> {
     final beat = widget.level.beats[_beat];
     return Column(
       children: [
-        _SpeechBubble(level: widget.level, text: beat.prompt, key: ValueKey('bubble$_beat')),
+        _SpeechBubble(
+          level: widget.level,
+          text: beat.prompt,
+          say: beat is ChoiceBeat && !beat.listen ? beat.say : null,
+          key: ValueKey('bubble$_beat'),
+        ),
         const SizedBox(height: 8),
         _BeatDots(count: widget.level.beats.length, current: _beat),
         Expanded(
@@ -167,10 +206,13 @@ class _YerevanReactionGameState extends State<YerevanReactionGame> {
 }
 
 class _SpeechBubble extends StatelessWidget {
-  const _SpeechBubble({super.key, required this.level, required this.text});
+  const _SpeechBubble({super.key, required this.level, required this.text, this.say});
 
   final MiniGameLevel level;
   final String text;
+
+  /// Armenian from the prompt that can be heard.
+  final String? say;
 
   @override
   Widget build(BuildContext context) {
@@ -197,7 +239,8 @@ class _SpeechBubble extends StatelessWidget {
                   bottomRight: Radius.circular(18),
                   bottomLeft: Radius.circular(4),
                 ),
-                boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 10, offset: Offset(0, 4))],
+                border: context.pal.isDark ? null : Border.all(color: AppColors.goldDeep.withValues(alpha: .45)),
+                boxShadow: [BoxShadow(color: context.pal.shadow, blurRadius: 10, offset: const Offset(0, 4))],
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -207,11 +250,12 @@ class _SpeechBubble extends StatelessWidget {
                       level.hostName!,
                       style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.pomegranate),
                     ),
-                  Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.plum)),
+                  Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink)),
                 ],
               ),
             ),
           ),
+          if (say != null) ...[const SizedBox(width: 8), SpeakButton(say!, size: 46)],
         ],
       ),
     ).animate().fadeIn(duration: 200.ms).slideX(begin: -.08, end: 0);
@@ -236,7 +280,7 @@ class _BeatDots extends StatelessWidget {
             width: i == current ? 22 : 8,
             height: 8,
             decoration: BoxDecoration(
-              color: i <= current ? AppColors.gold : Colors.white30,
+              color: i <= current ? AppColors.gold : context.pal.glassStrong,
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -270,17 +314,37 @@ class _ChoiceViewState extends State<_ChoiceView> {
     } else {
       widget.controller.registerWrong(timePenalty: 1);
     }
+    final beat = widget.beat;
+    final after = beat.sayAfter ?? (beat.listen ? beat.say : null);
+    final voice = VoiceService.instance;
+    final speaks = after != null && voice.autoPlay && voice.has(after);
+    if (speaks) voice.speak(after);
     // Leave the right answer visible for a moment — that's the learning part.
-    Future.delayed(Duration(milliseconds: o.ok ? 450 : 900), widget.onDone);
+    // A spoken answer or a revealed listening task gets time to sink in.
+    final extra = speaks || (beat.listen && beat.reveal != null) ? 700 : 0;
+    Future.delayed(Duration(milliseconds: (o.ok ? 450 : 900) + extra), widget.onDone);
   }
 
   @override
   Widget build(BuildContext context) {
+    final beat = widget.beat;
+    final c = widget.controller;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
+          if (beat.listen) ...[
+            _ListenCard(beat: beat, controller: c, answered: _picked != null),
+            const Spacer(),
+          ] else if (beat.say != null)
+            SpeakOnShow(
+              text: beat.say,
+              listenable: c,
+              ready: () => c.isPlaying,
+              delay: const Duration(milliseconds: 250),
+              child: const SizedBox.shrink(),
+            ),
           for (var i = 0; i < _options.length; i++)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -303,6 +367,68 @@ class _ChoiceViewState extends State<_ChoiceView> {
   }
 }
 
+/// Listening task: a big speaker instead of the word; the text shows after the answer.
+class _ListenCard extends StatelessWidget {
+  const _ListenCard({required this.beat, required this.controller, required this.answered});
+
+  final ChoiceBeat beat;
+  final MiniGameController controller;
+  final bool answered;
+
+  @override
+  Widget build(BuildContext context) {
+    final say = beat.say ?? '';
+    final audible = VoiceService.instance.has(say);
+    final pal = context.pal;
+    return SpeakOnShow(
+      text: say,
+      listenable: controller,
+      ready: () => controller.isPlaying,
+      delay: const Duration(milliseconds: 300),
+      child: Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(top: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+        decoration: BoxDecoration(
+          color: pal.glassStrong,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: AppColors.goldDeep.withValues(alpha: .7), width: 2),
+        ),
+        child: Column(
+          children: [
+            if (audible)
+              SpeakButton(say, size: 96)
+            else
+              // No recording for this text: fall back to reading it.
+              Text(
+                say,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 34, fontWeight: FontWeight.w900, color: pal.text),
+              ),
+            const SizedBox(height: 10),
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 200),
+              child:
+                  answered && beat.reveal != null
+                      ? Text(
+                        beat.reveal!,
+                        key: const ValueKey('reveal'),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: pal.accent),
+                      )
+                      : Text(
+                        audible ? tr('Нажми, чтобы послушать ещё раз', 'Tap to listen again') : '',
+                        key: const ValueKey('hint'),
+                        style: TextStyle(color: pal.textMuted, fontWeight: FontWeight.w700),
+                      ),
+            ),
+          ],
+        ),
+      ),
+    ).animate().fadeIn(duration: 250.ms).scaleXY(begin: .9, end: 1);
+  }
+}
+
 enum _OptState { idle, right, wrong, dim }
 
 class _OptionTile extends StatelessWidget {
@@ -314,11 +440,12 @@ class _OptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     final (bg, fg) = switch (state) {
-      _OptState.right => (AppColors.mint, Colors.white),
+      _OptState.right => (AppColors.mintDeep, Colors.white),
       _OptState.wrong => (AppColors.danger, Colors.white),
-      _OptState.dim => (Colors.white.withValues(alpha: .35), AppColors.plum),
-      _OptState.idle => (AppColors.cream, AppColors.plum),
+      _OptState.dim => (AppColors.cream.withValues(alpha: .55), AppColors.ink.withValues(alpha: .7)),
+      _OptState.idle => (AppColors.cream, AppColors.ink),
     };
     return GestureDetector(
       onTap: onTap,
@@ -329,8 +456,14 @@ class _OptionTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: Colors.white.withValues(alpha: .7), width: 2),
-          boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 8, offset: Offset(0, 4))],
+          border: Border.all(
+            color:
+                state == _OptState.right || state == _OptState.wrong || pal.isDark
+                    ? Colors.white.withValues(alpha: .75)
+                    : AppColors.goldDeep.withValues(alpha: .5),
+            width: 2,
+          ),
+          boxShadow: [BoxShadow(color: pal.shadow, blurRadius: 8, offset: const Offset(0, 4))],
         ),
         child: Column(
           children: [
@@ -549,6 +682,7 @@ class _QteViewState extends State<_QteView> {
     if (_lit) {
       _c.registerCorrect(base: 25);
       _c.addBonus(50, '${widget.beat.word} +50');
+      VoiceService.instance.auto(widget.beat.word);
       _finish();
     } else {
       // Too early: penalty and re-arm (max twice so the beat always ends).
@@ -573,24 +707,31 @@ class _QteViewState extends State<_QteView> {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
+    final prompt = _lit ? tr('ЖМИ!', 'TAP!') : (_done ? '' : tr('Жди вспышки…', 'Wait for the flash…'));
     return Column(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
-        Text(
-          _lit ? 'ЖМИ!' : (_done ? '' : 'Жди вспышки…'),
-          style: TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.w900,
-            color: _lit ? AppColors.gold : Colors.white70,
-            shadows: kTextShadow,
+        Opacity(
+          opacity: prompt.isEmpty ? 0 : 1,
+          child: Glass(
+            strong: true,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: Text(
+              prompt.isEmpty ? ' ' : prompt,
+              style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: _lit ? pal.accent : pal.textMuted),
+            ),
           ),
         ),
         const SizedBox(height: 16),
         GestureDetector(onTapDown: (_) => _press(), child: _QteButton(word: widget.beat.word, lit: _lit)),
         const SizedBox(height: 10),
-        Text(
-          widget.beat.translit,
-          style: const TextStyle(fontSize: 16, color: AppColors.tuffLight, shadows: kTextShadow),
+        Glass(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+          child: Text(
+            widget.beat.translit,
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: pal.text),
+          ),
         ),
         const SizedBox(height: 36),
       ],

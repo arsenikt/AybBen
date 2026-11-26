@@ -1,7 +1,9 @@
 {
   "id": "culture",
   "title": "Культура и разговорный",
+  "title_en": "Culture and slang",
   "subtitle": "Застолье, сленг Еревана, праздники, история",
+  "subtitle_en": "The feast, Yerevan slang, holidays, history",
   "emoji": "🎭",
   "level": "A1–B1",
   "unlockAt": 6,
@@ -9,175 +11,209 @@
   "background": "bg_feast",
   "host": "char_tamada",
   "hostName": "Тамада Ашот",
+  "hostName_en": "Toastmaster Ashot",
   "hostEmoji": "🥂",
   "units": [
     {
       "id": "feast",
       "title": "Застолье",
+      "title_en": "The feast",
       "subtitle": "Тосты, долма и «Ձեռքդ դալար»",
+      "subtitle_en": "Toasts, dolma and “Ձեռքդ դալար”",
       "emoji": "🥂",
       "skill": "speaking",
       "scenes": ["feast_1", "feast_2"],
       "words": [
-        { "hy": "կենաց", "tr": "kenats", "ru": "тост", "e": "🥂" },
-        { "hy": "թամադա", "tr": "tamada", "ru": "тамада", "e": "🎙️" },
-        { "hy": "հյուր", "tr": "hyur", "ru": "гость", "e": "🧑‍🤝‍🧑" },
-        { "hy": "տանտեր", "tr": "tanter", "ru": "хозяин дома", "e": "🏡" },
-        { "hy": "դոլմա", "tr": "dolma", "ru": "долма", "e": "🍇" },
-        { "hy": "գաթա", "tr": "gata", "ru": "гата (сладкая выпечка)", "e": "🥐" },
-        { "hy": "ժենգյալով հաց", "tr": "zhengyalov hats", "ru": "жингялов хац (лепёшка с зеленью)", "e": "🫓" },
-        { "hy": "քյաբաբ", "tr": "kyabab", "ru": "люля-кебаб", "e": "🍢" },
-        { "hy": "օղի", "tr": "oghi", "ru": "водка (тутовая)", "e": "🍶" },
-        { "hy": "կոնյակ", "tr": "konyak", "ru": "коньяк", "e": "🥃" },
-        { "hy": "բաժակ", "tr": "bazhak", "ru": "бокал", "e": "🍷" },
-        { "hy": "սեղան", "tr": "seghan", "ru": "стол, застолье", "e": "🍽️" }
+        { "hy": "կենաց", "tr": "kenats", "ru": "тост", "en": "toast", "e": "🥂" },
+        { "hy": "թամադա", "tr": "tamada", "ru": "тамада", "en": "toastmaster (tamada)", "e": "🎙️" },
+        { "hy": "հյուր", "tr": "hyur", "ru": "гость", "en": "guest", "e": "🧑‍🤝‍🧑" },
+        { "hy": "տանտեր", "tr": "tanter", "ru": "хозяин дома", "en": "host (of the house)", "e": "🏡" },
+        { "hy": "դոլմա", "tr": "dolma", "ru": "долма", "en": "dolma", "e": "🍇" },
+        { "hy": "գաթա", "tr": "gata", "ru": "гата (сладкая выпечка)", "en": "gata (sweet pastry)", "e": "🥐" },
+        { "hy": "ժենգյալով հաց", "tr": "zhengyalov hats", "ru": "жингялов хац (лепёшка с зеленью)", "en": "zhingyalov hats (flatbread with herbs)", "e": "🫓" },
+        { "hy": "քյաբաբ", "tr": "kyabab", "ru": "люля-кебаб", "en": "kebab", "e": "🍢" },
+        { "hy": "օղի", "tr": "oghi", "ru": "водка (тутовая)", "en": "vodka (mulberry)", "e": "🍶" },
+        { "hy": "կոնյակ", "tr": "konyak", "ru": "коньяк", "en": "brandy", "e": "🥃" },
+        { "hy": "բաժակ", "tr": "bazhak", "ru": "бокал", "en": "glass", "e": "🍷" },
+        { "hy": "սեղան", "tr": "seghan", "ru": "стол, застолье", "en": "table, feast", "e": "🍽️" }
       ],
       "phrases": [
-        { "hy": "Կենացդ", "tr": "Kenatsd!", "ru": "За тебя!" },
-        { "hy": "Խմենք", "tr": "Khmenk!", "ru": "Выпьем!" },
-        { "hy": "Անուշ լինի", "tr": "Anush lini", "ru": "Приятного! / На здоровье!" },
-        { "hy": "Ձեռքդ դալար", "tr": "Dzerrkd dalar", "ru": "Золотые руки! (хозяйке за угощение)" },
-        { "hy": "Էլի՞ դոլմա", "tr": "Eli dolma?", "ru": "Ещё долмы?" },
-        { "hy": "Կուշտ եմ, մերսի", "tr": "Kusht em, mersi", "ru": "Я сыт, спасибо" }
+        { "hy": "Կենացդ", "tr": "Kenatsd!", "ru": "За тебя!", "en": "To you!" },
+        { "hy": "Խմենք", "tr": "Khmenk!", "ru": "Выпьем!", "en": "Let's drink!" },
+        { "hy": "Անուշ լինի", "tr": "Anush lini", "ru": "Приятного! / На здоровье!", "en": "Enjoy! / Cheers to your health!" },
+        { "hy": "Ձեռքդ դալար", "tr": "Dzerrkd dalar", "ru": "Золотые руки! (хозяйке за угощение)", "en": "Golden hands! (thanks to the cook)" },
+        { "hy": "Էլի՞ դոլմա", "tr": "Eli dolma?", "ru": "Ещё долмы?", "en": "More dolma?" },
+        { "hy": "Կուշտ եմ, մերսի", "tr": "Kusht em, mersi", "ru": "Я сыт, спасибо", "en": "I'm full, thanks" }
       ],
       "sentences": [
-        { "hy": "Բարձրացնենք այս բաժակը", "ru": "Поднимем этот бокал" },
-        { "hy": "Դոլման շատ համեղ է", "ru": "Долма очень вкусная" },
-        { "hy": "Ես արդեն կուշտ եմ", "ru": "Я уже сыт" },
-        { "hy": "Խմենք մեր ընկերության կենացը", "ru": "Выпьем за нашу дружбу" }
+        { "hy": "Բարձրացնենք այս բաժակը", "ru": "Поднимем этот бокал", "en": "Let's raise this glass" },
+        { "hy": "Դոլման շատ համեղ է", "ru": "Долма очень вкусная", "en": "The dolma is very tasty" },
+        { "hy": "Ես արդեն կուշտ եմ", "ru": "Я уже сыт", "en": "I am already full" },
+        { "hy": "Խմենք մեր ընկերության կենացը", "ru": "Выпьем за нашу дружбу", "en": "Let's drink to our friendship" }
       ],
       "notes": [
         "Ձեռքդ դալար — «пусть рука твоя будет свежей»: так благодарят хозяйку за вкусную еду.",
         "Тосты по очереди ведёт тамада. Пить без тоста не принято.",
         "Отказаться от добавки почти невозможно: «Կուշտ եմ» бабушка слышит как «положи ещё» 😉"
+      ],
+      "notes_en": [
+        "Ձեռքդ դալար, “may your hand stay fresh”, is how you thank the cook for tasty food.",
+        "The tamada leads the toasts in turn. Drinking without a toast is not done.",
+        "Refusing seconds is nearly impossible: to a grandma «Կուշտ եմ» sounds like “give me more” 😉"
       ]
     },
     {
       "id": "slang",
       "title": "Разговорный Ереван",
+      "title_en": "Yerevan slang",
       "subtitle": "Ախպեր, ջան, ապրես и другие",
+      "subtitle_en": "Akhper, jan, apres and friends",
       "emoji": "😎",
       "skill": "speaking",
       "host": "char_aram",
       "hostName": "Арам",
+      "hostName_en": "Aram",
       "hostEmoji": "😎",
       "background": "bg_yerevan_street",
       "palette": "morning",
       "words": [
-        { "hy": "ախպեր", "tr": "akhper", "ru": "брат (обращение)", "e": "🤜" },
-        { "hy": "ջան", "tr": "jan", "ru": "дорогой, милый", "e": "💛" },
-        { "hy": "ապրես", "tr": "apres", "ru": "молодец! (живи!)", "e": "👏" },
-        { "hy": "հա", "tr": "ha", "ru": "да", "e": "👌" },
-        { "hy": "չէ", "tr": "che", "ru": "нет", "e": "🙅" },
-        { "hy": "լավ", "tr": "lav", "ru": "хорошо, ладно", "e": "👍" },
-        { "hy": "էլի", "tr": "eli", "ru": "ну, же (частица)", "e": "🤷" },
-        { "hy": "ըհը", "tr": "yhy", "ru": "угу", "e": "🙂" },
-        { "hy": "վայ", "tr": "vay", "ru": "ой!", "e": "😱" },
-        { "hy": "դե", "tr": "de", "ru": "ну, давай", "e": "👉" },
-        { "hy": "մի հատ", "tr": "mi hat", "ru": "-ка (смягчает просьбу)", "e": "☝️" },
-        { "hy": "ցավդ տանեմ", "tr": "tsavd tanem", "ru": "дорогой мой (букв. «заберу твою боль»)", "e": "🥰" },
-        { "hy": "քեֆ", "tr": "kef", "ru": "кайф, веселье", "e": "🎉" },
-        { "hy": "ոնց որ", "tr": "vonts vor", "ru": "как будто", "e": "🤔" }
+        { "hy": "ախպեր", "tr": "akhper", "ru": "брат (обращение)", "en": "bro (form of address)", "e": "🤜" },
+        { "hy": "ջան", "tr": "jan", "ru": "дорогой, милый", "en": "dear, darling", "e": "💛" },
+        { "hy": "ապրես", "tr": "apres", "ru": "молодец! (живи!)", "en": "well done! (lit. “live!”)", "e": "👏" },
+        { "hy": "հա", "tr": "ha", "ru": "да", "en": "yeah", "e": "👌" },
+        { "hy": "չէ", "tr": "che", "ru": "нет", "en": "nope", "e": "🙅" },
+        { "hy": "լավ", "tr": "lav", "ru": "хорошо, ладно", "en": "good, okay", "e": "👍" },
+        { "hy": "էլի", "tr": "eli", "ru": "ну, же (частица)", "en": "come on, just (particle)", "e": "🤷" },
+        { "hy": "ըհը", "tr": "yhy", "ru": "угу", "en": "uh-huh", "e": "🙂" },
+        { "hy": "վայ", "tr": "vay", "ru": "ой!", "en": "oh!", "e": "😱" },
+        { "hy": "դե", "tr": "de", "ru": "ну, давай", "en": "well, come on", "e": "👉" },
+        { "hy": "մի հատ", "tr": "mi hat", "ru": "-ка (смягчает просьбу)", "en": "“just a sec” (softens a request)", "e": "☝️" },
+        { "hy": "ցավդ տանեմ", "tr": "tsavd tanem", "ru": "дорогой мой (букв. «заберу твою боль»)", "en": "my dear (lit. “I'll take your pain”)", "e": "🥰" },
+        { "hy": "քեֆ", "tr": "kef", "ru": "кайф, веселье", "en": "fun, good time (kef)", "e": "🎉" },
+        { "hy": "ոնց որ", "tr": "vonts vor", "ru": "как будто", "en": "as if, sort of", "e": "🤔" }
       ],
       "phrases": [
-        { "hy": "Ո՞նց ես, ախպեր", "tr": "Vonts es, akhper?", "ru": "Как ты, брат?" },
-        { "hy": "Ի՞նչ կա", "tr": "Inch ka?", "ru": "Что нового?" },
-        { "hy": "Ոչինչ, էլի", "tr": "Vochinch, eli", "ru": "Да ничего так" },
-        { "hy": "Դե լավ", "tr": "De lav", "ru": "Ну ладно" },
-        { "hy": "Մի հատ սպասի", "tr": "Mi hat spasi", "ru": "Подожди-ка" },
-        { "hy": "Ապրես, ջան", "tr": "Apres, jan", "ru": "Молодец, дорогой" },
-        { "hy": "Քեֆդ ո՞նց է", "tr": "Kefd vonts e?", "ru": "Как настроение?" }
+        { "hy": "Ո՞նց ես, ախպեր", "tr": "Vonts es, akhper?", "ru": "Как ты, брат?", "en": "How are you, bro?" },
+        { "hy": "Ի՞նչ կա", "tr": "Inch ka?", "ru": "Что нового?", "en": "What's new?" },
+        { "hy": "Ոչինչ, էլի", "tr": "Vochinch, eli", "ru": "Да ничего так", "en": "Oh, nothing much" },
+        { "hy": "Դե լավ", "tr": "De lav", "ru": "Ну ладно", "en": "All right then" },
+        { "hy": "Մի հատ սպասի", "tr": "Mi hat spasi", "ru": "Подожди-ка", "en": "Hang on a sec" },
+        { "hy": "Ապրես, ջան", "tr": "Apres, jan", "ru": "Молодец, дорогой", "en": "Well done, dear" },
+        { "hy": "Քեֆդ ո՞նց է", "tr": "Kefd vonts e?", "ru": "Как настроение?", "en": "How's your mood?" }
       ],
       "sentences": [
-        { "hy": "Ի՞նչ կա չկա", "ru": "Как жизнь? (что есть, чего нет)" },
-        { "hy": "Մի հատ զանգի ինձ", "ru": "Позвони-ка мне" },
-        { "hy": "Դե արի, գնանք", "ru": "Ну давай, пошли" },
-        { "hy": "Արամ ջան, ապրես", "ru": "Арам, дорогой, молодец" }
+        { "hy": "Ի՞նչ կա չկա", "ru": "Как жизнь? (что есть, чего нет)", "en": "How's life? (what is there, what isn't)" },
+        { "hy": "Մի հատ զանգի ինձ", "ru": "Позвони-ка мне", "en": "Give me a quick call" },
+        { "hy": "Դե արի, գնանք", "ru": "Ну давай, пошли", "en": "Come on, let's go" },
+        { "hy": "Արամ ջան, ապրես", "ru": "Арам, дорогой, молодец", "en": "Aram dear, well done" }
       ],
       "notes": [
         "Ջան добавляют к имени: Արամ ջան, մամա ջան. Это ласково, а не фамильярно.",
         "Մի հատ смягчает любую просьбу: մի հատ ասա — скажи-ка, մի հատ սպասի — подожди-ка.",
         "Ի՞նչ կա չկա — «что есть, чего нет» = как жизнь, что нового?",
         "В разговоре է часто звучит как ա: Քեֆդ ո՞նց ա — так говорят на улицах Еревана."
+      ],
+      "notes_en": [
+        "Ջան is added to names: Արամ ջան, մամա ջան. It is affectionate, not over-familiar.",
+        "Մի հատ softens any request: մի հատ ասա (tell me), մի հատ սպասի (hang on).",
+        "Ի՞նչ կա չկա, “what is there, what isn't”, means how's life, what's new?",
+        "In speech է often sounds like ա: Քեֆդ ո՞նց ա is how people talk in the streets of Yerevan."
       ]
     },
     {
       "id": "holidays",
       "title": "Праздники и традиции",
+      "title_en": "Holidays and traditions",
       "subtitle": "Новый год, Вардавар, свадьба",
+      "subtitle_en": "New Year, Vardavar, weddings",
       "emoji": "🎉",
       "skill": "speaking",
       "words": [
-        { "hy": "տոն", "tr": "ton", "ru": "праздник", "e": "🎉" },
-        { "hy": "Նոր տարի", "tr": "Nor tari", "ru": "Новый год", "e": "🎆" },
-        { "hy": "Սուրբ Ծնունդ", "tr": "Surb Tsnund", "ru": "Рождество (6 января)", "e": "⭐" },
-        { "hy": "Զատիկ", "tr": "Zatik", "ru": "Пасха", "e": "🥚" },
-        { "hy": "Վարդավառ", "tr": "Vardavarr", "ru": "Вардавар (праздник воды)", "e": "💦" },
-        { "hy": "Տրնդեզ", "tr": "Trndez", "ru": "Трндез (прыжки через костёр)", "e": "🔥" },
-        { "hy": "ծննդյան օր", "tr": "tsnndyan or", "ru": "день рождения", "e": "🎂" },
-        { "hy": "նվեր", "tr": "nver", "ru": "подарок", "e": "🎁" },
-        { "hy": "հարսանիք", "tr": "harsanik", "ru": "свадьба", "e": "💍" },
-        { "hy": "հարս", "tr": "hars", "ru": "невеста", "e": "👰" },
-        { "hy": "փեսա", "tr": "pesa", "ru": "жених", "e": "🤵" },
-        { "hy": "տոնածառ", "tr": "tonatsarr", "ru": "ёлка", "e": "🎄" },
-        { "hy": "ավանդույթ", "tr": "avanduyt", "ru": "традиция", "e": "🏺" }
+        { "hy": "տոն", "tr": "ton", "ru": "праздник", "en": "holiday", "e": "🎉" },
+        { "hy": "Նոր տարի", "tr": "Nor tari", "ru": "Новый год", "en": "New Year", "e": "🎆" },
+        { "hy": "Սուրբ Ծնունդ", "tr": "Surb Tsnund", "ru": "Рождество (6 января)", "en": "Christmas (6 January)", "e": "⭐" },
+        { "hy": "Զատիկ", "tr": "Zatik", "ru": "Пасха", "en": "Easter", "e": "🥚" },
+        { "hy": "Վարդավառ", "tr": "Vardavarr", "ru": "Вардавар (праздник воды)", "en": "Vardavar (water festival)", "e": "💦" },
+        { "hy": "Տրնդեզ", "tr": "Trndez", "ru": "Трндез (прыжки через костёр)", "en": "Trndez (jumping over bonfires)", "e": "🔥" },
+        { "hy": "ծննդյան օր", "tr": "tsnndyan or", "ru": "день рождения", "en": "birthday", "e": "🎂" },
+        { "hy": "նվեր", "tr": "nver", "ru": "подарок", "en": "gift", "e": "🎁" },
+        { "hy": "հարսանիք", "tr": "harsanik", "ru": "свадьба", "en": "wedding", "e": "💍" },
+        { "hy": "հարս", "tr": "hars", "ru": "невеста", "en": "bride", "e": "👰" },
+        { "hy": "փեսա", "tr": "pesa", "ru": "жених", "en": "groom", "e": "🤵" },
+        { "hy": "տոնածառ", "tr": "tonatsarr", "ru": "ёлка", "en": "New Year tree", "e": "🎄" },
+        { "hy": "ավանդույթ", "tr": "avanduyt", "ru": "традиция", "en": "tradition", "e": "🏺" }
       ],
       "phrases": [
-        { "hy": "Շնորհավոր Նոր տարի", "tr": "Shnorhavor Nor tari!", "ru": "С Новым годом!" },
-        { "hy": "Ծնունդդ շնորհավոր", "tr": "Tsnundd shnorhavor!", "ru": "С днём рождения!" },
-        { "hy": "Շնորհավոր", "tr": "Shnorhavor!", "ru": "Поздравляю!" },
-        { "hy": "Քրիստոս հարյավ ի մեռելոց", "tr": "Kristos haryav i merrelots", "ru": "Христос воскрес! (на Пасху)" },
-        { "hy": "Աչքդ լույս", "tr": "Achkd luys", "ru": "Поздравляю с радостью! (букв. «свет твоим глазам»)" }
+        { "hy": "Շնորհավոր Նոր տարի", "tr": "Shnorhavor Nor tari!", "ru": "С Новым годом!", "en": "Happy New Year!" },
+        { "hy": "Ծնունդդ շնորհավոր", "tr": "Tsnundd shnorhavor!", "ru": "С днём рождения!", "en": "Happy birthday!" },
+        { "hy": "Շնորհավոր", "tr": "Shnorhavor!", "ru": "Поздравляю!", "en": "Congratulations!" },
+        { "hy": "Քրիստոս հարյավ ի մեռելոց", "tr": "Kristos haryav i merrelots", "ru": "Христос воскрес! (на Пасху)", "en": "Christ is risen! (at Easter)" },
+        { "hy": "Աչքդ լույս", "tr": "Achkd luys", "ru": "Поздравляю с радостью! (букв. «свет твоим глазам»)", "en": "Congratulations on the good news! (lit. “light to your eyes”)" }
       ],
       "sentences": [
-        { "hy": "Շնորհավոր Նոր տարի", "ru": "С Новым годом!" },
-        { "hy": "Վարդավառին բոլորը ջուր են լցնում", "ru": "На Вардавар все обливаются водой" },
-        { "hy": "Ես քեզ նվեր եմ գնել", "ru": "Я купил тебе подарок" },
-        { "hy": "Հարսանիքը շաբաթ օրը կլինի", "ru": "Свадьба будет в субботу" }
+        { "hy": "Շնորհավոր Նոր տարի", "ru": "С Новым годом!", "en": "Happy New Year!" },
+        { "hy": "Վարդավառին բոլորը ջուր են լցնում", "ru": "На Вардавар все обливаются водой", "en": "On Vardavar everyone splashes each other with water" },
+        { "hy": "Ես քեզ նվեր եմ գնել", "ru": "Я купил тебе подарок", "en": "I bought you a gift" },
+        { "hy": "Հարսանիքը շաբաթ օրը կլինի", "ru": "Свадьба будет в субботу", "en": "The wedding will be on Saturday" }
       ],
       "notes": [
         "Армяне празднуют Рождество 6 января — вместе с Крещением.",
         "На Вардавар летом все обливают друг друга водой. Спрячь телефон 📵",
         "На Новый год ходят в гости ко всем родственникам, и везде — накрытый стол.",
         "Աչքդ լույս — «свет твоим глазам»: так поздравляют с рождением ребёнка, покупкой, хорошей новостью."
+      ],
+      "notes_en": [
+        "Armenians celebrate Christmas on 6 January, together with the Epiphany.",
+        "On Vardavar, in summer, everyone soaks everyone with water. Hide your phone 📵",
+        "At New Year people visit all their relatives, and every house has a laid table.",
+        "Աչքդ լույս, “light to your eyes”, congratulates someone on a new baby, a purchase or good news."
       ]
     },
     {
       "id": "history",
       "title": "Древняя Армения",
+      "title_en": "Ancient Armenia",
       "subtitle": "Цари, крепости и азбука Маштоца",
+      "subtitle_en": "Kings, fortresses and Mashtots' alphabet",
       "emoji": "🏰",
       "host": "char_tigran",
       "hostName": "Тигран Великий",
+      "hostName_en": "Tigran the Great",
       "hostEmoji": "👑",
       "background": "bg_battle",
       "scenes": ["battle_1", "battle_2", "battle_3"],
       "words": [
-        { "hy": "արքա", "tr": "arka", "ru": "царь", "e": "👑" },
-        { "hy": "թագավոր", "tr": "tagavor", "ru": "король", "e": "🤴" },
-        { "hy": "թագ", "tr": "tag", "ru": "корона", "e": "👑" },
-        { "hy": "բերդ", "tr": "berd", "ru": "крепость", "e": "🏰" },
-        { "hy": "պատ", "tr": "pat", "ru": "стена", "e": "🧱" },
-        { "hy": "սուր", "tr": "sur", "ru": "меч", "e": "🗡️" },
-        { "hy": "նետ", "tr": "net", "ru": "стрела", "e": "🏹" },
-        { "hy": "վահան", "tr": "vahan", "ru": "щит", "e": "🛡️" },
-        { "hy": "ձի", "tr": "dzi", "ru": "конь", "e": "🐎" },
-        { "hy": "զորք", "tr": "zork", "ru": "войско", "e": "⚔️" },
-        { "hy": "հաղթանակ", "tr": "haghtanak", "ru": "победа", "e": "🏆" },
-        { "hy": "պատմություն", "tr": "patmutyun", "ru": "история", "e": "📜" },
-        { "hy": "այբուբեն", "tr": "aybuben", "ru": "алфавит", "e": "🔤" },
-        { "hy": "մայրաքաղաք", "tr": "mayrakaghak", "ru": "столица", "e": "🏛️" }
+        { "hy": "արքա", "tr": "arka", "ru": "царь", "en": "king (arka)", "e": "👑" },
+        { "hy": "թագավոր", "tr": "tagavor", "ru": "король", "en": "king (tagavor)", "e": "🤴" },
+        { "hy": "թագ", "tr": "tag", "ru": "корона", "en": "crown", "e": "👑" },
+        { "hy": "բերդ", "tr": "berd", "ru": "крепость", "en": "fortress", "e": "🏰" },
+        { "hy": "պատ", "tr": "pat", "ru": "стена", "en": "wall", "e": "🧱" },
+        { "hy": "սուր", "tr": "sur", "ru": "меч", "en": "sword", "e": "🗡️" },
+        { "hy": "նետ", "tr": "net", "ru": "стрела", "en": "arrow", "e": "🏹" },
+        { "hy": "վահան", "tr": "vahan", "ru": "щит", "en": "shield", "e": "🛡️" },
+        { "hy": "ձի", "tr": "dzi", "ru": "конь", "en": "horse", "e": "🐎" },
+        { "hy": "զորք", "tr": "zork", "ru": "войско", "en": "army", "e": "⚔️" },
+        { "hy": "հաղթանակ", "tr": "haghtanak", "ru": "победа", "en": "victory", "e": "🏆" },
+        { "hy": "պատմություն", "tr": "patmutyun", "ru": "история", "en": "history", "e": "📜" },
+        { "hy": "այբուբեն", "tr": "aybuben", "ru": "алфавит", "en": "alphabet", "e": "🔤" },
+        { "hy": "մայրաքաղաք", "tr": "mayrakaghak", "ru": "столица", "en": "capital city", "e": "🏛️" }
       ],
       "sentences": [
-        { "hy": "Երևանը հին քաղաք է", "ru": "Ереван — древний город" },
-        { "hy": "Մաշտոցը ստեղծեց այբուբենը", "ru": "Маштоц создал алфавит" },
-        { "hy": "Բերդի պատը բարձր է", "ru": "Стена крепости высокая" }
+        { "hy": "Երևանը հին քաղաք է", "ru": "Ереван — древний город", "en": "Yerevan is an ancient city" },
+        { "hy": "Մաշտոցը ստեղծեց այբուբենը", "ru": "Маштоц создал алфавит", "en": "Mashtots created the alphabet" },
+        { "hy": "Բերդի պատը բարձր է", "ru": "Стена крепости высокая", "en": "The fortress wall is high" }
       ],
       "notes": [
         "Ереван основан в 782 году до н. э. как крепость Эребуни — он старше Рима на 29 лет.",
         "Тигран II Великий (I в. до н. э.) создал державу от Каспийского до Средиземного моря.",
         "В 301 году Армения первой в мире приняла христианство как государственную религию.",
         "В 405 году Месроп Маштоц создал армянский алфавит — с тех пор его почти не меняли."
+      ],
+      "notes_en": [
+        "Yerevan was founded in 782 BC as the fortress of Erebuni: it is 29 years older than Rome.",
+        "Tigran II the Great (1st century BC) built a realm from the Caspian to the Mediterranean.",
+        "In 301 Armenia became the first country in the world to adopt Christianity as its state religion.",
+        "In 405 Mesrop Mashtots created the Armenian alphabet, and it has hardly changed since."
       ]
     }
   ]

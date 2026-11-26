@@ -22,6 +22,8 @@ class GameImage extends StatelessWidget {
     this.icon,
     this.palette,
     this.shimmer = true,
+    this.alignment = Alignment.center,
+    this.cacheWidth,
   });
 
   final String? assetKey;
@@ -38,6 +40,11 @@ class GameImage extends StatelessWidget {
   /// Gradient name for background placeholders: sunset / dusk / morning / night.
   final String? palette;
   final bool shimmer;
+  final AlignmentGeometry alignment;
+
+  /// Decode width in physical pixels. A small one gives a soft, defocused backdrop for free
+  /// (and saves memory for thumbnails).
+  final int? cacheWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +54,9 @@ class GameImage extends StatelessWidget {
     return Image.asset(
       path,
       fit: fit,
+      alignment: alignment,
+      cacheWidth: cacheWidth,
+      filterQuality: cacheWidth != null ? FilterQuality.medium : FilterQuality.low,
       gaplessPlayback: true,
       frameBuilder: (context, child, frame, sync) {
         if (sync || frame != null) return child;

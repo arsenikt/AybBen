@@ -6,9 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/assets/app_assets.dart';
 import '../../core/assets/asset_registry.dart';
+import '../../core/audio/voice.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/art_icon.dart';
 import '../../core/widgets/game_image.dart';
+import '../../core/widgets/glass.dart';
 import '../../core/widgets/juice.dart';
 import '../../core/widgets/routes.dart';
 import '../../course/course.dart';
@@ -22,6 +24,7 @@ import '../path/unit_screen.dart';
 import '../progress/progress_screen.dart';
 import '../vocab/vocab_hub_screen.dart';
 import '../vocab/vocab_state.dart';
+import '../../core/l10n/l10n.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -36,19 +39,26 @@ class HomeScreen extends ConsumerWidget {
       final c = ref.read(courseProvider).valueOrNull;
       if (c != null) ref.read(vocabProvider.notifier).importLearned(ref.read(playerProvider).learnedItems(c));
     });
+    final pal = context.pal;
 
     return Scaffold(
       body: Stack(
         fit: StackFit.expand,
         children: [
           const GameImage(AppAssets.bgHome, kind: PlaceholderKind.background, palette: 'sunset'),
-          const DecoratedBox(
+          // The sky stays clear in the middle; the top bar and the cards at the bottom get a wash.
+          DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0x66120B22), Color(0x00120B22), Color(0xCC120B22)],
-                stops: [0, .35, 1],
+                colors: [
+                  pal.scrim.withValues(alpha: pal.isDark ? .45 : .55),
+                  pal.scrim.withValues(alpha: pal.isDark ? .05 : .12),
+                  pal.scrim.withValues(alpha: pal.isDark ? .55 : .6),
+                  pal.scrim.withValues(alpha: pal.isDark ? .9 : .92),
+                ],
+                stops: const [0, .3, .55, 1],
               ),
             ),
           ),
@@ -62,25 +72,35 @@ class HomeScreen extends ConsumerWidget {
                     children: [
                       _RoundIcon(
                         icon: Icons.insights_rounded,
+                        tooltip: tr('Мой прогресс', 'My progress'),
                         onTap: () => Navigator.of(context).push(fadeRoute(const ProgressScreen())),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 6),
                       Expanded(child: Align(alignment: Alignment.centerLeft, child: _StreakPill(player: player))),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 6),
                       CoinBadge(coins: player.coins),
-                      const SizedBox(width: 8),
-                      _RoundIcon(icon: Icons.settings_rounded, onTap: () => _showSettings(context)),
+                      const SizedBox(width: 6),
+                      const _ThemeToggle(),
+                      const SizedBox(width: 6),
+                      _RoundIcon(
+                        icon: Icons.settings_rounded,
+                        tooltip: tr('Настройки', 'Settings'),
+                        onTap: () => _showSettings(context),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 14),
                   const _Logo(),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Учи современный армянский',
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, shadows: kTextShadow),
+                  Glass(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+                    child: Text(
+                      tr('Учи современный армянский', 'Learn modern Armenian'),
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: pal.text),
+                    ),
                   ),
                   const Spacer(),
                   if (unit != null) _CurrentTopicCard(unit: unit, player: player),
@@ -88,7 +108,7 @@ class HomeScreen extends ConsumerWidget {
                   const _DailyCard(),
                   const SizedBox(height: 16),
                   JuicyButton(
-                    label: player.completedLessons == 0 ? 'НАЧАТЬ' : 'ПРОДОЛЖИТЬ',
+                    label: player.completedLessons == 0 ? tr('НАЧАТЬ', 'START') : tr('ПРОДОЛЖИТЬ', 'CONTINUE'),
                     icon: Icons.play_arrow_rounded,
                     height: 66,
                     fontSize: 24,
@@ -101,33 +121,30 @@ class HomeScreen extends ConsumerWidget {
                   Row(
                     children: [
                       Expanded(
-                        flex: 3,
                         child: JuicyButton(
-                          label: 'Путь изучения',
+                          label: tr('Путь изучения', 'Learning path'),
                           icon: Icons.route_rounded,
-                          gradient: const LinearGradient(colors: [Color(0xFF9CC3DE), Color(0xFF5E8FBF)]),
+                          gradient: const LinearGradient(colors: [Color(0xFF5E97CC), Color(0xFF3A6AA3)]),
                           shadow: const Color(0xFF2F5478),
                           textColor: Colors.white,
                           fontSize: 16,
                           height: 50,
+                          padding: 12,
                           expand: true,
                           onTap: () => Navigator.of(context).push(fadeRoute(const PathScreen())),
                         ),
                       ),
                       const SizedBox(width: 10),
-                      Expanded(
-                        flex: 2,
-                        child: JuicyButton(
-                          label: '${player.memes.length}/${memeCatalog.length}',
-                          icon: Icons.collections_rounded,
-                          gradient: const LinearGradient(colors: [Color(0xFFFF8FB1), Color(0xFFE0567A)]),
-                          shadow: const Color(0xFF8E2A4A),
-                          textColor: Colors.white,
-                          fontSize: 16,
-                          height: 50,
-                          expand: true,
-                          onTap: () => Navigator.of(context).push(fadeRoute(const MemeCollectionScreen())),
-                        ),
+                      JuicyButton(
+                        label: '${player.memes.length}/${memeCatalog.length}',
+                        icon: Icons.collections_rounded,
+                        gradient: const LinearGradient(colors: [Color(0xFFEC6F95), Color(0xFFC23A62)]),
+                        shadow: const Color(0xFF8E2A4A),
+                        textColor: Colors.white,
+                        fontSize: 16,
+                        height: 50,
+                        padding: 16,
+                        onTap: () => Navigator.of(context).push(fadeRoute(const MemeCollectionScreen())),
                       ),
                     ],
                   ),
@@ -144,34 +161,124 @@ class HomeScreen extends ConsumerWidget {
   void _showSettings(BuildContext context) {
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: AppColors.plum,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
       builder:
           (_) => Consumer(
             builder: (context, ref, _) {
               final p = ref.watch(playerProvider);
               final n = ref.read(playerProvider.notifier);
-              return Padding(
+              final pal = context.pal;
+              return SingleChildScrollView(
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('Настройки', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900)),
-                    SwitchListTile(value: p.sound, onChanged: (_) => n.toggleSound(), title: const Text('Звук')),
+                    Text(tr('Настройки', 'Settings'), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900)),
+                    ListTile(
+                      leading: Icon(Icons.palette_rounded, color: pal.accent),
+                      title: Text(tr('Оформление', 'Appearance')),
+                      subtitle: Text(tr('Светлое, тёмное или как в телефоне', 'Light, dark or same as your phone')),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: SegmentedButton<ThemeMode>(
+                        segments: [
+                          ButtonSegment(
+                            value: ThemeMode.system,
+                            label: Text(tr('Авто', 'Auto')),
+                            icon: Icon(Icons.brightness_auto_rounded),
+                          ),
+                          ButtonSegment(
+                            value: ThemeMode.light,
+                            label: Text(tr('Светлое', 'Light')),
+                            icon: Icon(Icons.light_mode_rounded),
+                          ),
+                          ButtonSegment(
+                            value: ThemeMode.dark,
+                            label: Text(tr('Тёмное', 'Dark')),
+                            icon: Icon(Icons.dark_mode_rounded),
+                          ),
+                        ],
+                        selected: {p.themeMode},
+                        showSelectedIcon: false,
+                        onSelectionChanged: (v) => n.setThemeMode(v.first),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    ListTile(
+                      leading: Icon(Icons.translate_rounded, color: pal.accent),
+                      title: Text(tr('Язык', 'Language')),
+                      subtitle: Text(tr('Интерфейс и переводы. «Авто» — как в системе', 'Interface and translations. “Auto” follows your device')),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: SegmentedButton<LanguagePref>(
+                        segments: [
+                          ButtonSegment(value: LanguagePref.system, label: Text(tr('Авто', 'Auto'))),
+                          const ButtonSegment(value: LanguagePref.ru, label: Text('Русский')),
+                          const ButtonSegment(value: LanguagePref.en, label: Text('English')),
+                        ],
+                        selected: {p.language},
+                        showSelectedIcon: false,
+                        onSelectionChanged: (v) {
+                          // The app restarts its screens in the new language.
+                          Navigator.pop(context);
+                          n.setLanguage(v.first);
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    ListTile(
+                      leading: Icon(Icons.record_voice_over_rounded, color: pal.accent),
+                      title: Text(tr('Голос озвучки', 'Voice')),
+                      subtitle: Text(tr('Кто читает армянские буквы, слова и фразы', 'Who reads Armenian letters, words and phrases')),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: SegmentedButton<VoiceGender>(
+                        segments: [
+                          for (final v in VoiceGender.values)
+                            ButtonSegment(
+                              value: v,
+                              label: Text(v.label),
+                              icon: Icon(v == VoiceGender.female ? Icons.face_3_rounded : Icons.face_rounded),
+                            ),
+                        ],
+                        selected: {p.voice},
+                        showSelectedIcon: false,
+                        onSelectionChanged: (v) {
+                          n.setVoice(v.first);
+                          VoiceService.instance.speak(VoiceService.sample);
+                        },
+                      ),
+                    ),
+                    SwitchListTile(
+                      value: p.autoSpeak,
+                      onChanged: (_) => n.toggleAutoSpeak(),
+                      title: Text(tr('Автоозвучка', 'Auto-play audio')),
+                      subtitle: Text(tr('Новые слова звучат сами. Кнопка 🔊 работает всегда', 'New words are read aloud. The 🔊 button always works')),
+                    ),
+                    SwitchListTile(
+                      value: p.sound,
+                      onChanged: (_) => n.toggleSound(),
+                      title: Text(tr('Звуковые эффекты', 'Sound effects')),
+                    ),
                     SwitchListTile(
                       value: p.haptics,
                       onChanged: (_) => n.toggleHaptics(),
-                      title: const Text('Вибрация'),
+                      title: Text(tr('Вибрация', 'Vibration')),
                     ),
                     SwitchListTile(
                       value: p.calmMode,
                       onChanged: (_) => n.toggleCalmMode(),
-                      title: const Text('Спокойный режим'),
-                      subtitle: const Text('Без таймеров — учись в своём темпе'),
+                      title: Text(tr('Спокойный режим', 'Calm mode')),
+                      subtitle: Text(tr('Без таймеров — учись в своём темпе', 'No timers, learn at your own pace')),
                     ),
                     ListTile(
-                      leading: const Icon(Icons.restart_alt_rounded, color: AppColors.danger),
-                      title: const Text('Сбросить прогресс'),
-                      subtitle: Text('Ассетов найдено: ${AssetRegistry.instance.count}'),
+                      leading: Icon(Icons.restart_alt_rounded, color: pal.danger),
+                      title: Text(tr('Сбросить прогресс', 'Reset progress')),
+                      subtitle: Text(tr('Ассетов найдено: ${AssetRegistry.instance.count}', 'Assets found: ${AssetRegistry.instance.count}')),
                       onTap: () {
                         n.resetProgress();
                         Navigator.pop(context);
@@ -194,24 +301,27 @@ class _StreakPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final streak = player.liveStreak(DateTime.now());
+    final pal = context.pal;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      padding: const EdgeInsets.fromLTRB(6, 5, 10, 5),
       decoration: BoxDecoration(
-        color: AppColors.plum.withValues(alpha: .8),
+        color: pal.glassStrong,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.gold, width: 2),
+        border: Border.all(color: AppColors.goldDeep, width: 2),
       ),
       child: IconLabel(
         'ico_flame',
-        '$streak · ур. ${player.level}',
+        tr('$streak · ур. ${player.level}', '$streak · lv. ${player.level}'),
         size: 22,
+        gap: 3,
         fallback: '🔥',
-        style: const TextStyle(fontWeight: FontWeight.w900),
+        style: TextStyle(fontWeight: FontWeight.w900, color: pal.text),
       ),
     );
   }
 }
 
+/// The topic "Продолжить" leads to, on its own scene.
 class _CurrentTopicCard extends StatelessWidget {
   const _CurrentTopicCard({required this.unit, required this.player});
 
@@ -223,49 +333,63 @@ class _CurrentTopicCard extends StatelessWidget {
     final done = player.unitDone(unit);
     final total = unit.lessons.length;
     final next = player.nextLesson(unit);
+    final pal = context.pal;
     return GestureDetector(
       onTap: () => Navigator.of(context).push(fadeRoute(UnitScreen(unitId: unit.id))),
       child: Container(
-        padding: const EdgeInsets.all(12),
+        clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: .5),
+          color: pal.surface,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Colors.white24),
+          border: Border.all(color: AppColors.goldDeep.withValues(alpha: .7), width: 1.5),
+          boxShadow: [BoxShadow(color: pal.shadow, blurRadius: 14, offset: const Offset(0, 6))],
         ),
-        child: Row(
+        child: Stack(
           children: [
-            ProgressRing(value: total == 0 ? 0 : done / total, size: 56, child: UnitBadge(unit: unit, size: 38)),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+            Positioned.fill(child: TopicScene(scene: unit.background, fade: .55)),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
                 children: [
-                  const Text(
-                    'ТЕКУЩАЯ ТЕМА',
-                    style: TextStyle(
-                      fontSize: 11,
-                      letterSpacing: 1,
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.gold,
+                  ProgressRing(value: total == 0 ? 0 : done / total, size: 56, child: UnitBadge(unit: unit, size: 38)),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          tr('ТЕКУЩАЯ ТЕМА', 'CURRENT TOPIC'),
+                          style: TextStyle(
+                            fontSize: 11,
+                            letterSpacing: 1,
+                            fontWeight: FontWeight.w900,
+                            color: pal.accent,
+                          ),
+                        ),
+                        Text(
+                          unit.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: pal.text),
+                        ),
+                        IconLabel(
+                          next == null ? 'ico_check' : next.kind.icon,
+                          next == null ? tr('Тема пройдена — повторяй!', 'Topic complete, keep reviewing!') : tr('Далее: ${next.title} · $done/$total', 'Next: ${next.title} · $done/$total'),
+                          size: 18,
+                          fallback: next?.kind.emoji ?? '✓',
+                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: pal.textMuted),
+                        ),
+                      ],
                     ),
                   ),
-                  Text(
-                    unit.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
-                  ),
-                  IconLabel(
-                    next == null ? 'ico_check' : next.kind.icon,
-                    next == null ? 'Тема пройдена — повторяй!' : 'Далее: ${next.title} · $done/$total',
-                    size: 18,
-                    fallback: next?.kind.emoji ?? '✓',
-                    style: const TextStyle(fontSize: 13, color: AppColors.tuffLight),
+                  const SizedBox(width: 6),
+                  DecoratedBox(
+                    decoration: BoxDecoration(color: pal.glassStrong, shape: BoxShape.circle),
+                    child: Icon(Icons.chevron_right_rounded, color: pal.text),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: Colors.white70),
           ],
         ),
       ),
@@ -330,6 +454,7 @@ class _DailyCardState extends ConsumerState<_DailyCard> {
     final done = progress >= daily.target;
     final left = DailyChallenge.timeUntilReset(DateTime.now());
     final canClaim = done && !player.dailyClaimed;
+    final pal = context.pal;
 
     Widget chest = SizedBox(
       width: 70,
@@ -340,15 +465,19 @@ class _DailyCardState extends ConsumerState<_DailyCard> {
       chest = chest.animate(onPlay: (c) => c.repeat()).shake(hz: 3, duration: 900.ms).then(delay: 600.ms);
     }
 
+    // A cream "paper" card in both themes: ink text, readable on any art.
     return GestureDetector(
       onTap: canClaim ? _claim : null,
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: AppColors.cream.withValues(alpha: .93),
+          color: AppColors.cream,
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: canClaim ? AppColors.gold : Colors.white, width: canClaim ? 3 : 2),
-          boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 16, offset: Offset(0, 6))],
+          border: Border.all(
+            color: canClaim ? AppColors.gold : (pal.isDark ? Colors.white : AppColors.goldDeep.withValues(alpha: .5)),
+            width: canClaim ? 3 : 2,
+          ),
+          boxShadow: [BoxShadow(color: pal.shadow, blurRadius: 16, offset: const Offset(0, 6))],
         ),
         child: Row(
           children: [
@@ -359,22 +488,26 @@ class _DailyCardState extends ConsumerState<_DailyCard> {
                   Row(
                     children: [
                       const Expanded(
-                        child: Text(
-                          'Daily Challenge',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.plum),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            'Daily Challenge',
+                            maxLines: 1,
+                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.ink),
+                          ),
                         ),
                       ),
+                      const SizedBox(width: 6),
                       const Icon(Icons.timer_outlined, size: 16, color: AppColors.dusk),
                       Text(
-                        ' ${left.inHours}ч ${left.inMinutes % 60}м',
+                        tr(' ${left.inHours}ч ${left.inMinutes % 60}м', ' ${left.inHours}h ${left.inMinutes % 60}m'),
                         style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.dusk),
                       ),
                     ],
                   ),
                   const SizedBox(height: 2),
-                  Text(daily.title, style: const TextStyle(color: AppColors.plum, fontWeight: FontWeight.w600)),
+                  Text(daily.title, style: const TextStyle(color: AppColors.ink, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 8),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
@@ -390,16 +523,16 @@ class _DailyCardState extends ConsumerState<_DailyCard> {
                     TextSpan(
                       children: [
                         if (player.dailyClaimed)
-                          const TextSpan(text: 'Награда получена — приходи завтра!')
+                          TextSpan(text: tr('Награда получена — приходи завтра!', 'Reward claimed, come back tomorrow!'))
                         else ...[
                           TextSpan(
                             text:
                                 canClaim
-                                    ? 'Тапни, чтобы открыть сундук! '
-                                    : '$progress / ${daily.target}   ·   награда ',
+                                    ? tr('Тапни, чтобы открыть сундук! ', 'Tap to open the chest! ')
+                                    : tr('$progress / ${daily.target}   ·   награда ', '$progress / ${daily.target}   ·   reward '),
                           ),
                           const WidgetSpan(alignment: PlaceholderAlignment.middle, child: CoinIcon(size: 15)),
-                          TextSpan(text: ' ${daily.reward}${canClaim ? '' : ' + мемасик'}'),
+                          TextSpan(text: tr(' ${daily.reward}${canClaim ? '' : ' + мемасик'}', ' ${daily.reward}${canClaim ? '' : ' + a meme'}')),
                         ],
                       ],
                     ),
@@ -424,27 +557,45 @@ class _DailyCardState extends ConsumerState<_DailyCard> {
     final r = ref.read(playerProvider.notifier).claimDaily();
     if (r == null) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('+${r.coins} монет${r.newMeme != null ? ' и мемасик «${r.newMeme!.armenian}»' : ''}!')),
+      SnackBar(content: Text(tr('+${r.coins} монет${r.newMeme != null ? ' и мемасик «${r.newMeme!.armenian}»' : ''}!', '+${r.coins} coins${r.newMeme != null ? ' and the meme “${r.newMeme!.armenian}”' : ''}!'))),
     );
   }
 }
 
 class _RoundIcon extends StatelessWidget {
-  const _RoundIcon({required this.icon, required this.onTap});
+  const _RoundIcon({required this.icon, required this.onTap, this.tooltip});
 
   final IconData icon;
   final VoidCallback onTap;
+  final String? tooltip;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.plum.withValues(alpha: .8),
-      shape: const CircleBorder(side: BorderSide(color: AppColors.gold, width: 2)),
+    final pal = context.pal;
+    final button = Material(
+      color: pal.glassStrong,
+      shape: const CircleBorder(side: BorderSide(color: AppColors.goldDeep, width: 2)),
       child: InkWell(
         customBorder: const CircleBorder(),
         onTap: onTap,
-        child: Padding(padding: const EdgeInsets.all(10), child: Icon(icon, color: AppColors.cream)),
+        child: Padding(padding: const EdgeInsets.all(8), child: Icon(icon, color: pal.text)),
       ),
+    );
+    return tooltip == null ? button : Tooltip(message: tooltip, child: button);
+  }
+}
+
+/// Sun / moon: flips between the light and the dark look (the settings also have "Авто").
+class _ThemeToggle extends ConsumerWidget {
+  const _ThemeToggle();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final dark = context.pal.isDark;
+    return _RoundIcon(
+      icon: dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+      tooltip: dark ? tr('Светлое оформление', 'Light theme') : tr('Тёмное оформление', 'Dark theme'),
+      onTap: () => ref.read(playerProvider.notifier).setThemeMode(dark ? ThemeMode.light : ThemeMode.dark),
     );
   }
 }
@@ -461,9 +612,9 @@ class _VocabButton extends ConsumerWidget {
       clipBehavior: Clip.none,
       children: [
         JuicyButton(
-          label: 'Словарь',
+          label: tr('Словарь', 'Dictionary'),
           icon: Icons.menu_book_rounded,
-          gradient: const LinearGradient(colors: [Color(0xFF7BE0A8), Color(0xFF1F9A5A)]),
+          gradient: const LinearGradient(colors: [Color(0xFF34A96B), Color(0xFF177043)]),
           shadow: const Color(0xFF14613A),
           textColor: Colors.white,
           fontSize: 16,
@@ -482,7 +633,10 @@ class _VocabButton extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: Colors.white, width: 2),
               ),
-              child: Text('$due', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 12)),
+              child: Text(
+                '$due',
+                style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 12, color: Colors.white),
+              ),
             ),
           ),
       ],

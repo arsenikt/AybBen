@@ -1,21 +1,26 @@
 import 'dart:math' as math;
 
+import '../../core/audio/voice.dart';
 import '../../course/course.dart';
 import '../../data/armenian_alphabet.dart';
 import 'srs.dart';
 import 'vocab_state.dart';
+import '../../core/l10n/l10n.dart';
 
 /// How a study session drills the words.
 enum StudyMode {
-  smart('Умная', 'Упражнения растут вместе со словом: узнать, вспомнить, написать'),
-  cards('Карточки', 'Вспомни перевод и честно оцени себя'),
-  quiz('Тест', 'Выбери верный вариант из четырёх'),
-  build('Сборка', 'Собери армянское слово из букв');
+  smart(L('Умная', 'Smart'), L('Упражнения растут вместе со словом: узнать, вспомнить, написать', 'Exercises grow with each word: recognise, recall, spell')),
+  cards(L('Карточки', 'Flashcards'), L('Вспомни перевод и честно оцени себя', 'Recall the translation and grade yourself honestly')),
+  quiz(L('Тест', 'Quiz'), L('Выбери верный вариант из четырёх', 'Pick the right one of four')),
+  build(L('Сборка', 'Spelling'), L('Собери армянское слово из букв', 'Build the Armenian word from letters')),
+  listen(L('На слух', 'By ear'), L('Слушай армянское слово и выбирай перевод', 'Listen to the Armenian word and pick the translation'));
 
-  const StudyMode(this.label, this.hint);
+  const StudyMode(this._label, this._hint);
 
-  final String label;
-  final String hint;
+  final L _label;
+  String get label => _label.text;
+  final L _hint;
+  String get hint => _hint.text;
 }
 
 enum ExerciseKind {
@@ -36,6 +41,9 @@ enum ExerciseKind {
 
   /// Translation (+ picture) → assemble the Armenian word from letter tiles.
   build,
+
+  /// The Armenian word is only heard → pick the translation.
+  listen,
 }
 
 class Exercise {
@@ -237,6 +245,8 @@ class StudySession {
 
     ExerciseKind recognise() =>
         _pictureOptions(w) != null && _random.nextInt(3) > 0 ? ExerciseKind.picture : ExerciseKind.choice;
+    // Listening needs the recording; custom words have none.
+    final audible = VoiceService.instance.has(w.hy);
 
     final kind =
         retry
@@ -245,16 +255,23 @@ class StudySession {
               StudyMode.cards => ExerciseKind.flip,
               StudyMode.quiz => early ? recognise() : (_random.nextBool() ? ExerciseKind.reverse : recognise()),
               StudyMode.build => canBuild(w) ? ExerciseKind.build : ExerciseKind.reverse,
+              StudyMode.listen => audible ? ExerciseKind.listen : ExerciseKind.choice,
               StudyMode.smart => switch (strength) {
                 Strength.fresh || Strength.learning => recognise(),
-                Strength.familiar => _random.nextBool() ? ExerciseKind.reverse : ExerciseKind.flip,
+                Strength.familiar => switch (_random.nextInt(audible ? 3 : 2)) {
+                  0 => ExerciseKind.reverse,
+                  1 => ExerciseKind.flip,
+                  _ => ExerciseKind.listen,
+                },
                 _ => canBuild(w) && _random.nextBool() ? ExerciseKind.build : ExerciseKind.flip,
               },
             };
 
     return switch (kind) {
       ExerciseKind.picture => Exercise(w, kind, options: _pictureOptions(w)!, retry: retry),
-      ExerciseKind.choice || ExerciseKind.reverse => Exercise(w, kind, options: _options(w), retry: retry),
+      ExerciseKind.choice ||
+      ExerciseKind.reverse ||
+      ExerciseKind.listen => Exercise(w, kind, options: _options(w), retry: retry),
       ExerciseKind.build => Exercise(w, kind, tiles: _tiles(w), retry: retry),
       ExerciseKind.flip => Exercise(w, kind, reversed: flipBack, retry: retry),
       ExerciseKind.intro => Exercise(w, kind),

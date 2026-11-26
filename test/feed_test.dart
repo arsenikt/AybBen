@@ -21,6 +21,8 @@ void main() {
   void phone(WidgetTester tester) {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 3;
+    tester.platformDispatcher.localesTestValue = const [Locale('ru')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     addTearDown(tester.view.reset);
   }
 
@@ -50,14 +52,14 @@ void main() {
     await tester.tap(find.text('НАЧАТЬ'));
     await settleLoading(tester);
 
-    expect(find.text('Урок 1/8'), findsOneWidget);
+    expect(find.text('Урок 1/9'), findsOneWidget);
     expect(find.text('Тапни, чтобы начать'), findsOneWidget);
     expect(find.textContaining('Без таймера'), findsOneWidget);
 
     // Swiping up is blocked on an unfinished page.
     await tester.drag(find.byType(PageView), const Offset(0, -600));
     await tester.pump(const Duration(milliseconds: 600));
-    expect(find.text('Урок 1/8'), findsOneWidget);
+    expect(find.text('Урок 1/9'), findsOneWidget);
 
     await tester.tap(find.text('Тапни, чтобы начать'));
     await tester.pump(const Duration(milliseconds: 100));
@@ -85,7 +87,7 @@ void main() {
     // Result card counts down and scrolls to the next lesson by itself.
     await tester.pump(const Duration(seconds: 5));
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('Урок 2/8'), findsOneWidget);
+    expect(find.text('Урок 2/9'), findsOneWidget);
     expect(find.text('Звуки букв'), findsWidgets);
 
     await tester.pumpWidget(const SizedBox());

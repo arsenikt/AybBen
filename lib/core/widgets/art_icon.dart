@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../course/course.dart';
@@ -169,8 +171,9 @@ class Medallion extends StatelessWidget {
   }
 }
 
-/// Plum velvet card with a gold border and khachkar-knot corners (`ui_panel`, stretched 9-slice).
-/// Without the asset it falls back to a translucent rounded card.
+/// The game's card. Dark theme: plum velvet with a gold border and khachkar-knot corners (`ui_panel`,
+/// stretched 9-slice). Light theme: a warm white card with a gold hairline. Without the asset, or with
+/// [ornate] off (small tiles, where the knots would crowd the text), a plain card in the same colours.
 class GamePanel extends StatelessWidget {
   const GamePanel({
     super.key,
@@ -179,6 +182,7 @@ class GamePanel extends StatelessWidget {
     this.margin,
     this.glow,
     this.tint,
+    this.ornate = true,
   });
 
   final Widget child;
@@ -188,8 +192,11 @@ class GamePanel extends StatelessWidget {
   /// Outer glow, e.g. gold for the current topic.
   final Color? glow;
 
-  /// Colour wash over the velvet (topic palette), kept subtle.
+  /// Colour wash over the card (topic palette), kept subtle.
   final Color? tint;
+
+  /// Use the ornamental `ui_panel` art (dark theme only).
+  final bool ornate;
 
   // ui_panel.webp is 512 px and its gold corners take ~72 px. At scale 3.2 the image is 160 logical px,
   // and centerSlice is given in those logical px: 25 dp corners, the rest stretches.
@@ -198,19 +205,24 @@ class GamePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final path = AssetRegistry.instance.resolve(AppAssets.uiPanel);
+    final p = context.pal;
+    final path = ornate && p.isDark ? AssetRegistry.instance.resolve(AppAssets.uiPanel) : null;
     final shadows = [
-      if (glow != null) BoxShadow(color: glow!.withValues(alpha: .55), blurRadius: 18, spreadRadius: 1),
-      const BoxShadow(color: Color(0x66000000), blurRadius: 14, offset: Offset(0, 6)),
+      if (glow != null) BoxShadow(color: glow!.withValues(alpha: p.isDark ? .55 : .5), blurRadius: 18, spreadRadius: 1),
+      BoxShadow(color: p.shadow, blurRadius: 14, offset: const Offset(0, 6)),
     ];
     if (path == null) {
+      final base = p.surface;
       return Container(
         margin: margin,
         padding: padding,
         decoration: BoxDecoration(
-          color: (tint ?? AppColors.dusk).withValues(alpha: .35),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: glow ?? AppColors.gold.withValues(alpha: .4), width: 1.5),
+          color: tint == null ? base : Color.alphaBlend(tint!.withValues(alpha: p.isDark ? .16 : .08), base),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: glow ?? AppColors.goldDeep.withValues(alpha: p.isDark ? .55 : .45),
+            width: glow != null ? 2 : 1.5,
+          ),
           boxShadow: shadows,
         ),
         child: child,
@@ -235,30 +247,50 @@ class GamePanel extends StatelessWidget {
   }
 }
 
-/// Full-screen painted backdrop for menu screens with a darkening wash so cards stay readable.
+/// Full-screen painted backdrop for menu screens under a wash in the theme's colour, so cards and text
+/// stay readable: dark plum in the dark theme, warm cream in the light one. [soft] decodes the art at a
+/// low resolution — a defocused, calm backdrop for text-heavy screens.
 class ScreenBackdrop extends StatelessWidget {
-  const ScreenBackdrop({super.key, this.asset = AppAssets.bgPath, this.dim = .55});
+  const ScreenBackdrop({
+    super.key,
+    this.asset = AppAssets.bgPath,
+    this.dim = .55,
+    this.soft = false,
+    this.alignment = Alignment.center,
+  });
 
   final String asset;
   final double dim;
+  final bool soft;
+  final Alignment alignment;
 
   @override
   Widget build(BuildContext context) {
+    final p = context.pal;
+    // Dark text needs a lighter ground than light text needs a dark one.
+    final d = p.isDark ? dim : math.min(dim + .14, .92);
     return Stack(
       fit: StackFit.expand,
       children: [
-        GameImage(asset, kind: PlaceholderKind.background, palette: 'night'),
+        ColoredBox(color: p.scaffold),
+        GameImage(
+          asset,
+          kind: PlaceholderKind.background,
+          palette: p.isDark ? 'night' : 'morning',
+          alignment: alignment,
+          cacheWidth: soft ? 320 : null,
+        ),
         DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
-                AppColors.plumDeep.withValues(alpha: dim * .6),
-                AppColors.plumDeep.withValues(alpha: dim),
-                AppColors.plumDeep.withValues(alpha: (dim + .25).clamp(0, 1)),
+                p.scrim.withValues(alpha: d * .7),
+                p.scrim.withValues(alpha: d),
+                p.scrim.withValues(alpha: math.min(d + .2, .97)),
               ],
-              stops: const [0, .45, 1],
+              stops: const [0, .4, 1],
             ),
           ),
         ),

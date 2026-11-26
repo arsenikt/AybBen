@@ -1,4 +1,5 @@
 import '../core/assets/app_assets.dart';
+import '../core/l10n/l10n.dart';
 
 /// A collectible sticker: an Armenian idiom with its literal and real meaning.
 class MemeCard {
@@ -6,31 +7,37 @@ class MemeCard {
     required this.id,
     required this.armenian,
     required this.translit,
-    required this.literal,
-    required this.meaning,
+    required String literal,
+    required String meaning,
+    required String literalEn,
+    required String meaningEn,
     required this.emoji,
     this.rarity = MemeRarity.common,
-  });
+  }) : _literal = literal,
+       _meaning = meaning,
+       _literalEn = literalEn,
+       _meaningEn = meaningEn;
 
   final String id;
   final String armenian;
   final String translit;
 
   /// Word-for-word translation, the funny part.
-  final String literal;
+  String get literal => tr(_literal, _literalEn);
 
   /// What people actually mean.
-  final String meaning;
+  String get meaning => tr(_meaning, _meaningEn);
   final String emoji;
+  final String _literal, _meaning, _literalEn, _meaningEn;
   final MemeRarity rarity;
 
   String get asset => AppAssets.meme(id);
 
   String get shareText =>
       '$armenian ($translit)\n'
-      'Дословно: «$literal»\n'
-      'На самом деле: $meaning\n\n'
-      '#AybBen — учи армянский в мини-играх';
+      '${tr('Дословно: «$literal»', 'Literally: “$literal”')}\n'
+      '${tr('На самом деле: $meaning', 'It really means: $meaning')}\n\n'
+      '${tr('#AybBen — учи армянский в мини-играх', '#AybBen: learn Armenian through mini-games')}';
 }
 
 enum MemeRarity { common, rare, legendary }
@@ -42,6 +49,8 @@ const memeCatalog = <MemeCard>[
     translit: 'Hogid utem',
     literal: 'Съем твою душу',
     meaning: 'нежное «обожаю тебя, дорогой»',
+    literalEn: 'I eat your soul',
+    meaningEn: 'a tender “I adore you, dear”',
     emoji: '😋',
   ),
   MemeCard(
@@ -50,6 +59,8 @@ const memeCatalog = <MemeCard>[
     translit: 'Tsavd tanem',
     literal: 'Заберу твою боль',
     meaning: '«дорогой мой» — универсальная ласка',
+    literalEn: 'I’ll take your pain',
+    meaningEn: '“my dear”, the all-purpose endearment',
     emoji: '🤗',
   ),
   MemeCard(
@@ -58,6 +69,8 @@ const memeCatalog = <MemeCard>[
     translit: 'Jigyard utem',
     literal: 'Съем твою печень',
     meaning: 'высшая степень любви',
+    literalEn: 'I eat your liver',
+    meaningEn: 'the highest degree of love',
     emoji: '😍',
     rarity: MemeRarity.rare,
   ),
@@ -67,6 +80,8 @@ const memeCatalog = <MemeCard>[
     translit: 'Inch ka, chka',
     literal: 'Что есть, чего нет?',
     meaning: '«Как дела, что нового?»',
+    literalEn: 'What is there, what isn’t?',
+    meaningEn: '“How are things, what’s new?”',
     emoji: '🤔',
   ),
   MemeCard(
@@ -75,6 +90,8 @@ const memeCatalog = <MemeCard>[
     translit: 'Kefd vonts a',
     literal: 'Как твой кайф?',
     meaning: '«Как настроение?»',
+    literalEn: 'How is your kef?',
+    meaningEn: '“How’s your mood?”',
     emoji: '😎',
   ),
   MemeCard(
@@ -83,6 +100,8 @@ const memeCatalog = <MemeCard>[
     translit: 'Akhpers',
     literal: 'Брат мой',
     meaning: 'обращение к любому хорошему человеку',
+    literalEn: 'My brother',
+    meaningEn: 'what you call any good person',
     emoji: '🤝',
   ),
   MemeCard(
@@ -91,6 +110,8 @@ const memeCatalog = <MemeCard>[
     translit: 'Vay, merra',
     literal: 'Ой, я умер',
     meaning: 'от смеха, шока или восторга',
+    literalEn: 'Oh, I died',
+    meaningEn: 'from laughter, shock or delight',
     emoji: '😵',
     rarity: MemeRarity.rare,
   ),
@@ -100,6 +121,8 @@ const memeCatalog = <MemeCard>[
     translit: 'Achkd luys',
     literal: 'Свет твоим глазам',
     meaning: '«Поздравляю с радостной новостью!»',
+    literalEn: 'Light to your eyes',
+    meaningEn: '“Congratulations on the happy news!”',
     emoji: '✨',
   ),
   MemeCard(
@@ -108,6 +131,8 @@ const memeCatalog = <MemeCard>[
     translit: 'Shat apres',
     literal: 'Живи долго',
     meaning: '«Спасибо! Молодец!»',
+    literalEn: 'Live long',
+    meaningEn: '“Thank you! Well done!”',
     emoji: '🙏',
   ),
   MemeCard(
@@ -116,6 +141,8 @@ const memeCatalog = <MemeCard>[
     translit: 'Glukhs mi tar',
     literal: 'Не уноси мою голову',
     meaning: '«Не морочь мне голову»',
+    literalEn: 'Don’t carry off my head',
+    meaningEn: '“Stop bugging me”',
     emoji: '🤯',
     rarity: MemeRarity.rare,
   ),
@@ -125,6 +152,8 @@ const memeCatalog = <MemeCard>[
     translit: 'Anush lini',
     literal: 'Пусть будет сладко',
     meaning: '«Приятного аппетита!» / «На здоровье!»',
+    literalEn: 'May it be sweet',
+    meaningEn: '“Enjoy your meal!” / “You’re welcome!”',
     emoji: '🍯',
   ),
   MemeCard(
@@ -133,6 +162,8 @@ const memeCatalog = <MemeCard>[
     translit: 'Sirts kotretsir',
     literal: 'Ты разбил мне сердце',
     meaning: 'драматично — когда не доел долму',
+    literalEn: 'You broke my heart',
+    meaningEn: 'said dramatically, when you leave dolma on your plate',
     emoji: '💔',
     rarity: MemeRarity.legendary,
   ),

@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.aybben" "\0"
-            VALUE "FileDescription", "aybben" "\0"
+            VALUE "CompanyName", "DoEpic.AI" "\0"
+            VALUE "FileDescription", "AybBen" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "aybben" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.aybben. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 DoEpic.AI. All rights reserved." "\0"
             VALUE "OriginalFilename", "aybben.exe" "\0"
-            VALUE "ProductName", "aybben" "\0"
+            VALUE "ProductName", "AybBen" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

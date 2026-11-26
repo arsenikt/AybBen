@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import '../core/l10n/l10n.dart' as l10n;
 
 import 'mini_game_controller.dart';
 import 'mini_game_level.dart';
@@ -10,14 +11,15 @@ import 'mini_game_level.dart';
 class MiniGameDefinition<L extends MiniGameLevel> {
   const MiniGameDefinition({
     required this.type,
-    required this.displayName,
+    required this.name,
     required this.parse,
     required Widget Function(L level, MiniGameController controller) builder,
   }) : _builder = builder;
 
   /// Value of the `type` field in levels JSON.
   final String type;
-  final String displayName;
+  final l10n.L name;
+  String get displayName => name.text;
   final L Function(Map<String, dynamic> json) parse;
   final Widget Function(L level, MiniGameController controller) _builder;
 

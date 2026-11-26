@@ -4,10 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../core/audio/sfx.dart';
+import '../../core/audio/voice.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/glass.dart';
+import '../../core/widgets/speak_button.dart';
 import '../../engine/mini_game_controller.dart';
 import '../../engine/mini_game_level.dart';
 import '../../engine/mini_game_registry.dart';
+import '../../core/l10n/l10n.dart';
 
 // ---------------------------------------------------------------------------
 // Model
@@ -55,10 +59,14 @@ class SentenceBuilderLevel extends MiniGameLevel {
       distractors = (json['distractors'] as List?)?.cast<String>() ?? const [],
       extra = (json['extra'] as num?)?.toInt() ?? 2,
       minAccuracy = (json['minAccuracy'] as num?)?.toDouble() ?? .5,
+      listen = json['listen'] as bool? ?? false,
       super.fromJson();
 
   @override
   String get type => 'sentence_builder';
+
+  /// Dictation: the sentence is heard, not read in Russian (shown after the check).
+  final bool listen;
 
   final List<BuildSentence> sentences;
 
@@ -70,7 +78,7 @@ class SentenceBuilderLevel extends MiniGameLevel {
 
 final sentenceBuilderDefinition = MiniGameDefinition<SentenceBuilderLevel>(
   type: 'sentence_builder',
-  displayName: 'Собери фразу',
+  name: const L('Собери фразу', 'Build the phrase'),
   parse: SentenceBuilderLevel.fromJson,
   builder: (level, controller) => SentenceBuilderGame(level: level, controller: controller),
 );
@@ -129,6 +137,7 @@ class _SentenceBuilderGameState extends State<SentenceBuilderGame> {
   void _place(_Tile t) {
     if (!_c.isPlaying || _verdict != null || _placed.contains(t)) return;
     SfxService.instance.play(Sfx.tap);
+    VoiceService.instance.speak(t.text);
     setState(() => _placed.add(t));
     if (_placed.length == _sentence.tiles.length) _check();
   }
@@ -141,6 +150,7 @@ class _SentenceBuilderGameState extends State<SentenceBuilderGame> {
   void _check() {
     final ok = _sentence.accepts(_placed.map((t) => t.text).toList());
     setState(() => _verdict = ok);
+    VoiceService.instance.auto(_sentence.hy);
     if (ok) {
       _c.registerCorrect(base: 30);
     } else {
@@ -157,7 +167,7 @@ class _SentenceBuilderGameState extends State<SentenceBuilderGame> {
       if (total == 0 || _c.correct / total >= widget.level.minAccuracy) {
         _c.win();
       } else {
-        _c.lose('Порядок слов пока хромает — ещё раз!');
+        _c.lose(tr('Порядок слов пока хромает — ещё раз!', 'The word order is not quite there yet. Try again!'));
       }
       return;
     }
@@ -189,12 +199,64 @@ class _SentenceBuilderGameState extends State<SentenceBuilderGame> {
     );
   }
 
+  /// Dictation needs the recording; without it the lesson falls back to translating.
+  bool get _dictation => widget.level.listen && VoiceService.instance.has(_sentence.hy);
+
+  Widget _translatePrompt(BuildSentence s) => Column(
+    children: [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Flexible(child: Text(tr('Переведи на армянский', 'Translate into Armenian'), style: TextStyle(color: AppColors.dusk, fontSize: 13))),
+          if (_verdict != null) ...[const SizedBox(width: 8), SpeakButton(s.hy, size: 30)],
+        ],
+      ),
+      const SizedBox(height: 4),
+      Text(
+        s.ru,
+        textAlign: TextAlign.center,
+        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.plum),
+      ),
+    ],
+  );
+
+  Widget _listenPrompt(BuildSentence s) => SpeakOnShow(
+    key: ValueKey('say$_index'),
+    text: s.hy,
+    listenable: _c,
+    ready: () => _c.isPlaying,
+    delay: const Duration(milliseconds: 300),
+    child: Column(
+      children: [
+        Text(tr('Послушай и собери фразу', 'Listen and build the phrase'), style: TextStyle(color: AppColors.dusk, fontSize: 13)),
+        const SizedBox(height: 8),
+        SpeakButton(s.hy, size: 64),
+        const SizedBox(height: 6),
+        Text(
+          _verdict == null ? tr('Нажми, чтобы послушать ещё раз', 'Tap to listen again') : s.ru,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: _verdict == null ? 13 : 20,
+            fontWeight: _verdict == null ? FontWeight.w600 : FontWeight.w900,
+            color: _verdict == null ? AppColors.dusk : AppColors.plum,
+          ),
+        ),
+      ],
+    ),
+  );
+
   Widget _content(BuildSentence s, Color verdictColor) {
+    final pal = context.pal;
     return Column(
       children: [
-        Text(
-          'Фраза ${_index + 1}/${widget.level.sentences.length}',
-          style: const TextStyle(fontWeight: FontWeight.w900, shadows: kTextShadow),
+        Glass(
+          strong: true,
+          radius: 14,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+          child: Text(
+            tr('Фраза ${_index + 1}/${widget.level.sentences.length}', 'Phrase ${_index + 1}/${widget.level.sentences.length}'),
+            style: TextStyle(fontWeight: FontWeight.w900, color: pal.text),
+          ),
         ),
         const SizedBox(height: 10),
         Container(
@@ -204,19 +266,10 @@ class _SentenceBuilderGameState extends State<SentenceBuilderGame> {
           decoration: BoxDecoration(
             color: AppColors.cream,
             borderRadius: BorderRadius.circular(20),
-            boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 10, offset: Offset(0, 4))],
+            border: pal.isDark ? null : Border.all(color: AppColors.goldDeep.withValues(alpha: .45)),
+            boxShadow: [BoxShadow(color: pal.shadow, blurRadius: 10, offset: const Offset(0, 4))],
           ),
-          child: Column(
-            children: [
-              const Text('Переведи на армянский', style: TextStyle(color: AppColors.dusk, fontSize: 13)),
-              const SizedBox(height: 4),
-              Text(
-                s.ru,
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.plum),
-              ),
-            ],
-          ),
+          child: _dictation ? _listenPrompt(s) : _translatePrompt(s),
         ).animate().fadeIn(duration: 250.ms).slideY(begin: -.1, end: 0),
         const SizedBox(height: 14),
         // Answer line.
@@ -226,7 +279,7 @@ class _SentenceBuilderGameState extends State<SentenceBuilderGame> {
           constraints: const BoxConstraints(minHeight: 74),
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: .35),
+            color: pal.glassStrong,
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: verdictColor, width: _verdict == null ? 1.5 : 3),
           ),
@@ -245,10 +298,7 @@ class _SentenceBuilderGameState extends State<SentenceBuilderGame> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: AppColors.mint.withValues(alpha: .9),
-              borderRadius: BorderRadius.circular(16),
-            ),
+            decoration: BoxDecoration(color: AppColors.mintDeep, borderRadius: BorderRadius.circular(16)),
             child: Text(
               '✓ ${s.hy}',
               textAlign: TextAlign.center,

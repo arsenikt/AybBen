@@ -6,13 +6,16 @@ import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../core/assets/app_assets.dart';
 import '../../core/audio/sfx.dart';
+import '../../core/audio/voice.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/game_image.dart';
 import '../../core/widgets/juice.dart';
+import '../../core/widgets/speak_button.dart';
 import '../../data/armenian_alphabet.dart';
 import '../../engine/mini_game_controller.dart';
 import '../../engine/mini_game_level.dart';
 import '../../engine/mini_game_registry.dart';
+import '../../core/l10n/l10n.dart';
 
 // ---------------------------------------------------------------------------
 // Model
@@ -78,7 +81,7 @@ List<_Tile> _buildGrid(BattleWord word, int size, math.Random rnd) {
 
 final wordBattleDefinition = MiniGameDefinition<WordBattleLevel>(
   type: 'word_battle',
-  displayName: 'Слово-битва',
+  name: const L('Слово-битва', 'Word Battle'),
   parse: WordBattleLevel.fromJson,
   builder: (level, controller) => WordBattleGame(level: level, controller: controller),
 );
@@ -162,7 +165,7 @@ class _WordBattleGameState extends State<WordBattleGame> with TickerProviderStat
     Future.delayed(const Duration(milliseconds: 350), () {
       if (mounted) setState(() => _wallHit = false);
     });
-    if (_hp <= 0) _c.lose('Крепость пала!');
+    if (_hp <= 0) _c.lose(tr('Крепость пала!', 'The fortress has fallen!'));
   }
 
   void _tapTile(_Tile t) {
@@ -181,6 +184,7 @@ class _WordBattleGameState extends State<WordBattleGame> with TickerProviderStat
 
   void _fire() {
     SfxService.instance.play(Sfx.hit);
+    VoiceService.instance.auto(_word.hy);
     _c.addBonus(20 * _word.tiles.length, '${_word.hy.toUpperCase()}! 💥');
     setState(() {
       _shotKey++;
@@ -300,13 +304,14 @@ class _WordBattleGameState extends State<WordBattleGame> with TickerProviderStat
 
   Widget _wordPanel() {
     final word = _word;
+    final pal = context.pal;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: .42),
+        color: pal.glassStrong,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.gold.withValues(alpha: .5)),
+        border: Border.all(color: AppColors.goldDeep.withValues(alpha: .6)),
       ),
       child: Column(
         children: [
@@ -318,11 +323,11 @@ class _WordBattleGameState extends State<WordBattleGame> with TickerProviderStat
                     children: [
                       TextSpan(
                         text: word.ru,
-                        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.gold),
+                        style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: pal.accent),
                       ),
                       TextSpan(
                         text: '  · ${word.tr}',
-                        style: const TextStyle(fontSize: 16, color: AppColors.tuffLight),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: pal.textMuted),
                       ),
                     ],
                   ),
@@ -331,7 +336,12 @@ class _WordBattleGameState extends State<WordBattleGame> with TickerProviderStat
                 ),
               ),
               const SizedBox(width: 8),
-              Text('${_wordIndex + 1}/${_level.words.length} ⚔', style: const TextStyle(fontWeight: FontWeight.w800)),
+              SpeakButton(word.hy, size: 36, tooltip: tr('Как звучит слово', 'How the word sounds')),
+              const SizedBox(width: 8),
+              Text(
+                '${_wordIndex + 1}/${_level.words.length} ⚔',
+                style: TextStyle(fontWeight: FontWeight.w800, color: pal.text),
+              ),
             ],
           ),
           const SizedBox(height: 8),
@@ -384,25 +394,24 @@ class _Slot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 150),
       width: letter.length > 1 ? 58 : 42,
       height: 48,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: filled ? AppColors.gold : Colors.white.withValues(alpha: .1),
+        color: filled ? AppColors.gold : pal.surfaceMuted.withValues(alpha: .6),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: isNext ? AppColors.apricotLight : Colors.white.withValues(alpha: .3),
-          width: isNext ? 2.5 : 1.5,
-        ),
+        border: Border.all(color: isNext ? AppColors.apricot : pal.outlineStrong, width: isNext ? 2.5 : 1.5),
       ),
       child: Text(
         filled || showHint ? letter : '',
         style: TextStyle(
           fontSize: 24,
           fontWeight: FontWeight.w900,
-          color: filled ? AppColors.plum : Colors.white.withValues(alpha: .28),
+          // Ghost letters (hints for beginners) stay faint but legible.
+          color: filled ? AppColors.ink : pal.textFaint.withValues(alpha: .55),
         ),
       ),
     );
@@ -518,7 +527,7 @@ class _HpHearts extends StatelessWidget {
           Icon(
             i < hp ? Icons.favorite_rounded : Icons.favorite_border_rounded,
             size: 20,
-            color: i < hp ? AppColors.pomegranate : Colors.white54,
+            color: i < hp ? AppColors.pomegranate : context.pal.textFaint,
           ),
       ],
     );

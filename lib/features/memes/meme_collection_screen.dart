@@ -7,10 +7,14 @@ import 'package:share_plus/share_plus.dart';
 import '../../core/assets/app_assets.dart';
 import '../../core/assets/asset_registry.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/art_icon.dart';
 import '../../core/widgets/game_image.dart';
+import '../../core/widgets/glass.dart';
 import '../../core/widgets/juice.dart';
+import '../../core/widgets/speak_button.dart';
 import '../../data/memes.dart';
 import '../meta/player_state.dart';
+import '../../core/l10n/l10n.dart';
 
 /// "Мемасик-Коллекция": stickers with Armenian idioms, unlocked by playing.
 class MemeCollectionScreen extends ConsumerWidget {
@@ -19,12 +23,12 @@ class MemeCollectionScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final unlocked = ref.watch(playerProvider.select((p) => p.memes));
+    final pal = context.pal;
     return Scaffold(
       body: Stack(
         fit: StackFit.expand,
         children: [
-          const GameImage(AppAssets.bgMemes, kind: PlaceholderKind.background, palette: 'morning'),
-          ColoredBox(color: Colors.black.withValues(alpha: .35)),
+          const ScreenBackdrop(asset: AppAssets.bgMemes, dim: .5),
           SafeArea(
             child: Column(
               children: [
@@ -37,28 +41,41 @@ class MemeCollectionScreen extends ConsumerWidget {
                         icon: const Icon(Icons.arrow_back_rounded),
                       ),
                       const SizedBox(width: 8),
-                      const Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Мемасик-Коллекция',
-                              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, shadows: kTextShadow),
-                            ),
-                            Text(
-                              'Memes Collection',
-                              style: TextStyle(
-                                color: AppColors.gold,
-                                fontWeight: FontWeight.w700,
-                                shadows: kTextShadow,
+                      Expanded(
+                        child: Glass(
+                          strong: true,
+                          radius: 18,
+                          padding: const EdgeInsets.fromLTRB(14, 6, 14, 8),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(
+                                        tr('Мемасик-Коллекция', 'Meme Collection'),
+                                        maxLines: 1,
+                                        style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900, color: pal.text),
+                                      ),
+                                    ),
+                                    Text(
+                                      'Memes Collection',
+                                      style: TextStyle(color: pal.accent, fontWeight: FontWeight.w700),
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: 8),
+                              Text(
+                                '${unlocked.length}/${memeCatalog.length}',
+                                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: pal.accent),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      Text(
-                        '${unlocked.length}/${memeCatalog.length}',
-                        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppColors.gold),
                       ),
                     ],
                   ),
@@ -112,13 +129,13 @@ class _MemeTile extends StatelessWidget {
               ? () => showDialog<void>(context: context, builder: (_) => _MemeDialog(meme: meme))
               : () => ScaffoldMessenger.of(
                 context,
-              ).showSnackBar(const SnackBar(content: Text('Проходи мини-игры: каждая 3-я победа открывает мемасик!'))),
+              ).showSnackBar(SnackBar(content: Text(tr('Проходи мини-игры: каждая 3-я победа открывает мемасик!', 'Play mini-games: every 3rd win unlocks a meme!')))),
       child: Container(
         decoration: BoxDecoration(
           color: AppColors.cream,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: unlocked ? _rarityColor(meme.rarity) : Colors.white24, width: 3),
-          boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 10, offset: Offset(0, 5))],
+          border: Border.all(color: unlocked ? _rarityColor(meme.rarity) : context.pal.outlineStrong, width: 3),
+          boxShadow: [BoxShadow(color: context.pal.shadow, blurRadius: 10, offset: const Offset(0, 5))],
         ),
         clipBehavior: Clip.antiAlias,
         child: Column(
@@ -160,13 +177,13 @@ class _MemeTile extends StatelessWidget {
                     unlocked ? meme.armenian : '???',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: AppColors.plum),
+                    style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: AppColors.ink),
                   ),
                   Text(
-                    unlocked ? '«${meme.literal}»' : 'Закрыто',
+                    unlocked ? tr('«${meme.literal}»', '“${meme.literal}”') : tr('Закрыто', 'Locked'),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 12, color: AppColors.dusk),
+                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.dusk),
                   ),
                 ],
               ),
@@ -184,6 +201,9 @@ class _MemeDialog extends StatelessWidget {
   final MemeCard meme;
 
   Future<void> _share(BuildContext context) async {
+    // iPad shows the share sheet as a popover and needs to know where from.
+    final box = context.findRenderObject() as RenderBox?;
+    final origin = box == null || !box.hasSize ? null : box.localToGlobal(Offset.zero) & box.size;
     final files = <XFile>[];
     final path = AssetRegistry.instance.resolve(meme.asset);
     if (path != null) {
@@ -204,6 +224,7 @@ class _MemeDialog extends StatelessWidget {
     await SharePlus.instance.share(
       ShareParams(
         text: meme.shareText,
+        sharePositionOrigin: origin,
         files: files.isEmpty ? null : files,
         fileNameOverrides: files.isEmpty ? null : [files.first.name],
       ),
@@ -239,20 +260,25 @@ class _MemeDialog extends StatelessWidget {
                     meme.translit,
                     style: const TextStyle(fontSize: 15, color: AppColors.dusk, fontStyle: FontStyle.italic),
                   ),
+                  SpeakOnShow(
+                    text: meme.armenian,
+                    delay: const Duration(milliseconds: 300),
+                    child: Padding(padding: const EdgeInsets.only(top: 8), child: SpeakButton(meme.armenian)),
+                  ),
                   const SizedBox(height: 10),
                   Text(
-                    'Дословно: «${meme.literal}»',
+                    tr('Дословно: «${meme.literal}»', 'Literally: “${meme.literal}”'),
                     textAlign: TextAlign.center,
                     style: const TextStyle(color: AppColors.plum, fontSize: 15),
                   ),
                   Text(
-                    'Значит: ${meme.meaning}',
+                    tr('Значит: ${meme.meaning}', 'Meaning: ${meme.meaning}'),
                     textAlign: TextAlign.center,
                     style: const TextStyle(color: AppColors.pomegranate, fontWeight: FontWeight.w800, fontSize: 15),
                   ),
                   const SizedBox(height: 18),
                   JuicyButton(
-                    label: 'Поделиться',
+                    label: tr('Поделиться', 'Share'),
                     icon: Icons.share_rounded,
                     gradient: AppGradients.mint,
                     shadow: AppColors.mintDeep,

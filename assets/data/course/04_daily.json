@@ -1,7 +1,9 @@
 {
   "id": "daily",
   "title": "Быт",
+  "title_en": "Daily life",
   "subtitle": "Еда, кафе, рынок, дом, одежда, время, погода",
+  "subtitle_en": "Food, café, market, home, clothes, time, weather",
   "emoji": "🏠",
   "level": "A1–A2",
   "unlockAt": 8,
@@ -9,339 +11,399 @@
   "background": "bg_feast",
   "host": "char_tatik",
   "hostName": "Татик",
+  "hostName_en": "Tatik",
   "hostEmoji": "👵",
   "units": [
     {
       "id": "food",
       "title": "Еда и напитки",
+      "title_en": "Food and drink",
       "subtitle": "Хлеб, вода, кофе, лаваш",
+      "subtitle_en": "Bread, water, coffee, lavash",
       "emoji": "🍞",
       "words": [
-        { "hy": "հաց", "tr": "hats", "ru": "хлеб", "e": "🍞" },
-        { "hy": "ջուր", "tr": "jur", "ru": "вода", "e": "💧" },
-        { "hy": "միս", "tr": "mis", "ru": "мясо", "e": "🥩" },
-        { "hy": "ձուկ", "tr": "dzuk", "ru": "рыба", "e": "🐟" },
-        { "hy": "պանիր", "tr": "panir", "ru": "сыр", "e": "🧀" },
-        { "hy": "ձու", "tr": "dzu", "ru": "яйцо", "e": "🥚" },
-        { "hy": "կաթ", "tr": "kat", "ru": "молоко", "e": "🥛" },
-        { "hy": "սուրճ", "tr": "surch", "ru": "кофе", "e": "☕" },
-        { "hy": "թեյ", "tr": "tey", "ru": "чай", "e": "🍵" },
-        { "hy": "գինի", "tr": "gini", "ru": "вино", "e": "🍷" },
-        { "hy": "միրգ", "tr": "mirg", "ru": "фрукт", "e": "🍎" },
-        { "hy": "բանջարեղեն", "tr": "banjareghen", "ru": "овощи", "e": "🥕" },
-        { "hy": "ծիրան", "tr": "tsiran", "ru": "абрикос", "e": "🍑" },
-        { "hy": "լավաշ", "tr": "lavash", "ru": "лаваш", "e": "🫓" },
-        { "hy": "խորոված", "tr": "khorovats", "ru": "шашлык", "e": "🍢" },
-        { "hy": "ուտել", "tr": "utel", "ru": "есть, кушать", "e": "🍽️" },
-        { "hy": "խմել", "tr": "khmel", "ru": "пить", "e": "🥤" }
+        { "hy": "հաց", "tr": "hats", "ru": "хлеб", "en": "bread", "e": "🍞" },
+        { "hy": "ջուր", "tr": "jur", "ru": "вода", "en": "water", "e": "💧" },
+        { "hy": "միս", "tr": "mis", "ru": "мясо", "en": "meat", "e": "🥩" },
+        { "hy": "ձուկ", "tr": "dzuk", "ru": "рыба", "en": "fish", "e": "🐟" },
+        { "hy": "պանիր", "tr": "panir", "ru": "сыр", "en": "cheese", "e": "🧀" },
+        { "hy": "ձու", "tr": "dzu", "ru": "яйцо", "en": "egg", "e": "🥚" },
+        { "hy": "կաթ", "tr": "kat", "ru": "молоко", "en": "milk", "e": "🥛" },
+        { "hy": "սուրճ", "tr": "surch", "ru": "кофе", "en": "coffee", "e": "☕" },
+        { "hy": "թեյ", "tr": "tey", "ru": "чай", "en": "tea", "e": "🍵" },
+        { "hy": "գինի", "tr": "gini", "ru": "вино", "en": "wine", "e": "🍷" },
+        { "hy": "միրգ", "tr": "mirg", "ru": "фрукт", "en": "fruit", "e": "🍎" },
+        { "hy": "բանջարեղեն", "tr": "banjareghen", "ru": "овощи", "en": "vegetables", "e": "🥕" },
+        { "hy": "ծիրան", "tr": "tsiran", "ru": "абрикос", "en": "apricot", "e": "🍑" },
+        { "hy": "լավաշ", "tr": "lavash", "ru": "лаваш", "en": "lavash", "e": "🫓" },
+        { "hy": "խորոված", "tr": "khorovats", "ru": "шашлык", "en": "barbecue (khorovats)", "e": "🍢" },
+        { "hy": "ուտել", "tr": "utel", "ru": "есть, кушать", "en": "to eat", "e": "🍽️" },
+        { "hy": "խմել", "tr": "khmel", "ru": "пить", "en": "to drink", "e": "🥤" }
       ],
       "phrases": [
-        { "hy": "Սոված եմ", "tr": "Sovats em", "ru": "Я голоден" },
-        { "hy": "Ծարավ եմ", "tr": "Tsarav em", "ru": "Хочу пить" },
-        { "hy": "Համեղ է", "tr": "Hamegh e", "ru": "Вкусно" },
-        { "hy": "Անուշ լինի", "tr": "Anush lini", "ru": "Приятного аппетита" },
-        { "hy": "Կուշտ եմ", "tr": "Kusht em", "ru": "Я сыт" }
+        { "hy": "Սոված եմ", "tr": "Sovats em", "ru": "Я голоден", "en": "I'm hungry" },
+        { "hy": "Ծարավ եմ", "tr": "Tsarav em", "ru": "Хочу пить", "en": "I'm thirsty" },
+        { "hy": "Համեղ է", "tr": "Hamegh e", "ru": "Вкусно", "en": "It's tasty" },
+        { "hy": "Անուշ լինի", "tr": "Anush lini", "ru": "Приятного аппетита", "en": "Enjoy your meal" },
+        { "hy": "Կուշտ եմ", "tr": "Kusht em", "ru": "Я сыт", "en": "I'm full" }
       ],
       "sentences": [
-        { "hy": "Ես սուրճ եմ խմում", "ru": "Я пью кофе", "alt": ["Ես խմում եմ սուրճ"] },
-        { "hy": "Լավաշը համեղ է", "ru": "Лаваш вкусный" },
-        { "hy": "Ես միս չեմ ուտում", "ru": "Я не ем мясо" },
-        { "hy": "Տատիկը խորոված է պատրաստում", "ru": "Бабушка готовит шашлык" }
+        { "hy": "Ես սուրճ եմ խմում", "ru": "Я пью кофе", "en": "I am drinking coffee", "alt": ["Ես խմում եմ սուրճ"] },
+        { "hy": "Լավաշը համեղ է", "ru": "Лаваш вкусный", "en": "The lavash is tasty" },
+        { "hy": "Ես միս չեմ ուտում", "ru": "Я не ем мясо", "en": "I don't eat meat" },
+        { "hy": "Տատիկը խորոված է պատրաստում", "ru": "Бабушка готовит шашлык", "en": "Grandma is making barbecue" }
       ],
       "notes": [
         "Инфинитив оканчивается на -ել или -ալ: ուտել (есть), խմել (пить), կարդալ (читать).",
         "Армянский кофе — սուրճ: густой, сваренный в джезве. Его пьют в любое время дня.",
         "Лаваш внесён в список нематериального наследия ЮНЕСКО как армянская традиция."
+      ],
+      "notes_en": [
+        "The infinitive ends in -ել or -ալ: ուտել (to eat), խմել (to drink), կարդալ (to read).",
+        "Armenian coffee, սուրճ, is thick and brewed in a small pot (jazzve). People drink it at any time of day.",
+        "Lavash is on the UNESCO list of intangible heritage as an Armenian tradition."
       ]
     },
     {
       "id": "cafe",
       "title": "В кафе",
+      "title_en": "At the café",
       "subtitle": "Меню, счёт и «ми хат сурч»",
+      "subtitle_en": "Menu, bill and “mi hat surch”",
       "emoji": "☕",
       "host": "char_aram",
       "hostName": "Официант Арам",
+      "hostName_en": "Waiter Aram",
       "hostEmoji": "😎",
       "background": "bg_yerevan_street",
       "words": [
-        { "hy": "մենյու", "tr": "menyu", "ru": "меню", "e": "📋" },
-        { "hy": "մատուցող", "tr": "matutsogh", "ru": "официант", "e": "🤵" },
-        { "hy": "հաշիվ", "tr": "hashiv", "ru": "счёт", "e": "🧾" },
-        { "hy": "սեղան", "tr": "seghan", "ru": "стол", "e": "🪑" },
-        { "hy": "բաժակ", "tr": "bazhak", "ru": "стакан, бокал", "e": "🥛" },
-        { "hy": "պատառաքաղ", "tr": "patarrakagh", "ru": "вилка", "e": "🍴" },
-        { "hy": "դանակ", "tr": "danak", "ru": "нож", "e": "🔪" },
-        { "hy": "գդալ", "tr": "gdal", "ru": "ложка", "e": "🥄" },
-        { "hy": "աղցան", "tr": "aghtsan", "ru": "салат", "e": "🥗" },
-        { "hy": "ապուր", "tr": "apur", "ru": "суп", "e": "🍲" },
-        { "hy": "աղանդեր", "tr": "aghander", "ru": "десерт", "e": "🍰" },
-        { "hy": "շաքար", "tr": "shakar", "ru": "сахар", "e": "🍬" },
-        { "hy": "պատվիրել", "tr": "patvirel", "ru": "заказать", "e": "📝" },
-        { "hy": "վճարել", "tr": "vcharel", "ru": "платить", "e": "💳" }
+        { "hy": "մենյու", "tr": "menyu", "ru": "меню", "en": "menu", "e": "📋" },
+        { "hy": "մատուցող", "tr": "matutsogh", "ru": "официант", "en": "waiter", "e": "🤵" },
+        { "hy": "հաշիվ", "tr": "hashiv", "ru": "счёт", "en": "bill", "e": "🧾" },
+        { "hy": "սեղան", "tr": "seghan", "ru": "стол", "en": "table", "e": "🪑" },
+        { "hy": "բաժակ", "tr": "bazhak", "ru": "стакан, бокал", "en": "glass", "e": "🥛" },
+        { "hy": "պատառաքաղ", "tr": "patarrakagh", "ru": "вилка", "en": "fork", "e": "🍴" },
+        { "hy": "դանակ", "tr": "danak", "ru": "нож", "en": "knife", "e": "🔪" },
+        { "hy": "գդալ", "tr": "gdal", "ru": "ложка", "en": "spoon", "e": "🥄" },
+        { "hy": "աղցան", "tr": "aghtsan", "ru": "салат", "en": "salad", "e": "🥗" },
+        { "hy": "ապուր", "tr": "apur", "ru": "суп", "en": "soup", "e": "🍲" },
+        { "hy": "աղանդեր", "tr": "aghander", "ru": "десерт", "en": "dessert", "e": "🍰" },
+        { "hy": "շաքար", "tr": "shakar", "ru": "сахар", "en": "sugar", "e": "🍬" },
+        { "hy": "պատվիրել", "tr": "patvirel", "ru": "заказать", "en": "to order", "e": "📝" },
+        { "hy": "վճարել", "tr": "vcharel", "ru": "платить", "en": "to pay", "e": "💳" }
       ],
       "phrases": [
-        { "hy": "Մենյուն, խնդրեմ", "tr": "Menyun, khndrem", "ru": "Меню, пожалуйста" },
-        { "hy": "Հաշիվը, խնդրեմ", "tr": "Hashivy, khndrem", "ru": "Счёт, пожалуйста" },
-        { "hy": "Մի հատ սուրճ, խնդրեմ", "tr": "Mi hat surch, khndrem", "ru": "Один кофе, пожалуйста" },
-        { "hy": "Կարելի՞ է քարտով վճարել", "tr": "Kareli e kartov vcharel?", "ru": "Можно оплатить картой?" },
-        { "hy": "Առանց շաքարի", "tr": "Arrants shakari", "ru": "Без сахара" },
-        { "hy": "Ազատ սեղան կա՞", "tr": "Azat seghan ka?", "ru": "Есть свободный столик?" }
+        { "hy": "Մենյուն, խնդրեմ", "tr": "Menyun, khndrem", "ru": "Меню, пожалуйста", "en": "The menu, please" },
+        { "hy": "Հաշիվը, խնդրեմ", "tr": "Hashivy, khndrem", "ru": "Счёт, пожалуйста", "en": "The bill, please" },
+        { "hy": "Մի հատ սուրճ, խնդրեմ", "tr": "Mi hat surch, khndrem", "ru": "Один кофе, пожалуйста", "en": "One coffee, please" },
+        { "hy": "Կարելի՞ է քարտով վճարել", "tr": "Kareli e kartov vcharel?", "ru": "Можно оплатить картой?", "en": "Can I pay by card?" },
+        { "hy": "Առանց շաքարի", "tr": "Arrants shakari", "ru": "Без сахара", "en": "Without sugar" },
+        { "hy": "Ազատ սեղան կա՞", "tr": "Azat seghan ka?", "ru": "Есть свободный столик?", "en": "Is there a free table?" }
       ],
       "sentences": [
-        { "hy": "Ես ուզում եմ պատվիրել", "ru": "Я хочу заказать" },
-        { "hy": "Մի հատ սուրճ առանց շաքարի", "ru": "Один кофе без сахара" },
-        { "hy": "Կարելի՞ է քարտով վճարել", "ru": "Можно оплатить картой?" },
-        { "hy": "Երկու հոգու համար սեղան կա՞", "ru": "Есть столик на двоих?" }
+        { "hy": "Ես ուզում եմ պատվիրել", "ru": "Я хочу заказать", "en": "I want to order" },
+        { "hy": "Մի հատ սուրճ առանց շաքարի", "ru": "Один кофе без сахара", "en": "One coffee without sugar" },
+        { "hy": "Կարելի՞ է քարտով վճարել", "ru": "Можно оплатить картой?", "en": "Can I pay by card?" },
+        { "hy": "Երկու հոգու համար սեղան կա՞", "ru": "Есть столик на двоих?", "en": "Is there a table for two?" }
       ],
       "notes": [
         "Մի հատ — «одну штучку». Так в Ереване заказывают всё: մի հատ սուրճ, մի հատ ջուր.",
         "Официанта подзывают вежливо: «Ներողություն» или «Կներեք» (извините).",
         "В счёт часто уже включено обслуживание (սպասարկում) ~10%."
+      ],
+      "notes_en": [
+        "Մի հատ means “one piece”. That is how people in Yerevan order anything: մի հատ սուրճ, մի հատ ջուր.",
+        "Call a waiter politely with «Ներողություն» or «Կներեք» (excuse me).",
+        "The bill often already includes a service charge (սպասարկում) of about 10%."
       ]
     },
     {
       "id": "market",
       "title": "Рынок и магазин",
+      "title_en": "Market and shop",
       "subtitle": "Кило помидоров и немного торга",
+      "subtitle_en": "A kilo of tomatoes and a bit of haggling",
       "emoji": "🧺",
       "words": [
-        { "hy": "խանութ", "tr": "khanut", "ru": "магазин", "e": "🏪" },
-        { "hy": "սուպերմարկետ", "tr": "supermarket", "ru": "супермаркет", "e": "🛒" },
-        { "hy": "շուկա", "tr": "shuka", "ru": "рынок", "e": "🧺" },
-        { "hy": "կիլո", "tr": "kilo", "ru": "килограмм", "e": "⚖️" },
-        { "hy": "գին", "tr": "gin", "ru": "цена", "e": "🏷️" },
-        { "hy": "զեղչ", "tr": "zeghch", "ru": "скидка", "e": "🔖" },
-        { "hy": "տոպրակ", "tr": "toprak", "ru": "пакет", "e": "🛍️" },
-        { "hy": "լոլիկ", "tr": "lolik", "ru": "помидор", "e": "🍅" },
-        { "hy": "վարունգ", "tr": "varung", "ru": "огурец", "e": "🥒" },
-        { "hy": "կարտոֆիլ", "tr": "kartofil", "ru": "картошка", "e": "🥔" },
-        { "hy": "սոխ", "tr": "sokh", "ru": "лук", "e": "🧅" },
-        { "hy": "սխտոր", "tr": "skhtor", "ru": "чеснок", "e": "🧄" },
-        { "hy": "խաղող", "tr": "khaghogh", "ru": "виноград", "e": "🍇" },
-        { "hy": "նուռ", "tr": "nurr", "ru": "гранат", "e": "❤️" },
-        { "hy": "ձմերուկ", "tr": "dzmeruk", "ru": "арбуз", "e": "🍉" },
-        { "hy": "կանաչի", "tr": "kanachi", "ru": "зелень", "e": "🌿" }
+        { "hy": "խանութ", "tr": "khanut", "ru": "магазин", "en": "shop", "e": "🏪" },
+        { "hy": "սուպերմարկետ", "tr": "supermarket", "ru": "супермаркет", "en": "supermarket", "e": "🛒" },
+        { "hy": "շուկա", "tr": "shuka", "ru": "рынок", "en": "market", "e": "🧺" },
+        { "hy": "կիլո", "tr": "kilo", "ru": "килограмм", "en": "kilogram", "e": "⚖️" },
+        { "hy": "գին", "tr": "gin", "ru": "цена", "en": "price", "e": "🏷️" },
+        { "hy": "զեղչ", "tr": "zeghch", "ru": "скидка", "en": "discount", "e": "🔖" },
+        { "hy": "տոպրակ", "tr": "toprak", "ru": "пакет", "en": "plastic bag", "e": "🛍️" },
+        { "hy": "լոլիկ", "tr": "lolik", "ru": "помидор", "en": "tomato", "e": "🍅" },
+        { "hy": "վարունգ", "tr": "varung", "ru": "огурец", "en": "cucumber", "e": "🥒" },
+        { "hy": "կարտոֆիլ", "tr": "kartofil", "ru": "картошка", "en": "potato", "e": "🥔" },
+        { "hy": "սոխ", "tr": "sokh", "ru": "лук", "en": "onion", "e": "🧅" },
+        { "hy": "սխտոր", "tr": "skhtor", "ru": "чеснок", "en": "garlic", "e": "🧄" },
+        { "hy": "խաղող", "tr": "khaghogh", "ru": "виноград", "en": "grapes", "e": "🍇" },
+        { "hy": "նուռ", "tr": "nurr", "ru": "гранат", "en": "pomegranate", "e": "❤️" },
+        { "hy": "ձմերուկ", "tr": "dzmeruk", "ru": "арбуз", "en": "watermelon", "e": "🍉" },
+        { "hy": "կանաչի", "tr": "kanachi", "ru": "зелень", "en": "fresh herbs", "e": "🌿" }
       ],
       "phrases": [
-        { "hy": "Մեկ կիլո լոլիկ տվեք", "tr": "Mek kilo lolik tvek", "ru": "Дайте кило помидоров" },
-        { "hy": "Ինչքա՞ն արժե", "tr": "Inchkan arzhe?", "ru": "Сколько стоит?" },
-        { "hy": "Տոպրակ պե՞տք է", "tr": "Toprak petk e?", "ru": "Нужен пакет?" },
-        { "hy": "Զեղչ կա՞", "tr": "Zeghch ka?", "ru": "Есть скидка?" },
-        { "hy": "Թարմ է՞", "tr": "Tarm e?", "ru": "Свежее?" }
+        { "hy": "Մեկ կիլո լոլիկ տվեք", "tr": "Mek kilo lolik tvek", "ru": "Дайте кило помидоров", "en": "Give me a kilo of tomatoes" },
+        { "hy": "Ինչքա՞ն արժե", "tr": "Inchkan arzhe?", "ru": "Сколько стоит?", "en": "How much is it?" },
+        { "hy": "Տոպրակ պե՞տք է", "tr": "Toprak petk e?", "ru": "Нужен пакет?", "en": "Do you need a bag?" },
+        { "hy": "Զեղչ կա՞", "tr": "Zeghch ka?", "ru": "Есть скидка?", "en": "Is there a discount?" },
+        { "hy": "Թարմ է՞", "tr": "Tarm e?", "ru": "Свежее?", "en": "Is it fresh?" }
       ],
       "sentences": [
-        { "hy": "Կես կիլո խաղող տվեք", "ru": "Дайте полкило винограда" },
-        { "hy": "Նուռը շատ թանկ է", "ru": "Гранат очень дорогой" },
-        { "hy": "Ես շուկա եմ գնում", "ru": "Я иду на рынок" },
-        { "hy": "Լոլիկն ինչքա՞ն արժե", "ru": "Сколько стоят помидоры?" }
+        { "hy": "Կես կիլո խաղող տվեք", "ru": "Дайте полкило винограда", "en": "Give me half a kilo of grapes" },
+        { "hy": "Նուռը շատ թանկ է", "ru": "Гранат очень дорогой", "en": "The pomegranate is very expensive" },
+        { "hy": "Ես շուկա եմ գնում", "ru": "Я иду на рынок", "en": "I am going to the market" },
+        { "hy": "Լոլիկն ինչքա՞ն արժե", "ru": "Сколько стоят помидоры?", "en": "How much are the tomatoes?" }
       ],
       "notes": [
         "Կես — половина: կես կիլո (полкило), ժամը երեքն անց կես (полчетвёртого).",
         "На рынке (например, ГУМ-шука в Ереване) принято пробовать и можно немного торговаться.",
         "Гранат (նուռ) — символ Армении: он на сувенирах, в орнаментах и в фильме «Цвет граната»."
+      ],
+      "notes_en": [
+        "Կես means half: կես կիլո (half a kilo), ժամը երեքն անց կես (half past three).",
+        "At a market (such as GUM in Yerevan) it is normal to taste things and haggle a little.",
+        "The pomegranate (նուռ) is a symbol of Armenia: you see it on souvenirs, in ornaments and in the film “The Color of Pomegranates”."
       ]
     },
     {
       "id": "home",
       "title": "Дом и квартира",
+      "title_en": "House and flat",
       "subtitle": "Комнаты, мебель, соседи",
+      "subtitle_en": "Rooms, furniture, neighbours",
       "emoji": "🛋️",
       "words": [
-        { "hy": "տուն", "tr": "tun", "ru": "дом", "e": "🏠" },
-        { "hy": "բնակարան", "tr": "bnakaran", "ru": "квартира", "e": "🏢" },
-        { "hy": "սենյակ", "tr": "senyak", "ru": "комната", "e": "🚪" },
-        { "hy": "խոհանոց", "tr": "khohanots", "ru": "кухня", "e": "🍳" },
-        { "hy": "ննջասենյակ", "tr": "nnjasenyak", "ru": "спальня", "e": "🛏️" },
-        { "hy": "լոգարան", "tr": "logaran", "ru": "ванная", "e": "🛁" },
-        { "hy": "պատուհան", "tr": "patuhan", "ru": "окно", "e": "🪟" },
-        { "hy": "դուռ", "tr": "durr", "ru": "дверь", "e": "🚪" },
-        { "hy": "մահճակալ", "tr": "mahchakal", "ru": "кровать", "e": "🛌" },
-        { "hy": "բազմոց", "tr": "bazmots", "ru": "диван", "e": "🛋️" },
-        { "hy": "սառնարան", "tr": "sarrnaran", "ru": "холодильник", "e": "🧊" },
-        { "hy": "պատշգամբ", "tr": "patshgamb", "ru": "балкон", "e": "🌇" },
-        { "hy": "բանալի", "tr": "banali", "ru": "ключ", "e": "🔑" },
-        { "hy": "հարևան", "tr": "harevan", "ru": "сосед", "e": "🙋" },
-        { "hy": "հարկ", "tr": "hark", "ru": "этаж", "e": "🏢" },
-        { "hy": "վերելակ", "tr": "verelak", "ru": "лифт", "e": "🛗" }
+        { "hy": "տուն", "tr": "tun", "ru": "дом", "en": "house", "e": "🏠" },
+        { "hy": "բնակարան", "tr": "bnakaran", "ru": "квартира", "en": "flat, apartment", "e": "🏢" },
+        { "hy": "սենյակ", "tr": "senyak", "ru": "комната", "en": "room", "e": "🚪" },
+        { "hy": "խոհանոց", "tr": "khohanots", "ru": "кухня", "en": "kitchen", "e": "🍳" },
+        { "hy": "ննջասենյակ", "tr": "nnjasenyak", "ru": "спальня", "en": "bedroom", "e": "🛏️" },
+        { "hy": "լոգարան", "tr": "logaran", "ru": "ванная", "en": "bathroom", "e": "🛁" },
+        { "hy": "պատուհան", "tr": "patuhan", "ru": "окно", "en": "window", "e": "🪟" },
+        { "hy": "դուռ", "tr": "durr", "ru": "дверь", "en": "door", "e": "🚪" },
+        { "hy": "մահճակալ", "tr": "mahchakal", "ru": "кровать", "en": "bed", "e": "🛌" },
+        { "hy": "բազմոց", "tr": "bazmots", "ru": "диван", "en": "sofa", "e": "🛋️" },
+        { "hy": "սառնարան", "tr": "sarrnaran", "ru": "холодильник", "en": "fridge", "e": "🧊" },
+        { "hy": "պատշգամբ", "tr": "patshgamb", "ru": "балкон", "en": "balcony", "e": "🌇" },
+        { "hy": "բանալի", "tr": "banali", "ru": "ключ", "en": "key", "e": "🔑" },
+        { "hy": "հարևան", "tr": "harevan", "ru": "сосед", "en": "neighbour", "e": "🙋" },
+        { "hy": "հարկ", "tr": "hark", "ru": "этаж", "en": "floor, storey", "e": "🏢" },
+        { "hy": "վերելակ", "tr": "verelak", "ru": "лифт", "en": "lift, elevator", "e": "🛗" }
       ],
       "phrases": [
-        { "hy": "Ես բնակարան եմ վարձում", "tr": "Yes bnakaran em vardzum", "ru": "Я снимаю квартиру" },
-        { "hy": "Քանի՞ սենյակ կա", "tr": "Kani senyak ka?", "ru": "Сколько комнат?" },
-        { "hy": "Վերելակը չի աշխատում", "tr": "Verelaky chi ashkhatum", "ru": "Лифт не работает" },
-        { "hy": "Բարի գալուստ", "tr": "Bari galust", "ru": "Добро пожаловать" }
+        { "hy": "Ես բնակարան եմ վարձում", "tr": "Yes bnakaran em vardzum", "ru": "Я снимаю квартиру", "en": "I rent a flat" },
+        { "hy": "Քանի՞ սենյակ կա", "tr": "Kani senyak ka?", "ru": "Сколько комнат?", "en": "How many rooms are there?" },
+        { "hy": "Վերելակը չի աշխատում", "tr": "Verelaky chi ashkhatum", "ru": "Лифт не работает", "en": "The lift is not working" },
+        { "hy": "Բարի գալուստ", "tr": "Bari galust", "ru": "Добро пожаловать", "en": "Welcome" }
       ],
       "sentences": [
-        { "hy": "Խոհանոցը մեծ է", "ru": "Кухня большая" },
-        { "hy": "Բանալին սեղանին է", "ru": "Ключ на столе" },
-        { "hy": "Մեր բնակարանը հինգերորդ հարկում է", "ru": "Наша квартира на пятом этаже" },
-        { "hy": "Ես տանն եմ", "ru": "Я дома" }
+        { "hy": "Խոհանոցը մեծ է", "ru": "Кухня большая", "en": "The kitchen is big" },
+        { "hy": "Բանալին սեղանին է", "ru": "Ключ на столе", "en": "The key is on the table" },
+        { "hy": "Մեր բնակարանը հինգերորդ հարկում է", "ru": "Наша квартира на пятом этаже", "en": "Our flat is on the fifth floor" },
+        { "hy": "Ես տանն եմ", "ru": "Я дома", "en": "I am at home" }
       ],
       "notes": [
         "Окончание -ում = «в»: սենյակում — в комнате, հարկում — на этаже.",
         "Окончание -ին иногда значит «на»: սեղանին — на столе.",
         "Ննջասենյակ = ննջել (спать) + սենյակ (комната). Армянский любит составные слова!"
+      ],
+      "notes_en": [
+        "The ending -ում means “in”: սենյակում (in the room), հարկում (on the floor).",
+        "The ending -ին sometimes means “on”: սեղանին (on the table).",
+        "Ննջասենյակ = ննջել (to sleep) + սենյակ (room). Armenian loves compound words!"
       ]
     },
     {
       "id": "clothes",
       "title": "Одежда",
+      "title_en": "Clothes",
       "subtitle": "Примерка и размеры",
+      "subtitle_en": "Trying on and sizes",
       "emoji": "👕",
       "host": "char_aram",
       "hostName": "Продавец Арам",
+      "hostName_en": "Shop assistant Aram",
       "hostEmoji": "😎",
       "background": "bg_yerevan_street",
       "words": [
-        { "hy": "հագուստ", "tr": "hagust", "ru": "одежда", "e": "👚" },
-        { "hy": "վերնաշապիկ", "tr": "vernashapik", "ru": "рубашка", "e": "👔" },
-        { "hy": "շապիկ", "tr": "shapik", "ru": "футболка", "e": "👕" },
-        { "hy": "տաբատ", "tr": "tabat", "ru": "брюки", "e": "👖" },
-        { "hy": "ջինս", "tr": "jins", "ru": "джинсы", "e": "👖" },
-        { "hy": "զգեստ", "tr": "zgest", "ru": "платье", "e": "👗" },
-        { "hy": "կոշիկ", "tr": "koshik", "ru": "обувь, туфли", "e": "👞" },
-        { "hy": "բաճկոն", "tr": "bachkon", "ru": "куртка", "e": "🧥" },
-        { "hy": "գլխարկ", "tr": "glkhark", "ru": "шапка, кепка", "e": "🧢" },
-        { "hy": "գուլպա", "tr": "gulpa", "ru": "носок", "e": "🧦" },
-        { "hy": "շարֆ", "tr": "sharf", "ru": "шарф", "e": "🧣" },
-        { "hy": "պայուսակ", "tr": "payusak", "ru": "сумка", "e": "👜" },
-        { "hy": "չափս", "tr": "chaps", "ru": "размер", "e": "📏" },
-        { "hy": "հագնել", "tr": "hagnel", "ru": "надевать", "e": "🧥" }
+        { "hy": "հագուստ", "tr": "hagust", "ru": "одежда", "en": "clothes", "e": "👚" },
+        { "hy": "վերնաշապիկ", "tr": "vernashapik", "ru": "рубашка", "en": "shirt", "e": "👔" },
+        { "hy": "շապիկ", "tr": "shapik", "ru": "футболка", "en": "T-shirt", "e": "👕" },
+        { "hy": "տաբատ", "tr": "tabat", "ru": "брюки", "en": "trousers", "e": "👖" },
+        { "hy": "ջինս", "tr": "jins", "ru": "джинсы", "en": "jeans", "e": "👖" },
+        { "hy": "զգեստ", "tr": "zgest", "ru": "платье", "en": "dress", "e": "👗" },
+        { "hy": "կոշիկ", "tr": "koshik", "ru": "обувь, туфли", "en": "shoes", "e": "👞" },
+        { "hy": "բաճկոն", "tr": "bachkon", "ru": "куртка", "en": "jacket", "e": "🧥" },
+        { "hy": "գլխարկ", "tr": "glkhark", "ru": "шапка, кепка", "en": "hat, cap", "e": "🧢" },
+        { "hy": "գուլպա", "tr": "gulpa", "ru": "носок", "en": "sock", "e": "🧦" },
+        { "hy": "շարֆ", "tr": "sharf", "ru": "шарф", "en": "scarf", "e": "🧣" },
+        { "hy": "պայուսակ", "tr": "payusak", "ru": "сумка", "en": "bag", "e": "👜" },
+        { "hy": "չափս", "tr": "chaps", "ru": "размер", "en": "size", "e": "📏" },
+        { "hy": "հագնել", "tr": "hagnel", "ru": "надевать", "en": "to put on", "e": "🧥" }
       ],
       "phrases": [
-        { "hy": "Կարո՞ղ եմ փորձել", "tr": "Karogh em portsel?", "ru": "Можно примерить?" },
-        { "hy": "Ավելի մեծ չափս ունե՞ք", "tr": "Aveli mets chaps unek?", "ru": "Есть размер побольше?" },
-        { "hy": "Սա ինձ սազում է", "tr": "Sa indz sazum e", "ru": "Мне это идёт" },
-        { "hy": "Որտե՞ղ է հանդերձարանը", "tr": "Vortegh e handerdzarany?", "ru": "Где примерочная?" }
+        { "hy": "Կարո՞ղ եմ փորձել", "tr": "Karogh em portsel?", "ru": "Можно примерить?", "en": "Can I try it on?" },
+        { "hy": "Ավելի մեծ չափս ունե՞ք", "tr": "Aveli mets chaps unek?", "ru": "Есть размер побольше?", "en": "Do you have a bigger size?" },
+        { "hy": "Սա ինձ սազում է", "tr": "Sa indz sazum e", "ru": "Мне это идёт", "en": "This suits me" },
+        { "hy": "Որտե՞ղ է հանդերձարանը", "tr": "Vortegh e handerdzarany?", "ru": "Где примерочная?", "en": "Where is the fitting room?" }
       ],
       "sentences": [
-        { "hy": "Այս բաճկոնը տաք է", "ru": "Эта куртка тёплая" },
-        { "hy": "Ես նոր կոշիկ եմ ուզում", "ru": "Я хочу новую обувь" },
-        { "hy": "Նա կարմիր զգեստ է հագել", "ru": "Она надела красное платье" }
+        { "hy": "Այս բաճկոնը տաք է", "ru": "Эта куртка тёплая", "en": "This jacket is warm" },
+        { "hy": "Ես նոր կոշիկ եմ ուզում", "ru": "Я хочу новую обувь", "en": "I want new shoes" },
+        { "hy": "Նա կարմիր զգեստ է հագել", "ru": "Она надела красное платье", "en": "She put on a red dress" }
       ],
       "notes": [
         "Այս — «этот» перед существительным: այս շապիկը — эта футболка.",
         "Ավելի = «более»: ավելի մեծ (больше), ավելի փոքր (меньше), ավելի էժան (дешевле).",
         "Կոշիկ — и одна туфля, и обувь вообще: նոր կոշիկ — новая обувь."
+      ],
+      "notes_en": [
+        "Այս is “this” before a noun: այս շապիկը, this T-shirt.",
+        "Ավելի means “more”: ավելի մեծ (bigger), ավելի փոքր (smaller), ավելի էժան (cheaper).",
+        "Կոշիկ is both one shoe and footwear in general: նոր կոշիկ, new shoes."
       ]
     },
     {
       "id": "time",
       "title": "Время",
+      "title_en": "Time",
       "subtitle": "Который час? Сегодня, завтра, сейчас",
+      "subtitle_en": "What time is it? Today, tomorrow, now",
       "emoji": "⏰",
       "words": [
-        { "hy": "ժամ", "tr": "zham", "ru": "час, время", "e": "⏰" },
-        { "hy": "րոպե", "tr": "rope", "ru": "минута", "e": "⏱️" },
-        { "hy": "վայրկյան", "tr": "vayrkyan", "ru": "секунда", "e": "⏲️" },
-        { "hy": "առավոտ", "tr": "arravot", "ru": "утро", "e": "🌅" },
-        { "hy": "ցերեկ", "tr": "tserek", "ru": "день (время суток)", "e": "🌞" },
-        { "hy": "երեկո", "tr": "yereko", "ru": "вечер", "e": "🌆" },
-        { "hy": "գիշեր", "tr": "gisher", "ru": "ночь", "e": "🌙" },
-        { "hy": "այսօր", "tr": "aysor", "ru": "сегодня", "e": "📅" },
-        { "hy": "վաղը", "tr": "vaghy", "ru": "завтра", "e": "➡️" },
-        { "hy": "երեկ", "tr": "yerek", "ru": "вчера", "e": "⬅️" },
-        { "hy": "հիմա", "tr": "hima", "ru": "сейчас", "e": "⚡" },
-        { "hy": "ուշ", "tr": "ush", "ru": "поздно", "e": "🐢" },
-        { "hy": "շուտ", "tr": "shut", "ru": "рано, быстро", "e": "🐇" },
-        { "hy": "կես", "tr": "kes", "ru": "половина", "e": "🌓" }
+        { "hy": "ժամ", "tr": "zham", "ru": "час, время", "en": "hour, time", "e": "⏰" },
+        { "hy": "րոպե", "tr": "rope", "ru": "минута", "en": "minute", "e": "⏱️" },
+        { "hy": "վայրկյան", "tr": "vayrkyan", "ru": "секунда", "en": "second", "e": "⏲️" },
+        { "hy": "առավոտ", "tr": "arravot", "ru": "утро", "en": "morning", "e": "🌅" },
+        { "hy": "ցերեկ", "tr": "tserek", "ru": "день (время суток)", "en": "daytime", "e": "🌞" },
+        { "hy": "երեկո", "tr": "yereko", "ru": "вечер", "en": "evening", "e": "🌆" },
+        { "hy": "գիշեր", "tr": "gisher", "ru": "ночь", "en": "night", "e": "🌙" },
+        { "hy": "այսօր", "tr": "aysor", "ru": "сегодня", "en": "today", "e": "📅" },
+        { "hy": "վաղը", "tr": "vaghy", "ru": "завтра", "en": "tomorrow", "e": "➡️" },
+        { "hy": "երեկ", "tr": "yerek", "ru": "вчера", "en": "yesterday", "e": "⬅️" },
+        { "hy": "հիմա", "tr": "hima", "ru": "сейчас", "en": "now", "e": "⚡" },
+        { "hy": "ուշ", "tr": "ush", "ru": "поздно", "en": "late", "e": "🐢" },
+        { "hy": "շուտ", "tr": "shut", "ru": "рано, быстро", "en": "early, soon", "e": "🐇" },
+        { "hy": "կես", "tr": "kes", "ru": "половина", "en": "half", "e": "🌓" }
       ],
       "phrases": [
-        { "hy": "Ժամը քանի՞սն է", "tr": "Zhamy kanisn e?", "ru": "Который час?" },
-        { "hy": "Ժամը երեքն է", "tr": "Zhamy yerekn e", "ru": "Три часа" },
-        { "hy": "Ուշանում եմ", "tr": "Ushanum em", "ru": "Я опаздываю" },
-        { "hy": "Հինգ րոպեից", "tr": "Hing ropeyits", "ru": "Через пять минут" },
-        { "hy": "Ժամանակ չունեմ", "tr": "Zhamanak chunem", "ru": "Нет времени" }
+        { "hy": "Ժամը քանի՞սն է", "tr": "Zhamy kanisn e?", "ru": "Который час?", "en": "What time is it?" },
+        { "hy": "Ժամը երեքն է", "tr": "Zhamy yerekn e", "ru": "Три часа", "en": "It's three o'clock" },
+        { "hy": "Ուշանում եմ", "tr": "Ushanum em", "ru": "Я опаздываю", "en": "I'm running late" },
+        { "hy": "Հինգ րոպեից", "tr": "Hing ropeyits", "ru": "Через пять минут", "en": "In five minutes" },
+        { "hy": "Ժամանակ չունեմ", "tr": "Zhamanak chunem", "ru": "Нет времени", "en": "I have no time" }
       ],
       "sentences": [
-        { "hy": "Ժամը տասն է", "ru": "Сейчас десять часов" },
-        { "hy": "Վաղը առավոտյան հանդիպենք", "ru": "Встретимся завтра утром" },
-        { "hy": "Ես հիմա տանն եմ", "ru": "Я сейчас дома" },
-        { "hy": "Հինգ րոպեից կգամ", "ru": "Приду через пять минут" }
+        { "hy": "Ժամը տասն է", "ru": "Сейчас десять часов", "en": "It is ten o'clock now" },
+        { "hy": "Վաղը առավոտյան հանդիպենք", "ru": "Встретимся завтра утром", "en": "Let's meet tomorrow morning" },
+        { "hy": "Ես հիմա տանն եմ", "ru": "Я сейчас дома", "en": "I am at home now" },
+        { "hy": "Հինգ րոպեից կգամ", "ru": "Приду через пять минут", "en": "I'll come in five minutes" }
       ],
       "notes": [
         "Время говорят с артиклем: ժամը երկուսն է — два часа, ժամը տասն է — десять.",
         "-ից после времени = «через»: հինգ րոպեից — через пять минут.",
         "Առավոտյան, երեկոյան — «утром», «вечером».",
         "Армянские «пять минут» могут длиться полчаса 😉"
+      ],
+      "notes_en": [
+        "Time is told with the article: ժամը երկուսն է is two o'clock, ժամը տասն է is ten.",
+        "-ից after a time means “in”: հինգ րոպեից, in five minutes.",
+        "Առավոտյան and երեկոյան mean “in the morning” and “in the evening”.",
+        "Armenian “five minutes” can easily last half an hour 😉"
       ]
     },
     {
       "id": "days",
       "title": "Дни и месяцы",
+      "title_en": "Days and months",
       "subtitle": "Неделя, выходные, календарь",
+      "subtitle_en": "Week, weekend, calendar",
       "emoji": "📅",
       "words": [
-        { "hy": "երկուշաբթի", "tr": "yerkushabti", "ru": "понедельник", "e": "1️⃣" },
-        { "hy": "երեքշաբթի", "tr": "yerekshabti", "ru": "вторник", "e": "2️⃣" },
-        { "hy": "չորեքշաբթի", "tr": "chorekshabti", "ru": "среда", "e": "3️⃣" },
-        { "hy": "հինգշաբթի", "tr": "hingshabti", "ru": "четверг", "e": "4️⃣" },
-        { "hy": "ուրբաթ", "tr": "urbat", "ru": "пятница", "e": "5️⃣" },
-        { "hy": "շաբաթ", "tr": "shabat", "ru": "суббота / неделя", "e": "6️⃣" },
-        { "hy": "կիրակի", "tr": "kiraki", "ru": "воскресенье", "e": "7️⃣" },
-        { "hy": "օր", "tr": "or", "ru": "день", "e": "☀️" },
-        { "hy": "ամիս", "tr": "amis", "ru": "месяц", "e": "🗓️" },
-        { "hy": "տարի", "tr": "tari", "ru": "год", "e": "🎆" },
-        { "hy": "հունվար", "tr": "hunvar", "ru": "январь", "e": "❄️" },
-        { "hy": "մայիս", "tr": "mayis", "ru": "май", "e": "🌷" },
-        { "hy": "օգոստոս", "tr": "ogostos", "ru": "август", "e": "🏖️" },
-        { "hy": "դեկտեմբեր", "tr": "dektember", "ru": "декабрь", "e": "🎄" },
-        { "hy": "հանգստյան օր", "tr": "hangstyan or", "ru": "выходной", "e": "😴" }
+        { "hy": "երկուշաբթի", "tr": "yerkushabti", "ru": "понедельник", "en": "Monday", "e": "1️⃣" },
+        { "hy": "երեքշաբթի", "tr": "yerekshabti", "ru": "вторник", "en": "Tuesday", "e": "2️⃣" },
+        { "hy": "չորեքշաբթի", "tr": "chorekshabti", "ru": "среда", "en": "Wednesday", "e": "3️⃣" },
+        { "hy": "հինգշաբթի", "tr": "hingshabti", "ru": "четверг", "en": "Thursday", "e": "4️⃣" },
+        { "hy": "ուրբաթ", "tr": "urbat", "ru": "пятница", "en": "Friday", "e": "5️⃣" },
+        { "hy": "շաբաթ", "tr": "shabat", "ru": "суббота / неделя", "en": "Saturday / week", "e": "6️⃣" },
+        { "hy": "կիրակի", "tr": "kiraki", "ru": "воскресенье", "en": "Sunday", "e": "7️⃣" },
+        { "hy": "օր", "tr": "or", "ru": "день", "en": "day", "e": "☀️" },
+        { "hy": "ամիս", "tr": "amis", "ru": "месяц", "en": "month", "e": "🗓️" },
+        { "hy": "տարի", "tr": "tari", "ru": "год", "en": "year", "e": "🎆" },
+        { "hy": "հունվար", "tr": "hunvar", "ru": "январь", "en": "January", "e": "❄️" },
+        { "hy": "մայիս", "tr": "mayis", "ru": "май", "en": "May", "e": "🌷" },
+        { "hy": "օգոստոս", "tr": "ogostos", "ru": "август", "en": "August", "e": "🏖️" },
+        { "hy": "դեկտեմբեր", "tr": "dektember", "ru": "декабрь", "en": "December", "e": "🎄" },
+        { "hy": "հանգստյան օր", "tr": "hangstyan or", "ru": "выходной", "en": "day off", "e": "😴" }
       ],
       "phrases": [
-        { "hy": "Այսօր ի՞նչ օր է", "tr": "Aysor inch or e?", "ru": "Какой сегодня день?" },
-        { "hy": "Ուրբաթ երեկոյան", "tr": "Urbat yerekoyan", "ru": "В пятницу вечером" },
-        { "hy": "Հաջորդ շաբաթ", "tr": "Hajord shabat", "ru": "На следующей неделе" },
-        { "hy": "Ամեն օր", "tr": "Amen or", "ru": "Каждый день" }
+        { "hy": "Այսօր ի՞նչ օր է", "tr": "Aysor inch or e?", "ru": "Какой сегодня день?", "en": "What day is it today?" },
+        { "hy": "Ուրբաթ երեկոյան", "tr": "Urbat yerekoyan", "ru": "В пятницу вечером", "en": "On Friday evening" },
+        { "hy": "Հաջորդ շաբաթ", "tr": "Hajord shabat", "ru": "На следующей неделе", "en": "Next week" },
+        { "hy": "Ամեն օր", "tr": "Amen or", "ru": "Каждый день", "en": "Every day" }
       ],
       "sentences": [
-        { "hy": "Այսօր կիրակի է", "ru": "Сегодня воскресенье" },
-        { "hy": "Ես երկուշաբթի աշխատում եմ", "ru": "Я работаю в понедельник" },
-        { "hy": "Իմ ծննդյան օրը մայիսին է", "ru": "Мой день рождения в мае" }
+        { "hy": "Այսօր կիրակի է", "ru": "Сегодня воскресенье", "en": "Today is Sunday" },
+        { "hy": "Ես երկուշաբթի աշխատում եմ", "ru": "Я работаю в понедельник", "en": "I work on Monday" },
+        { "hy": "Իմ ծննդյան օրը մայիսին է", "ru": "Мой день рождения в мае", "en": "My birthday is in May" }
       ],
       "notes": [
         "Дни недели считаются от субботы: երկու-շաբթի = «второй после шабата», երեք-շաբթի = «третий»…",
         "Շաբաթ значит и «суббота», и «неделя»: հաջորդ շաբաթ — на следующей неделе.",
         "Месяцы похожи на русские: հունվար, փետրվար, մարտ, ապրիլ, մայիս, հունիս…"
+      ],
+      "notes_en": [
+        "Weekdays are counted from Saturday: երկու-շաբթի is “second after Sabbath”, երեք-շաբթի is “third”…",
+        "Շաբաթ means both “Saturday” and “week”: հաջորդ շաբաթ, next week.",
+        "The month names will sound familiar: հունվար, փետրվար, մարտ, ապրիլ, մայիս, հունիս…"
       ]
     },
     {
       "id": "weather",
       "title": "Погода",
+      "title_en": "Weather",
       "subtitle": "Жара, дождь и времена года",
+      "subtitle_en": "Heat, rain and seasons",
       "emoji": "🌦️",
       "background": "bg_yerevan_street",
       "palette": "morning",
       "words": [
-        { "hy": "եղանակ", "tr": "yeghanak", "ru": "погода", "e": "🌤️" },
-        { "hy": "արև", "tr": "arev", "ru": "солнце", "e": "☀️" },
-        { "hy": "անձրև", "tr": "andzrev", "ru": "дождь", "e": "🌧️" },
-        { "hy": "ձյուն", "tr": "dzyun", "ru": "снег", "e": "❄️" },
-        { "hy": "քամի", "tr": "kami", "ru": "ветер", "e": "💨" },
-        { "hy": "ամպ", "tr": "amp", "ru": "облако", "e": "☁️" },
-        { "hy": "շոգ", "tr": "shog", "ru": "жара, жарко", "e": "🥵" },
-        { "hy": "ցուրտ", "tr": "tsurt", "ru": "холод, холодно", "e": "🥶" },
-        { "hy": "տաք", "tr": "tak", "ru": "тёплый", "e": "🌡️" },
-        { "hy": "գարուն", "tr": "garun", "ru": "весна", "e": "🌸" },
-        { "hy": "ամառ", "tr": "amarr", "ru": "лето", "e": "🏖️" },
-        { "hy": "աշուն", "tr": "ashun", "ru": "осень", "e": "🍂" },
-        { "hy": "ձմեռ", "tr": "dzmerr", "ru": "зима", "e": "⛄" },
-        { "hy": "աստիճան", "tr": "astichan", "ru": "градус", "e": "🌡️" }
+        { "hy": "եղանակ", "tr": "yeghanak", "ru": "погода", "en": "weather", "e": "🌤️" },
+        { "hy": "արև", "tr": "arev", "ru": "солнце", "en": "sun", "e": "☀️" },
+        { "hy": "անձրև", "tr": "andzrev", "ru": "дождь", "en": "rain", "e": "🌧️" },
+        { "hy": "ձյուն", "tr": "dzyun", "ru": "снег", "en": "snow", "e": "❄️" },
+        { "hy": "քամի", "tr": "kami", "ru": "ветер", "en": "wind", "e": "💨" },
+        { "hy": "ամպ", "tr": "amp", "ru": "облако", "en": "cloud", "e": "☁️" },
+        { "hy": "շոգ", "tr": "shog", "ru": "жара, жарко", "en": "heat, hot", "e": "🥵" },
+        { "hy": "ցուրտ", "tr": "tsurt", "ru": "холод, холодно", "en": "cold", "e": "🥶" },
+        { "hy": "տաք", "tr": "tak", "ru": "тёплый", "en": "warm", "e": "🌡️" },
+        { "hy": "գարուն", "tr": "garun", "ru": "весна", "en": "spring", "e": "🌸" },
+        { "hy": "ամառ", "tr": "amarr", "ru": "лето", "en": "summer", "e": "🏖️" },
+        { "hy": "աշուն", "tr": "ashun", "ru": "осень", "en": "autumn", "e": "🍂" },
+        { "hy": "ձմեռ", "tr": "dzmerr", "ru": "зима", "en": "winter", "e": "⛄" },
+        { "hy": "աստիճան", "tr": "astichan", "ru": "градус", "en": "degree", "e": "🌡️" }
       ],
       "phrases": [
-        { "hy": "Այսօր շոգ է", "tr": "Aysor shog e", "ru": "Сегодня жарко" },
-        { "hy": "Անձրև է գալիս", "tr": "Andzrev e galis", "ru": "Идёт дождь" },
-        { "hy": "Ցուրտ է", "tr": "Tsurt e", "ru": "Холодно" },
-        { "hy": "Ինչպիսի՞ եղանակ է", "tr": "Inchpisi yeghanak e?", "ru": "Какая погода?" }
+        { "hy": "Այսօր շոգ է", "tr": "Aysor shog e", "ru": "Сегодня жарко", "en": "It's hot today" },
+        { "hy": "Անձրև է գալիս", "tr": "Andzrev e galis", "ru": "Идёт дождь", "en": "It's raining" },
+        { "hy": "Ցուրտ է", "tr": "Tsurt e", "ru": "Холодно", "en": "It's cold" },
+        { "hy": "Ինչպիսի՞ եղանակ է", "tr": "Inchpisi yeghanak e?", "ru": "Какая погода?", "en": "What's the weather like?" }
       ],
       "sentences": [
-        { "hy": "Ամռանը Երևանում շատ շոգ է", "ru": "Летом в Ереване очень жарко" },
-        { "hy": "Վաղը ձյուն կգա", "ru": "Завтра пойдёт снег" },
-        { "hy": "Այսօր արևոտ է", "ru": "Сегодня солнечно" }
+        { "hy": "Ամռանը Երևանում շատ շոգ է", "ru": "Летом в Ереване очень жарко", "en": "It is very hot in Yerevan in summer" },
+        { "hy": "Վաղը ձյուն կգա", "ru": "Завтра пойдёт снег", "en": "It will snow tomorrow" },
+        { "hy": "Այսօր արևոտ է", "ru": "Сегодня солнечно", "en": "It is sunny today" }
       ],
       "notes": [
         "Про дождь и снег говорят «приходит»: անձրև է գալիս — идёт (приходит) дождь.",
         "Времена года с окончанием -ը/-անը = «когда»: ամռանը — летом, ձմռանը — зимой.",
         "Летом в Ереване бывает +40°, а в горах в это время можно найти снег."
+      ],
+      "notes_en": [
+        "Rain and snow “come” in Armenian: անձրև է գալիս means it is raining.",
+        "Seasons with the ending -ը/-անը mean “in”: ամռանը (in summer), ձմռանը (in winter).",
+        "Summers in Yerevan can reach +40°C, while you can still find snow in the mountains."
       ]
     }
   ]

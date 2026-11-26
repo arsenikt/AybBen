@@ -1,3 +1,4 @@
+import '../../core/l10n/l10n.dart';
 /// Daily Challenge: one goal per calendar day, picked deterministically from
 /// the date so every player gets the same task on the same day.
 enum DailyGoal { winGames, reachCombo, earnCoins }
@@ -10,9 +11,9 @@ class DailyChallenge {
   final int reward;
 
   String get title => switch (goal) {
-    DailyGoal.winGames => 'Пройди $target мини-игр',
-    DailyGoal.reachCombo => 'Собери комбо x$target',
-    DailyGoal.earnCoins => 'Заработай $target монет',
+    DailyGoal.winGames => tr('Пройди $target мини-игр', 'Complete $target mini-games'),
+    DailyGoal.reachCombo => tr('Собери комбо x$target', 'Reach a x$target combo'),
+    DailyGoal.earnCoins => tr('Заработай $target монет', 'Earn $target coins'),
   };
 
   static const _pool = [

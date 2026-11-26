@@ -12,6 +12,7 @@ import '../../data/armenian_alphabet.dart';
 import '../../engine/difficulty.dart';
 import '../meta/daily_challenge.dart';
 import '../meta/player_state.dart';
+import '../../core/l10n/l10n.dart';
 
 /// Detailed progress: level, weekly activity, skills, sections, difficulty.
 class ProgressScreen extends ConsumerWidget {
@@ -26,12 +27,12 @@ class ProgressScreen extends ConsumerWidget {
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        title: const Text('Мой прогресс', style: TextStyle(fontWeight: FontWeight.w900)),
+        title: Text(tr('Мой прогресс', 'My progress'), style: TextStyle(fontWeight: FontWeight.w900)),
       ),
       body: Stack(
         fit: StackFit.expand,
         children: [
-          const ScreenBackdrop(dim: .65),
+          const ScreenBackdrop(dim: .66, soft: true),
           SafeArea(
             child:
                 course == null
@@ -41,12 +42,12 @@ class ProgressScreen extends ConsumerWidget {
                       children: [
                         _LevelCard(player: player),
                         const SizedBox(height: 14),
-                        _Card(title: 'Активность за неделю', child: _WeekChart(player: player)),
+                        _Card(title: tr('Активность за неделю', 'This week'), child: _WeekChart(player: player)),
                         const SizedBox(height: 14),
                         _StatsGrid(player: player, course: course),
                         const SizedBox(height: 14),
                         _Card(
-                          title: 'Навыки',
+                          title: tr('Навыки', 'Skills'),
                           child: Column(
                             children: [
                               for (final s in Skill.values)
@@ -56,7 +57,7 @@ class ProgressScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: 14),
                         _Card(
-                          title: 'Разделы курса',
+                          title: tr('Разделы курса', 'Course sections'),
                           child: Column(
                             children: [
                               for (final sec in course.sections)
@@ -98,7 +99,7 @@ class _Card extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.gold)),
+          Text(title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: context.pal.accent)),
           const SizedBox(height: 12),
           child,
         ],
@@ -115,11 +116,14 @@ class _LevelCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final streak = player.liveStreak(DateTime.now());
+    // White text on the warm gradient in both themes; the gradient ends before apricot gets too light.
+    const white = TextStyle(color: Colors.white, shadows: [Shadow(color: Color(0x55000000), blurRadius: 4)]);
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(colors: [Color(0xFF5B3A6E), Color(0xFFB4506A), Color(0xFFF59E4C)]),
+        gradient: const LinearGradient(colors: [Color(0xFF4E3162), Color(0xFFA2445F), Color(0xFFD9793A)]),
         borderRadius: BorderRadius.circular(24),
+        boxShadow: [BoxShadow(color: context.pal.shadow, blurRadius: 14, offset: const Offset(0, 6))],
       ),
       child: Row(
         children: [
@@ -131,8 +135,8 @@ class _LevelCard extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('уровень', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
-                Text('${player.level}', style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w900, height: 1)),
+                Text(tr('уровень', 'level'), style: white.copyWith(fontSize: 11, fontWeight: FontWeight.w700)),
+                Text('${player.level}', style: white.copyWith(fontSize: 32, fontWeight: FontWeight.w900, height: 1)),
               ],
             ),
           ),
@@ -141,19 +145,19 @@ class _LevelCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('${player.xp} XP', style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900)),
+                Text('${player.xp} XP', style: white.copyWith(fontSize: 26, fontWeight: FontWeight.w900)),
                 Text(
-                  'ещё ${PlayerState.xpForLevel(player.level + 1) - player.xp} XP до уровня ${player.level + 1}',
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                  tr('ещё ${PlayerState.xpForLevel(player.level + 1) - player.xp} XP до уровня ${player.level + 1}', '${PlayerState.xpForLevel(player.level + 1) - player.xp} XP more to level ${player.level + 1}'),
+                  style: white.copyWith(fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 10),
                 IconLabel(
                   'ico_flame',
-                  streak > 0 ? '$streak дн. подряд · рекорд ${player.bestStreak}' : 'Сыграй сегодня — начни серию!',
+                  streak > 0 ? tr('$streak дн. подряд · рекорд ${player.bestStreak}', '$streak-day streak · best ${player.bestStreak}') : tr('Сыграй сегодня — начни серию!', 'Play today to start a streak!'),
                   size: 22,
                   maxLines: 2,
                   fallback: '🔥',
-                  style: const TextStyle(fontWeight: FontWeight.w800),
+                  style: white.copyWith(fontWeight: FontWeight.w800),
                 ),
               ],
             ),
@@ -176,7 +180,7 @@ class _WeekChart extends StatefulWidget {
 }
 
 class _WeekChartState extends State<_WeekChart> {
-  static const _days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+  static List<String> get _days => [tr('Пн', 'Mon'), tr('Вт', 'Tue'), tr('Ср', 'Wed'), tr('Чт', 'Thu'), tr('Пт', 'Fri'), tr('Сб', 'Sat'), tr('Вс', 'Sun')];
   int _selected = 6;
 
   @override
@@ -186,10 +190,11 @@ class _WeekChartState extends State<_WeekChart> {
     final values = [for (final d in days) widget.player.activity[DailyChallenge.dateKey(d)] ?? 0];
     final maxV = math.max(values.reduce(math.max), 1);
     final total = values.fold(0, (a, b) => a + b);
+    final pal = context.pal;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('$total XP за 7 дней', style: const TextStyle(color: AppColors.tuffLight, fontWeight: FontWeight.w700)),
+        Text(tr('$total XP за 7 дней', '$total XP in 7 days'), style: TextStyle(color: pal.textMuted, fontWeight: FontWeight.w700)),
         const SizedBox(height: 12),
         SizedBox(
           height: 150,
@@ -210,7 +215,7 @@ class _WeekChartState extends State<_WeekChart> {
                               i == _selected
                                   ? Text(
                                     '${values[i]}',
-                                    style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 12),
+                                    style: TextStyle(fontWeight: FontWeight.w900, fontSize: 12, color: pal.text),
                                   )
                                   : null,
                         ),
@@ -226,7 +231,7 @@ class _WeekChartState extends State<_WeekChart> {
                                   decoration: BoxDecoration(
                                     color:
                                         values[i] == 0
-                                            ? Colors.white12
+                                            ? pal.track
                                             : AppColors.mint.withValues(alpha: i == _selected ? 1 : .7),
                                     borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
                                   ),
@@ -239,7 +244,7 @@ class _WeekChartState extends State<_WeekChart> {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: i == 6 ? FontWeight.w900 : FontWeight.w600,
-                            color: i == 6 ? AppColors.cream : Colors.white60,
+                            color: i == 6 ? pal.text : pal.textMuted,
                           ),
                         ),
                       ],
@@ -264,12 +269,12 @@ class _StatsGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final letters = player.learnedItems(course, letters: true).length;
     final tiles = [
-      ('ico_check', '${player.completedLessons}/${course.lessonCount}', 'уроков'),
-      ('ico_books', '${player.learnedItems(course).length}', 'слов и фраз'),
-      ('ico_s_alphabet', '$letters/${armenianAlphabet.length}', 'букв'),
-      ('ico_star', '${player.totalStars}', 'звёзд'),
-      ('ico_k_boss', '${player.wins}', 'побед'),
-      ('ico_bolt', 'x${player.bestCombo}', 'лучшее комбо'),
+      ('ico_check', '${player.completedLessons}/${course.lessonCount}', tr('уроков', 'lessons')),
+      ('ico_books', '${player.learnedItems(course).length}', tr('слов и фраз', 'words & phrases')),
+      ('ico_s_alphabet', '$letters/${armenianAlphabet.length}', tr('букв', 'letters')),
+      ('ico_star', '${player.totalStars}', tr('звёзд', 'stars')),
+      ('ico_k_boss', '${player.wins}', tr('побед', 'wins')),
+      ('ico_bolt', 'x${player.bestCombo}', tr('лучшее комбо', 'best combo')),
     ];
     return GridView.count(
       crossAxisCount: 3,
@@ -280,7 +285,9 @@ class _StatsGrid extends StatelessWidget {
       childAspectRatio: .95,
       children: [
         for (final (icon, value, label) in tiles)
+          // Plain tiles: at this size the ornamental corners would sit on the text.
           GamePanel(
+            ornate: false,
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -288,9 +295,18 @@ class _StatsGrid extends StatelessWidget {
                 ArtIcon(icon, size: 38),
                 FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
+                  child: Text(
+                    value,
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: context.pal.text),
+                  ),
                 ),
-                Text(label, style: const TextStyle(fontSize: 11, color: Colors.white60)),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: context.pal.textMuted),
+                  ),
+                ),
               ],
             ),
           ),
@@ -308,6 +324,7 @@ class _Bar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Column(
@@ -317,8 +334,8 @@ class _Bar extends StatelessWidget {
             children: [
               ArtIcon(icon, size: 26),
               const SizedBox(width: 8),
-              Expanded(child: Text(label, style: const TextStyle(fontWeight: FontWeight.w800))),
-              Text('${(value * 100).round()}%', style: const TextStyle(fontWeight: FontWeight.w900)),
+              Expanded(child: Text(label, style: TextStyle(fontWeight: FontWeight.w800, color: pal.text))),
+              Text('${(value * 100).round()}%', style: TextStyle(fontWeight: FontWeight.w900, color: pal.text)),
             ],
           ),
           const SizedBox(height: 6),
@@ -333,7 +350,7 @@ class _Bar extends StatelessWidget {
                     value: v,
                     minHeight: 10,
                     color: AppColors.apricot,
-                    backgroundColor: Colors.white12,
+                    backgroundColor: pal.track,
                   ),
             ),
           ),
@@ -354,30 +371,30 @@ class _DifficultyCard extends StatelessWidget {
     final nextTier = d.tier + 1 < Difficulty.tierThresholds.length ? Difficulty.tierThresholds[d.tier + 1] : null;
     final timer =
         d.untimed
-            ? 'без таймера'
-            : 'времени ×${d.timeScale.toStringAsFixed(d.timeScale == d.timeScale.roundToDouble() ? 0 : 2)}';
+            ? tr('без таймера', 'no timer')
+            : tr('времени ×${d.timeScale.toStringAsFixed(d.timeScale == d.timeScale.roundToDouble() ? 0 : 2)}', 'time ×${d.timeScale.toStringAsFixed(d.timeScale == d.timeScale.roundToDouble() ? 0 : 2)}');
     return _Card(
-      title: 'Сложность: ${d.label}',
+      title: tr('Сложность: ${d.label}', 'Difficulty: ${d.label}'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           IconLabel(
             player.calmMode || d.untimed ? 'ico_calm' : 'ico_timer',
             player.calmMode
-                ? 'Включён спокойный режим — таймеров нет совсем.'
-                : 'Сейчас: $timer${d.hints ? ', с подсказками' : ''}.',
+                ? tr('Включён спокойный режим — таймеров нет совсем.', 'Calm mode is on: no timers at all.')
+                : tr('Сейчас: $timer${d.hints ? ', с подсказками' : ''}.', 'Now: $timer${d.hints ? ', with hints' : ''}.'),
             size: 24,
             maxLines: 2,
-            style: const TextStyle(fontWeight: FontWeight.w700),
+            style: TextStyle(fontWeight: FontWeight.w700, color: context.pal.text),
           ),
           const SizedBox(height: 6),
           Text(
             nextTier == null
-                ? 'Максимальный темп — ты легенда!'
-                : 'Темп растёт вместе с тобой: следующий уровень сложности после $nextTier уроков '
+                ? tr('Максимальный темп — ты легенда!', 'Top speed. You are a legend!')
+                : tr('Темп растёт вместе с тобой: следующий уровень сложности после $nextTier уроков '
                     '(осталось ${nextTier - player.completedLessons}). Если урок не выходит, '
-                    'каждая новая попытка даёт больше времени.',
-            style: const TextStyle(color: Colors.white70, height: 1.35),
+                    'каждая новая попытка даёт больше времени.', 'The pace grows with you: the next difficulty level comes after $nextTier lessons ' '(${nextTier - player.completedLessons} to go). If a lesson is not working out, ' 'every new try gives you more time.'),
+            style: TextStyle(color: context.pal.textMuted, height: 1.35),
           ),
         ],
       ),

@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../core/l10n/l10n.dart';
 
 /// Spaced repetition for the dictionary: a light SM-2 (Anki-style) scheduler.
 ///
@@ -8,27 +9,29 @@ import 'dart:math' as math;
 /// becomes a little harder (lower ease) for good.
 
 enum Grade {
-  again('Не помню'),
-  hard('Трудно'),
-  good('Помню'),
-  easy('Легко');
+  again(L('Не помню', 'Forgot')),
+  hard(L('Трудно', 'Hard')),
+  good(L('Помню', 'Good')),
+  easy(L('Легко', 'Easy'));
 
-  const Grade(this.label);
+  const Grade(this._label);
 
-  final String label;
+  final L _label;
+  String get label => _label.text;
 }
 
 /// How firmly a word sits in memory, derived from its interval.
 enum Strength {
-  fresh('Новое', 0),
-  learning('Учу', 1),
-  familiar('Знакомо', 2),
-  learned('Выучено', 3),
-  mastered('Навсегда', 4);
+  fresh(L('Новое', 'New'), 0),
+  learning(L('Учу', 'Learning'), 1),
+  familiar(L('Знакомо', 'Familiar'), 2),
+  learned(L('Выучено', 'Learned'), 3),
+  mastered(L('Навсегда', 'Mastered'), 4);
 
-  const Strength(this.label, this.bars);
+  const Strength(this._label, this.bars);
 
-  final String label;
+  final L _label;
+  String get label => _label.text;
 
   /// Filled segments of the 4-segment strength meter.
   final int bars;
@@ -132,20 +135,21 @@ abstract final class Srs {
 
   /// Human wait until the next review: "10 мин", "12 ч", "3 дн.", "2 мес."
   static String wait(Duration d) {
-    if (d.inMinutes < 60) return '${math.max(1, d.inMinutes)} мин';
-    if (d.inHours < 24) return '${d.inHours} ч';
-    if (d.inDays < 31) return '${d.inDays} дн.';
-    if (d.inDays < 365) return '${(d.inDays / 30).round()} мес.';
-    return '${(d.inDays / 365).toStringAsFixed(1)} г.';
+    if (d.inMinutes < 60) return tr('${math.max(1, d.inMinutes)} мин', '${math.max(1, d.inMinutes)} min');
+    if (d.inHours < 24) return tr('${d.inHours} ч', '${d.inHours} h');
+    if (d.inDays < 31) return tr('${d.inDays} дн.', '${d.inDays} d');
+    if (d.inDays < 365) return tr('${(d.inDays / 30).round()} мес.', '${(d.inDays / 30).round()} mo');
+    return tr('${(d.inDays / 365).toStringAsFixed(1)} г.', '${(d.inDays / 365).toStringAsFixed(1)} y');
   }
 
   /// "через 3 дн." / "сейчас".
   static String dueLabel(CardProgress p, DateTime now) =>
-      p.isDue(now) ? 'сейчас' : 'через ${wait(p.due.difference(now))}';
+      p.isDue(now) ? tr('сейчас', 'now') : tr('через ${wait(p.due.difference(now))}', 'in ${wait(p.due.difference(now))}');
 }
 
 /// Russian plural: plural(5, 'слово', 'слова', 'слов') → "слов".
 String plural(int n, String one, String few, String many) {
+  if (L10n.isEn) return n == 1 ? one : many;
   final m10 = n % 10, m100 = n % 100;
   if (m10 == 1 && m100 != 11) return one;
   if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;

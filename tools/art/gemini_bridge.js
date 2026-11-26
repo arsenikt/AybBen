@@ -8,10 +8,13 @@
 // `py tools/art/assemble_b64.py <key> <file>` writes art_src/<folder>/<key>.jpg. No download at all.
 //
 // Per image:
-//   1. __prep()              -> remembers existing images, focuses the prompt box
-//   2. type prompt + Enter   (computer tool), then await __send()
+//   1. __prep(); __type(prompt) -> remembers existing images, puts the prompt into the box
+//   2. tabs_select the Gemini tab, then press Enter with the computer tool. A click or Enter only
+//      registers while the tab is fronted and painting; a JS button.click() is ignored by Gemini.
 //   3. await __waitFull()    -> waits for the new image, returns 'data:image/jpeg;base64,...'
-//      'NOT READY' = still generating (call again) or Gemini refused (read the chat, rephrase).
+//      'NOT READY' = still generating (call again) or Gemini refused: __status().last holds the reply
+//      ("I seem to be encountering an error" is transient — send the same prompt again).
+// Image generation needs the "Изображения" tool with the Flash model: with 3.1 Pro the tool is greyed out.
 (() => {
   const images = () => [...document.querySelectorAll('img')]
     .filter((i) => i.naturalWidth >= 512 && i.src.startsWith('blob:'));
@@ -98,6 +101,13 @@
     c.getContext('2d').drawImage(im, 0, 0);
     return c.toDataURL('image/jpeg', quality);
   };
+  // What the chat is doing right now: generating (stop button), images so far, Gemini's last reply.
+  window.__status = () => ({
+    url: location.href,
+    imgs: window.__count(),
+    stop: !!document.querySelector('button[aria-label*="Остановить"], button[aria-label*="Stop"]'),
+    last: [...document.querySelectorAll('model-response')].at(-1)?.innerText.slice(-200),
+  });
   // One call per prompt: window.__jobs = {key: prompt} is injected from `py tools/art/jobs.py --json`.
   window.__go = async (key) => {
     window.__prep();

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,11 +13,10 @@ import 'games/games.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(statusBarColor: Colors.transparent, statusBarIconBrightness: Brightness.light),
-  );
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(statusBarColor: Colors.transparent));
 
-  await Hive.initFlutter();
+  // On desktop the default folder is the user's Documents: keep the saves in our own subfolder.
+  await Hive.initFlutter(defaultTargetPlatform == TargetPlatform.windows ? 'AybBen' : null);
   await Hive.openBox(kPlayerBox);
   await Hive.openBox(kVocabBox);
   await AssetRegistry.init();

@@ -196,6 +196,7 @@ class JuicyButton extends StatefulWidget {
     this.fontSize = 20,
     this.textColor = const Color(0xFF3A2352),
     this.expand = false,
+    this.padding = 22,
   });
 
   final String label;
@@ -208,6 +209,9 @@ class JuicyButton extends StatefulWidget {
   final Color textColor;
   final bool expand;
 
+  /// Horizontal inner padding.
+  final double padding;
+
   @override
   State<JuicyButton> createState() => _JuicyButtonState();
 }
@@ -219,6 +223,8 @@ class _JuicyButtonState extends State<JuicyButton> {
   Widget build(BuildContext context) {
     final enabled = widget.onTap != null;
     const lip = 5.0;
+    // White labels on bright gradients get a soft drop shadow to stay crisp.
+    final lightText = widget.textColor.computeLuminance() > .5;
     final label = Text(
       widget.label,
       maxLines: 1,
@@ -228,6 +234,7 @@ class _JuicyButtonState extends State<JuicyButton> {
         fontWeight: FontWeight.w900,
         color: widget.textColor,
         letterSpacing: .3,
+        shadows: lightText ? const [Shadow(color: Color(0x66000000), blurRadius: 3, offset: Offset(0, 1))] : null,
       ),
     );
     final content = Row(
@@ -260,7 +267,7 @@ class _JuicyButtonState extends State<JuicyButton> {
             duration: const Duration(milliseconds: 70),
             height: widget.height,
             margin: EdgeInsets.only(top: _down ? lip : 0, bottom: _down ? 0 : lip),
-            padding: const EdgeInsets.symmetric(horizontal: 22),
+            padding: EdgeInsets.symmetric(horizontal: widget.padding),
             decoration: BoxDecoration(
               gradient: widget.gradient,
               borderRadius: BorderRadius.circular(widget.height / 2),
@@ -284,12 +291,13 @@ class CoinBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.pal;
     return Container(
       padding: const EdgeInsets.fromLTRB(4, 3, 12, 3),
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: .35),
+        color: p.glass,
         borderRadius: BorderRadius.circular(40),
-        border: Border.all(color: AppColors.gold.withValues(alpha: .6)),
+        border: Border.all(color: AppColors.goldDeep.withValues(alpha: .7)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -301,10 +309,8 @@ class CoinBadge extends StatelessWidget {
             duration: const Duration(milliseconds: 700),
             curve: Curves.easeOutCubic,
             builder:
-                (context, v, _) => Text(
-                  '$v',
-                  style: TextStyle(fontSize: size * .75, fontWeight: FontWeight.w900, color: AppColors.gold),
-                ),
+                (context, v, _) =>
+                    Text('$v', style: TextStyle(fontSize: size * .75, fontWeight: FontWeight.w900, color: p.accent)),
           ),
         ],
       ),

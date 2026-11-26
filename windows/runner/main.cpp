@@ -27,7 +27,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project);
   Win32Window::Point origin(60, 20);
   // Phone-like portrait window for previewing the mobile layout.
-  Win32Window::Size size(390, 800);
+  Win32Window::Size size(430, 860);
   if (!window.Create(L"AybBen", origin, size)) {
     return EXIT_FAILURE;
   }

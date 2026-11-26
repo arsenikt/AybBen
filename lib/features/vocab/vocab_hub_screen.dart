@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/art_icon.dart';
+import '../../core/widgets/glass.dart';
 import '../../core/widgets/juice.dart';
 import '../../core/widgets/routes.dart';
 import '../../course/course.dart';
@@ -13,6 +14,7 @@ import 'deck_screen.dart';
 import 'srs.dart';
 import 'vocab_state.dart';
 import 'vocab_widgets.dart';
+import '../../core/l10n/l10n.dart';
 
 /// "Словарь": daily review, topic dictionaries, the player's own ones, search.
 class VocabHubScreen extends ConsumerStatefulWidget {
@@ -60,12 +62,13 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
     final newDeck =
         lib.topicDecks.where((d) => d.unit == current && DeckStats(d, s, now).fresh > 0).firstOrNull ??
         lib.topicDecks.where((d) => DeckStats(d, s, now).fresh > 0).firstOrNull;
+    final pal = context.pal;
 
     return Scaffold(
       body: Stack(
         fit: StackFit.expand,
         children: [
-          const ScreenBackdrop(dim: .7),
+          const ScreenBackdrop(dim: .7, soft: true),
           SafeArea(
             child: CustomScrollView(
               slivers: [
@@ -79,14 +82,19 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
                           icon: const Icon(Icons.arrow_back_rounded),
                         ),
                         const SizedBox(width: 8),
-                        const Expanded(
+                        Expanded(
                           child: Text(
-                            'Словарь',
-                            style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, shadows: kTextShadow),
+                            tr('Словарь', 'Dictionary'),
+                            style: TextStyle(
+                              fontSize: 28,
+                              fontWeight: FontWeight.w900,
+                              color: pal.text,
+                              shadows: pal.textShadow,
+                            ),
                           ),
                         ),
                         IconButton.filledTonal(
-                          tooltip: 'Настройки заучивания',
+                          tooltip: tr('Настройки заучивания', 'Study settings'),
                           onPressed: () => _showSettings(context),
                           icon: const Icon(Icons.tune_rounded),
                         ),
@@ -103,7 +111,7 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
                     child:
                         due.items.isNotEmpty
                             ? JuicyButton(
-                              label: 'ПОВТОРИТЬ · ${due.items.length}',
+                              label: tr('ПОВТОРИТЬ · ${due.items.length}', 'REVIEW · ${due.items.length}'),
                               icon: Icons.replay_rounded,
                               expand: true,
                               height: 60,
@@ -113,7 +121,7 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
                             : Column(
                               children: [
                                 JuicyButton(
-                                  label: newDeck == null ? 'ВСЁ ВЫУЧЕНО!' : 'УЧИТЬ НОВЫЕ СЛОВА',
+                                  label: newDeck == null ? tr('ВСЁ ВЫУЧЕНО!', 'ALL LEARNED!') : tr('УЧИТЬ НОВЫЕ СЛОВА', 'LEARN NEW WORDS'),
                                   icon: Icons.school_rounded,
                                   expand: true,
                                   height: 60,
@@ -124,13 +132,13 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
                                   Padding(
                                     padding: const EdgeInsets.only(top: 4),
                                     child: Text(
-                                      'Тема «${newDeck.title}»',
+                                      tr('Тема «${newDeck.title}»', 'Topic “${newDeck.title}”'),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontWeight: FontWeight.w700,
-                                        color: Colors.white70,
-                                        shadows: kTextShadow,
+                                        color: pal.text,
+                                        shadows: pal.textShadow,
                                       ),
                                     ),
                                   ),
@@ -153,12 +161,16 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
                                   icon: const Icon(Icons.close_rounded),
                                   onPressed: () => setState(_query.clear),
                                 ),
-                        hintText: 'Поиск: բարև, barev или привет',
+                        hintText: tr('Поиск: բարև, barev или привет', 'Search: բարև, barev or hello'),
                         filled: true,
-                        fillColor: Colors.black.withValues(alpha: .35),
+                        fillColor: pal.glassStrong,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(18),
-                          borderSide: BorderSide.none,
+                          borderSide: BorderSide(color: pal.outline),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(18),
+                          borderSide: BorderSide(color: pal.outline),
                         ),
                       ),
                     ),
@@ -171,17 +183,12 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
                       child: SegmentedButton<int>(
-                        segments: const [
-                          ButtonSegment(value: 0, label: Text('Темы'), icon: Icon(Icons.category_rounded)),
-                          ButtonSegment(value: 1, label: Text('Мои словари'), icon: Icon(Icons.bookmarks_rounded)),
+                        segments: [
+                          ButtonSegment(value: 0, label: Text(tr('Темы', 'Topics')), icon: Icon(Icons.category_rounded)),
+                          ButtonSegment(value: 1, label: Text(tr('Мои словари', 'My dictionaries')), icon: Icon(Icons.bookmarks_rounded)),
                         ],
                         selected: {_tab},
                         onSelectionChanged: (v) => setState(() => _tab = v.first),
-                        style: SegmentedButton.styleFrom(
-                          selectedBackgroundColor: AppColors.gold,
-                          selectedForegroundColor: AppColors.plum,
-                          textStyle: const TextStyle(fontWeight: FontWeight.w900),
-                        ),
                       ),
                     ),
                   ),
@@ -198,8 +205,17 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
 
   List<Widget> _searchResults(List<VocabItem> found) => [
     if (found.isEmpty)
-      const SliverToBoxAdapter(
-        child: Padding(padding: EdgeInsets.all(32), child: Text('Ничего не нашлось', textAlign: TextAlign.center)),
+      SliverToBoxAdapter(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Center(
+            child: Glass(
+              strong: true,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              child: Text(tr('Ничего не нашлось', 'Nothing found'), style: TextStyle(color: context.pal.text)),
+            ),
+          ),
+        ),
       )
     else
       SliverPadding(
@@ -210,6 +226,7 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
 
   List<Widget> _topics(VocabLibrary lib, VocabState s, DateTime now) {
     final out = <Widget>[];
+    final pal = context.pal;
     for (final section in lib.course.sections) {
       final decks = lib.topicDecks.where((d) => d.unit!.section == section).toList();
       if (decks.isEmpty) continue;
@@ -222,12 +239,7 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
               section.title,
               size: 30,
               fallback: section.emoji,
-              style: const TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.w900,
-                color: AppColors.gold,
-                shadows: kTextShadow,
-              ),
+              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: pal.accent, shadows: pal.textShadow),
             ),
           ),
         ),
@@ -247,11 +259,16 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
       children: [
         for (final d in smart.skip(1)) _DeckTile(deck: d, stats: DeckStats(d, s, now)),
         if (lib.userDecks.isNotEmpty)
-          const Padding(
-            padding: EdgeInsets.fromLTRB(20, 14, 20, 6),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 14, 20, 6),
             child: Text(
-              'Мои словари',
-              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: AppColors.gold),
+              tr('Мои словари', 'My dictionaries'),
+              style: TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.w900,
+                color: context.pal.accent,
+                shadows: context.pal.textShadow,
+              ),
             ),
           ),
         for (final d in lib.userDecks) _DeckTile(deck: d, stats: DeckStats(d, s, now)),
@@ -265,13 +282,14 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
               }
             },
             style: OutlinedButton.styleFrom(
-              foregroundColor: AppColors.gold,
-              side: const BorderSide(color: AppColors.gold, width: 2),
+              foregroundColor: context.pal.accent,
+              backgroundColor: context.pal.glassStrong,
+              side: const BorderSide(color: AppColors.goldDeep, width: 2),
               padding: const EdgeInsets.symmetric(vertical: 16),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
             ),
             icon: const Icon(Icons.add_rounded),
-            label: const Text('Создать свой словарь', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
+            label: Text(tr('Создать свой словарь', 'Create your own dictionary'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
           ),
         ),
       ],
@@ -282,7 +300,6 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: AppColors.plum,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
       builder: (_) => const _SettingsSheet(),
     );
@@ -306,6 +323,7 @@ class _Summary extends StatelessWidget {
     final studied = state.cards.length;
     final learned = counts[Strength.learned]! + counts[Strength.mastered]!;
     final due = state.cards.values.where((p) => p.isDue(now)).length;
+    final pal = context.pal;
     return GamePanel(
       margin: const EdgeInsets.fromLTRB(16, 10, 16, 12),
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
@@ -313,9 +331,9 @@ class _Summary extends StatelessWidget {
         children: [
           Row(
             children: [
-              _Num(icon: 'ico_review', value: '$due', label: 'к повторению'),
-              _Num(icon: 'ico_bulb', value: '${state.newTodayAt(now)}/${state.dailyNew}', label: 'новых сегодня'),
-              _Num(icon: 'ico_crown', value: '$learned', label: 'выучено'),
+              _Num(icon: 'ico_review', value: '$due', label: tr('к повторению', 'to review')),
+              _Num(icon: 'ico_bulb', value: '${state.newTodayAt(now)}/${state.dailyNew}', label: tr('новых сегодня', 'new today')),
+              _Num(icon: 'ico_crown', value: '$learned', label: tr('выучено', 'learned')),
             ],
           ),
           const SizedBox(height: 12),
@@ -325,7 +343,7 @@ class _Summary extends StatelessWidget {
               height: 12,
               child:
                   studied == 0
-                      ? const ColoredBox(color: Colors.white12)
+                      ? ColoredBox(color: pal.track)
                       : Row(
                         children: [
                           for (final st in Strength.values.skip(1))
@@ -353,19 +371,19 @@ class _Summary extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text(
                       '${st.label} ${counts[st]}',
-                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: pal.text),
                     ),
                   ],
                 ),
             ],
           ),
           if (studied == 0)
-            const Padding(
-              padding: EdgeInsets.only(top: 8),
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
               child: Text(
-                'Выбери тему и начни учить — слова вернутся на повторение именно тогда, когда начнут забываться.',
+                tr('Выбери тему и начни учить — слова вернутся на повторение именно тогда, когда начнут забываться.', 'Pick a topic and start learning. Words come back for review right when you are about to forget them.'),
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13, color: Colors.white70),
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: pal.textMuted),
               ),
             ),
         ],
@@ -383,18 +401,16 @@ class _Num extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return Expanded(
       child: Column(
         children: [
           ArtIcon(icon, size: 38),
           FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(
-              value,
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: AppColors.gold),
-            ),
+            child: Text(value, style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: pal.accent)),
           ),
-          Text(label, style: const TextStyle(fontSize: 12, color: Colors.white70)),
+          Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: pal.textMuted)),
         ],
       ),
     );
@@ -409,64 +425,68 @@ class _DeckTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-      child: Material(
-        color: Colors.black.withValues(alpha: .38),
+    final pal = context.pal;
+    final unit = deck.unit;
+    final row = Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(20),
-          onTap: () => Navigator.of(context).push(fadeRoute(DeckScreen(deckId: deck.id))),
-          child: Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: stats.due > 0 ? AppColors.apricot.withValues(alpha: .7) : Colors.white12,
-                width: 1.5,
-              ),
-            ),
-            child: Row(
+        border: Border.all(color: stats.due > 0 ? AppColors.apricot.withValues(alpha: .8) : pal.outline, width: 1.5),
+      ),
+      child: Row(
+        children: [
+          ProgressRing(value: stats.mastery, size: 66, stroke: 4, child: DeckBadge(deck: deck, size: 46)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ProgressRing(value: stats.mastery, size: 66, stroke: 4, child: DeckBadge(deck: deck, size: 46)),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        deck.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
-                      ),
-                      Text(
-                        stats.total == 0
-                            ? deck.subtitle
-                            : '${stats.total} ${plural(stats.total, 'слово', 'слова', 'слов')} · выучено ${stats.learned}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 13, color: AppColors.tuffLight),
-                      ),
-                    ],
-                  ),
+                Text(
+                  deck.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: pal.text),
                 ),
-                if (stats.due > 0)
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                    decoration: BoxDecoration(color: AppColors.apricot, borderRadius: BorderRadius.circular(12)),
-                    child: Text(
-                      '${stats.due}',
-                      style: const TextStyle(fontWeight: FontWeight.w900, color: AppColors.plum),
-                    ),
-                  )
-                else if (stats.total > 0 && stats.learned == stats.total)
-                  const ArtIcon('ico_check', size: 28, fallback: '✅')
-                else
-                  const Icon(Icons.chevron_right_rounded, color: Colors.white54),
+                Text(
+                  stats.total == 0
+                      ? deck.subtitle
+                      : tr('${stats.total} ${plural(stats.total, 'слово', 'слова', 'слов')} · выучено ${stats.learned}', '${stats.total} ${enPlural(stats.total, 'word', 'words')} · ${stats.learned} learned'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: pal.textMuted),
+                ),
               ],
             ),
           ),
+          if (stats.due > 0)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+              decoration: BoxDecoration(color: AppColors.apricot, borderRadius: BorderRadius.circular(12)),
+              child: Text('${stats.due}', style: const TextStyle(fontWeight: FontWeight.w900, color: AppColors.plum)),
+            )
+          else if (stats.total > 0 && stats.learned == stats.total)
+            const ArtIcon('ico_check', size: 28, fallback: '✅')
+          else
+            DecoratedBox(
+              decoration: BoxDecoration(color: pal.glassStrong, shape: BoxShape.circle),
+              child: Icon(Icons.chevron_right_rounded, color: pal.text),
+            ),
+        ],
+      ),
+    );
+    // Topic decks sit on their topic's scene, like the topic cards on the learning path.
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+      child: Material(
+        color: unit == null ? pal.glassStrong : pal.surface,
+        borderRadius: BorderRadius.circular(20),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => Navigator.of(context).push(fadeRoute(DeckScreen(deckId: deck.id))),
+          child:
+              unit == null
+                  ? row
+                  : Stack(children: [Positioned.fill(child: TopicScene(scene: unit.background, fade: .6)), row]),
         ),
       ),
     );
@@ -481,6 +501,7 @@ class _SettingsSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(vocabProvider);
     final n = ref.read(vocabProvider.notifier);
+    final pal = context.pal;
     Widget chips(List<int> values, int selected, ValueChanged<int> onPick) => Wrap(
       spacing: 8,
       children: [
@@ -490,11 +511,12 @@ class _SettingsSheet extends ConsumerWidget {
             selected: v == selected,
             onSelected: (_) => onPick(v),
             selectedColor: AppColors.gold,
-            labelStyle: TextStyle(fontWeight: FontWeight.w900, color: v == selected ? AppColors.plum : AppColors.cream),
+            labelStyle: TextStyle(fontWeight: FontWeight.w900, color: v == selected ? AppColors.ink : pal.text),
           ),
       ],
     );
-    const h = TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.gold);
+    final h = TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: pal.accent);
+    final note = TextStyle(fontSize: 13, color: pal.textMuted, height: 1.3);
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: .75,
@@ -504,22 +526,22 @@ class _SettingsSheet extends ConsumerWidget {
             controller: scroll,
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
             children: [
-              const Text('Заучивание', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900)),
+              Text(tr('Заучивание', 'Memorising'), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900)),
               const SizedBox(height: 14),
-              const Text('Новых слов в день', style: h),
+              Text(tr('Новых слов в день', 'New words per day'), style: h),
               const SizedBox(height: 6),
               chips(const [5, 10, 15, 20, 30], s.dailyNew, n.setDailyNew),
               const SizedBox(height: 4),
-              const Text(
-                '10 в день — это ~300 слов в месяц без перегруза. Больше новых сегодня = больше повторений завтра.',
-                style: TextStyle(fontSize: 13, color: Colors.white70),
+              Text(
+                tr('10 в день — это ~300 слов в месяц без перегруза. Больше новых сегодня = больше повторений завтра.', '10 a day is about 300 words a month without overload. More new words today means more reviews tomorrow.'),
+                style: note,
               ),
               const SizedBox(height: 16),
-              const Text('Карточек за сессию', style: h),
+              Text(tr('Карточек за сессию', 'Cards per session'), style: h),
               const SizedBox(height: 6),
               chips(const [10, 15, 20, 30], s.sessionSize, n.setSessionSize),
               const SizedBox(height: 16),
-              const Text('Направление карточек', style: h),
+              Text(tr('Направление карточек', 'Card direction'), style: h),
               for (final d in CardDirection.values)
                 RadioListTile<CardDirection>(
                   value: d,
@@ -530,33 +552,33 @@ class _SettingsSheet extends ConsumerWidget {
                   dense: true,
                 ),
               const SizedBox(height: 10),
-              const Text('Как это работает', style: h),
+              Text(tr('Как это работает', 'How it works'), style: h),
               const SizedBox(height: 6),
-              for (final (icon, title, text) in const [
+              for (final (icon, title, text) in [
                 (
                   'ico_timer',
-                  'Интервальные повторения',
-                  'Слово возвращается прямо перед тем, как забудется: через 10 минут, день, 3 дня, неделю, месяц…',
+                  tr('Интервальные повторения', 'Spaced repetition'),
+                  tr('Слово возвращается прямо перед тем, как забудется: через 10 минут, день, 3 дня, неделю, месяц…', 'A word returns just before you forget it: after 10 minutes, a day, 3 days, a week, a month…'),
                 ),
                 (
                   'ico_bulb',
-                  'Активное вспоминание',
-                  'Сначала вспомни сам, потом смотри ответ. Честная оценка «Не помню / Трудно / Помню / Легко» задаёт следующий интервал.',
+                  tr('Активное вспоминание', 'Active recall'),
+                  tr('Сначала вспомни сам, потом смотри ответ. Честная оценка «Не помню / Трудно / Помню / Легко» задаёт следующий интервал.', 'Try to remember first, then look. An honest “Forgot / Hard / Good / Easy” sets the next interval.'),
                 ),
                 (
                   'ico_k_learn',
-                  'Картинка + слово',
-                  'Крупная картинка рядом со словом запоминается вдвое лучше, чем голый перевод.',
+                  tr('Картинка + слово', 'Picture + word'),
+                  tr('Крупная картинка рядом со словом запоминается вдвое лучше, чем голый перевод.', 'A big picture next to the word sticks twice as well as a bare translation.'),
                 ),
                 (
                   'ico_k_build',
-                  'От узнавания к письму',
-                  'Новое слово сначала узнаёшь среди вариантов, потом вспоминаешь по-армянски, потом собираешь по буквам.',
+                  tr('От узнавания к письму', 'From recognising to writing'),
+                  tr('Новое слово сначала узнаёшь среди вариантов, потом вспоминаешь по-армянски, потом собираешь по буквам.', 'You first spot a new word among options, then recall it in Armenian, then spell it.'),
                 ),
                 (
                   'ico_k_mixed',
-                  'Малые порции и перемешивание',
-                  'Новые слова идут по три, вперемешку с повторением. Ошибка вернёт слово через пару карточек.',
+                  tr('Малые порции и перемешивание', 'Small batches, mixed'),
+                  tr('Новые слова идут по три, вперемешку с повторением. Ошибка вернёт слово через пару карточек.', 'New words come three at a time, mixed with reviews. A mistake brings the word back a couple of cards later.'),
                 ),
               ])
                 Padding(
@@ -570,8 +592,8 @@ class _SettingsSheet extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(title, style: const TextStyle(fontWeight: FontWeight.w900)),
-                            Text(text, style: const TextStyle(fontSize: 13, color: Colors.white70, height: 1.3)),
+                            Text(title, style: TextStyle(fontWeight: FontWeight.w900, color: pal.text)),
+                            Text(text, style: note),
                           ],
                         ),
                       ),
@@ -585,19 +607,18 @@ class _SettingsSheet extends ConsumerWidget {
                     context: context,
                     builder:
                         (context) => AlertDialog(
-                          backgroundColor: AppColors.plum,
-                          title: const Text('Сбросить прогресс словаря?'),
-                          content: const Text('История повторений обнулится. Твои словари и избранное останутся.'),
+                          title: Text(tr('Сбросить прогресс словаря?', 'Reset dictionary progress?')),
+                          content: Text(tr('История повторений обнулится. Твои словари и избранное останутся.', 'Review history will be cleared. Your dictionaries and favourites stay.')),
                           actions: [
-                            TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Отмена')),
-                            FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Сбросить')),
+                            TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tr('Отмена', 'Cancel'))),
+                            FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Сбросить', 'Reset'))),
                           ],
                         ),
                   );
                   if (ok == true) n.resetProgress();
                 },
-                icon: const Icon(Icons.restart_alt_rounded, color: AppColors.danger),
-                label: const Text('Сбросить прогресс словаря', style: TextStyle(color: AppColors.danger)),
+                icon: Icon(Icons.restart_alt_rounded, color: pal.danger),
+                label: Text(tr('Сбросить прогресс словаря', 'Reset dictionary progress'), style: TextStyle(color: pal.danger)),
               ),
             ],
           ),

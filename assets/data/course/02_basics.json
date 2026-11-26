@@ -1,7 +1,9 @@
 {
   "id": "basics",
   "title": "Первые шаги",
+  "title_en": "First steps",
   "subtitle": "Приветствия, знакомство, числа, семья",
+  "subtitle_en": "Greetings, introductions, numbers, family",
   "emoji": "👋",
   "level": "A1",
   "unlockAt": 0,
@@ -9,252 +11,298 @@
   "background": "bg_yerevan_street",
   "host": "char_aram",
   "hostName": "Арам",
+  "hostName_en": "Aram",
   "hostEmoji": "😎",
   "units": [
     {
       "id": "greet",
       "title": "Привет!",
+      "title_en": "Hello!",
       "subtitle": "Приветствия и вежливость",
+      "subtitle_en": "Greetings and politeness",
       "emoji": "👋",
       "words": [
-        { "hy": "բարև", "tr": "barev", "ru": "привет", "e": "👋" },
-        { "hy": "ողջույն", "tr": "voghjuyn", "ru": "здравствуйте", "e": "🙌" },
-        { "hy": "բարի լույս", "tr": "bari luys", "ru": "доброе утро", "e": "🌅" },
-        { "hy": "բարի օր", "tr": "bari or", "ru": "добрый день", "e": "☀️" },
-        { "hy": "բարի երեկո", "tr": "bari yereko", "ru": "добрый вечер", "e": "🌆" },
-        { "hy": "բարի գիշեր", "tr": "bari gisher", "ru": "спокойной ночи", "e": "🌙" },
-        { "hy": "հաջող", "tr": "hajogh", "ru": "пока", "e": "✌️" },
-        { "hy": "ցտեսություն", "tr": "tstesutyun", "ru": "до свидания", "e": "🚪" },
-        { "hy": "շնորհակալություն", "tr": "shnorhakalutyun", "ru": "спасибо", "e": "🙏" },
-        { "hy": "մերսի", "tr": "mersi", "ru": "спасибо (разг.)", "e": "😊" },
-        { "hy": "խնդրեմ", "tr": "khndrem", "ru": "пожалуйста / не за что", "e": "🤲" },
-        { "hy": "ներողություն", "tr": "neroghutyun", "ru": "извините", "e": "😅" },
-        { "hy": "այո", "tr": "ayo", "ru": "да", "e": "✅" },
-        { "hy": "ոչ", "tr": "voch", "ru": "нет", "e": "❌" },
-        { "hy": "հա", "tr": "ha", "ru": "ага, да (разг.)", "e": "👌" },
-        { "hy": "չէ", "tr": "che", "ru": "не, нет (разг.)", "e": "🙅" }
+        { "hy": "բարև", "tr": "barev", "ru": "привет", "en": "hi", "e": "👋" },
+        { "hy": "ողջույն", "tr": "voghjuyn", "ru": "здравствуйте", "en": "hello (formal)", "e": "🙌" },
+        { "hy": "բարի լույս", "tr": "bari luys", "ru": "доброе утро", "en": "good morning", "e": "🌅" },
+        { "hy": "բարի օր", "tr": "bari or", "ru": "добрый день", "en": "good afternoon", "e": "☀️" },
+        { "hy": "բարի երեկո", "tr": "bari yereko", "ru": "добрый вечер", "en": "good evening", "e": "🌆" },
+        { "hy": "բարի գիշեր", "tr": "bari gisher", "ru": "спокойной ночи", "en": "good night", "e": "🌙" },
+        { "hy": "հաջող", "tr": "hajogh", "ru": "пока", "en": "bye", "e": "✌️" },
+        { "hy": "ցտեսություն", "tr": "tstesutyun", "ru": "до свидания", "en": "goodbye", "e": "🚪" },
+        { "hy": "շնորհակալություն", "tr": "shnorhakalutyun", "ru": "спасибо", "en": "thank you", "e": "🙏" },
+        { "hy": "մերսի", "tr": "mersi", "ru": "спасибо (разг.)", "en": "thanks (casual)", "e": "😊" },
+        { "hy": "խնդրեմ", "tr": "khndrem", "ru": "пожалуйста / не за что", "en": "please / you're welcome", "e": "🤲" },
+        { "hy": "ներողություն", "tr": "neroghutyun", "ru": "извините", "en": "excuse me, sorry", "e": "😅" },
+        { "hy": "այո", "tr": "ayo", "ru": "да", "en": "yes", "e": "✅" },
+        { "hy": "ոչ", "tr": "voch", "ru": "нет", "en": "no", "e": "❌" },
+        { "hy": "հա", "tr": "ha", "ru": "ага, да (разг.)", "en": "yeah (casual)", "e": "👌" },
+        { "hy": "չէ", "tr": "che", "ru": "не, нет (разг.)", "en": "nope (casual)", "e": "🙅" }
       ],
       "phrases": [
-        { "hy": "Ինչպե՞ս ես", "tr": "Inchpes es?", "ru": "Как ты?" },
-        { "hy": "Ո՞նց ես", "tr": "Vonts es?", "ru": "Как дела? (разг.)" },
-        { "hy": "Լավ եմ", "tr": "Lav em", "ru": "Хорошо, я в порядке" },
-        { "hy": "Վատ չեմ", "tr": "Vat chem", "ru": "Неплохо" },
-        { "hy": "Իսկ դու՞", "tr": "Isk du?", "ru": "А ты?" },
-        { "hy": "Ինչպե՞ս եք", "tr": "Inchpes ek?", "ru": "Как Вы?" }
+        { "hy": "Ինչպե՞ս ես", "tr": "Inchpes es?", "ru": "Как ты?", "en": "How are you?" },
+        { "hy": "Ո՞նց ես", "tr": "Vonts es?", "ru": "Как дела? (разг.)", "en": "How's it going? (casual)" },
+        { "hy": "Լավ եմ", "tr": "Lav em", "ru": "Хорошо, я в порядке", "en": "I'm fine" },
+        { "hy": "Վատ չեմ", "tr": "Vat chem", "ru": "Неплохо", "en": "Not bad" },
+        { "hy": "Իսկ դու՞", "tr": "Isk du?", "ru": "А ты?", "en": "And you?" },
+        { "hy": "Ինչպե՞ս եք", "tr": "Inchpes ek?", "ru": "Как Вы?", "en": "How are you? (polite)" }
       ],
       "sentences": [
-        { "hy": "Բարև, ինչպե՞ս ես", "ru": "Привет, как ты?" },
-        { "hy": "Լավ եմ, շնորհակալություն", "ru": "Хорошо, спасибо" },
-        { "hy": "Բարի լույս, տատիկ", "ru": "Доброе утро, бабушка" },
-        { "hy": "Ցտեսություն, մինչ վաղը", "ru": "До свидания, до завтра" }
+        { "hy": "Բարև, ինչպե՞ս ես", "ru": "Привет, как ты?", "en": "Hi, how are you?" },
+        { "hy": "Լավ եմ, շնորհակալություն", "ru": "Хорошо, спасибо", "en": "Fine, thank you" },
+        { "hy": "Բարի լույս, տատիկ", "ru": "Доброе утро, бабушка", "en": "Good morning, Grandma" },
+        { "hy": "Ցտեսություն, մինչ վաղը", "ru": "До свидания, до завтра", "en": "Goodbye, see you tomorrow" }
       ],
       "notes": [
         "Բարև — универсальное «привет». Ողջույն — чуть более официальное «здравствуйте».",
         "Армянский вопросительный знак ՞ ставится не в конце, а над ударным гласным вопросительного слова: Ինչպե՞ս ես.",
         "В Ереване «мерси» говорят так же часто, как длинное շնորհակալություն.",
         "Խնդրեմ — это и «пожалуйста» (при просьбе), и «не за что» (в ответ на спасибо)."
+      ],
+      "notes_en": [
+        "Բարև is the all-purpose “hi”. Ողջույն is a slightly more formal “hello”.",
+        "The Armenian question mark ՞ goes not at the end but over the stressed vowel of the question word: Ինչպե՞ս ես.",
+        "In Yerevan people say “mersi” just as often as the long շնորհակալություն.",
+        "Խնդրեմ means both “please” (when asking) and “you're welcome” (replying to thanks)."
       ]
     },
     {
       "id": "meet",
       "title": "Знакомство",
+      "title_en": "Getting to know you",
       "subtitle": "Имя, страна, «я» и «ты»",
+      "subtitle_en": "Name, country, “I” and “you”",
       "emoji": "🤝",
       "words": [
-        { "hy": "անուն", "tr": "anun", "ru": "имя", "e": "🏷️" },
-        { "hy": "ազգանուն", "tr": "azganun", "ru": "фамилия", "e": "📛" },
-        { "hy": "ես", "tr": "yes", "ru": "я", "e": "🙋" },
-        { "hy": "դու", "tr": "du", "ru": "ты", "e": "👉" },
-        { "hy": "նա", "tr": "na", "ru": "он / она", "e": "🧑" },
-        { "hy": "մենք", "tr": "menk", "ru": "мы", "e": "👫" },
-        { "hy": "դուք", "tr": "duk", "ru": "вы / Вы", "e": "👥" },
-        { "hy": "նրանք", "tr": "nrank", "ru": "они", "e": "👨‍👩‍👦" },
-        { "hy": "երկիր", "tr": "yerkir", "ru": "страна", "e": "🌍" },
-        { "hy": "քաղաք", "tr": "kaghak", "ru": "город", "e": "🏙️" },
-        { "hy": "Հայաստան", "tr": "Hayastan", "ru": "Армения", "e": "🇦🇲" },
-        { "hy": "Ռուսաստան", "tr": "Rusastan", "ru": "Россия", "e": "🇷🇺" },
-        { "hy": "հայ", "tr": "hay", "ru": "армянин", "e": "🧔" },
-        { "hy": "ռուս", "tr": "rus", "ru": "русский", "e": "🪆" },
-        { "hy": "ընկեր", "tr": "ynker", "ru": "друг", "e": "🤜" },
-        { "hy": "տարեկան", "tr": "tarekan", "ru": "лет (о возрасте)", "e": "🎂" }
+        { "hy": "անուն", "tr": "anun", "ru": "имя", "en": "name", "e": "🏷️" },
+        { "hy": "ազգանուն", "tr": "azganun", "ru": "фамилия", "en": "surname", "e": "📛" },
+        { "hy": "ես", "tr": "yes", "ru": "я", "en": "I", "e": "🙋" },
+        { "hy": "դու", "tr": "du", "ru": "ты", "en": "you", "e": "👉" },
+        { "hy": "նա", "tr": "na", "ru": "он / она", "en": "he / she", "e": "🧑" },
+        { "hy": "մենք", "tr": "menk", "ru": "мы", "en": "we", "e": "👫" },
+        { "hy": "դուք", "tr": "duk", "ru": "вы / Вы", "en": "you (plural / polite)", "e": "👥" },
+        { "hy": "նրանք", "tr": "nrank", "ru": "они", "en": "they", "e": "👨‍👩‍👦" },
+        { "hy": "երկիր", "tr": "yerkir", "ru": "страна", "en": "country", "e": "🌍" },
+        { "hy": "քաղաք", "tr": "kaghak", "ru": "город", "en": "city", "e": "🏙️" },
+        { "hy": "Հայաստան", "tr": "Hayastan", "ru": "Армения", "en": "Armenia", "e": "🇦🇲" },
+        { "hy": "Ռուսաստան", "tr": "Rusastan", "ru": "Россия", "en": "Russia", "e": "🇷🇺" },
+        { "hy": "հայ", "tr": "hay", "ru": "армянин", "en": "Armenian (person)", "e": "🧔" },
+        { "hy": "ռուս", "tr": "rus", "ru": "русский", "en": "Russian (person)", "e": "🪆" },
+        { "hy": "ընկեր", "tr": "ynker", "ru": "друг", "en": "friend", "e": "🤜" },
+        { "hy": "տարեկան", "tr": "tarekan", "ru": "лет (о возрасте)", "en": "years old", "e": "🎂" }
       ],
       "phrases": [
-        { "hy": "Իմ անունը Աննա է", "tr": "Im anuny Anna e", "ru": "Меня зовут Анна" },
-        { "hy": "Քո անունն ի՞նչ է", "tr": "Ko anunn inch e?", "ru": "Как тебя зовут?" },
-        { "hy": "Որտեղի՞ց ես", "tr": "Vorteghits es?", "ru": "Откуда ты?" },
-        { "hy": "Ես Մոսկվայից եմ", "tr": "Yes Moskvayits em", "ru": "Я из Москвы" },
-        { "hy": "Ուրախ եմ ծանոթանալու համար", "tr": "Urakh em tsanotanalu hamar", "ru": "Рад(а) знакомству" },
-        { "hy": "Քանի՞ տարեկան ես", "tr": "Kani tarekan es?", "ru": "Сколько тебе лет?" }
+        { "hy": "Իմ անունը Աննա է", "tr": "Im anuny Anna e", "ru": "Меня зовут Анна", "en": "My name is Anna" },
+        { "hy": "Քո անունն ի՞նչ է", "tr": "Ko anunn inch e?", "ru": "Как тебя зовут?", "en": "What is your name?" },
+        { "hy": "Որտեղի՞ց ես", "tr": "Vorteghits es?", "ru": "Откуда ты?", "en": "Where are you from?" },
+        { "hy": "Ես Մոսկվայից եմ", "tr": "Yes Moskvayits em", "ru": "Я из Москвы", "en": "I'm from Moscow" },
+        { "hy": "Ուրախ եմ ծանոթանալու համար", "tr": "Urakh em tsanotanalu hamar", "ru": "Рад(а) знакомству", "en": "Nice to meet you" },
+        { "hy": "Քանի՞ տարեկան ես", "tr": "Kani tarekan es?", "ru": "Сколько тебе лет?", "en": "How old are you?" }
       ],
       "sentences": [
-        { "hy": "Իմ անունը Արամ է", "ru": "Меня зовут Арам" },
-        { "hy": "Ես հայ եմ", "ru": "Я армянин" },
-        { "hy": "Նա իմ ընկերն է", "ru": "Он мой друг" },
-        { "hy": "Դու որտեղի՞ց ես", "ru": "Ты откуда?" },
-        { "hy": "Ես Ռուսաստանից եմ", "ru": "Я из России" }
+        { "hy": "Իմ անունը Արամ է", "ru": "Меня зовут Арам", "en": "My name is Aram" },
+        { "hy": "Ես հայ եմ", "ru": "Я армянин", "en": "I am Armenian" },
+        { "hy": "Նա իմ ընկերն է", "ru": "Он мой друг", "en": "He is my friend" },
+        { "hy": "Դու որտեղի՞ց ես", "ru": "Ты откуда?", "en": "Where are you from?" },
+        { "hy": "Ես Ռուսաստանից եմ", "ru": "Я из России", "en": "I am from Russia" }
       ],
       "notes": [
         "Глагол «быть» стоит в конце: Ես հայ եմ — дословно «Я армянин есть».",
         "Окончание -ից значит «из»: Մոսկվա → Մոսկվայից (из Москвы), Ռուսաստան → Ռուսաստանից.",
         "Դուք — это и «вы» (много людей), и вежливое «Вы» одному человеку.",
         "Перед гласной артикль -ը превращается в -ն: ընկերը → ընկերն է."
+      ],
+      "notes_en": [
+        "The verb “to be” comes at the end: Ես հայ եմ is literally “I Armenian am”.",
+        "The ending -ից means “from”: Մոսկվա → Մոսկվայից (from Moscow), Ռուսաստան → Ռուսաստանից.",
+        "Դուք is both “you” to several people and the polite “you” to one person.",
+        "Before a vowel the article -ը turns into -ն: ընկերը → ընկերն է."
       ]
     },
     {
       "id": "num1",
       "title": "Числа 1–10",
+      "title_en": "Numbers 1–10",
       "subtitle": "Считаем до десяти",
+      "subtitle_en": "Counting to ten",
       "emoji": "🔢",
       "words": [
-        { "hy": "մեկ", "tr": "mek", "ru": "один", "e": "1️⃣" },
-        { "hy": "երկու", "tr": "yerku", "ru": "два", "e": "2️⃣" },
-        { "hy": "երեք", "tr": "yerek", "ru": "три", "e": "3️⃣" },
-        { "hy": "չորս", "tr": "chors", "ru": "четыре", "e": "4️⃣" },
-        { "hy": "հինգ", "tr": "hing", "ru": "пять", "e": "5️⃣" },
-        { "hy": "վեց", "tr": "vets", "ru": "шесть", "e": "6️⃣" },
-        { "hy": "յոթ", "tr": "yot", "ru": "семь", "e": "7️⃣" },
-        { "hy": "ութ", "tr": "ut", "ru": "восемь", "e": "8️⃣" },
-        { "hy": "ինը", "tr": "iny", "ru": "девять", "e": "9️⃣" },
-        { "hy": "տասը", "tr": "tasy", "ru": "десять", "e": "🔟" },
-        { "hy": "զրո", "tr": "zro", "ru": "ноль", "e": "0️⃣" },
-        { "hy": "թիվ", "tr": "tiv", "ru": "число", "e": "🔢" }
+        { "hy": "մեկ", "tr": "mek", "ru": "один", "en": "one", "e": "1️⃣" },
+        { "hy": "երկու", "tr": "yerku", "ru": "два", "en": "two", "e": "2️⃣" },
+        { "hy": "երեք", "tr": "yerek", "ru": "три", "en": "three", "e": "3️⃣" },
+        { "hy": "չորս", "tr": "chors", "ru": "четыре", "en": "four", "e": "4️⃣" },
+        { "hy": "հինգ", "tr": "hing", "ru": "пять", "en": "five", "e": "5️⃣" },
+        { "hy": "վեց", "tr": "vets", "ru": "шесть", "en": "six", "e": "6️⃣" },
+        { "hy": "յոթ", "tr": "yot", "ru": "семь", "en": "seven", "e": "7️⃣" },
+        { "hy": "ութ", "tr": "ut", "ru": "восемь", "en": "eight", "e": "8️⃣" },
+        { "hy": "ինը", "tr": "iny", "ru": "девять", "en": "nine", "e": "9️⃣" },
+        { "hy": "տասը", "tr": "tasy", "ru": "десять", "en": "ten", "e": "🔟" },
+        { "hy": "զրո", "tr": "zro", "ru": "ноль", "en": "zero", "e": "0️⃣" },
+        { "hy": "թիվ", "tr": "tiv", "ru": "число", "en": "number", "e": "🔢" }
       ],
       "phrases": [
-        { "hy": "Քանի՞ հատ", "tr": "Kani hat?", "ru": "Сколько штук?" },
-        { "hy": "Ինչքա՞ն արժե", "tr": "Inchkan arzhe?", "ru": "Сколько стоит?" },
-        { "hy": "Մեկ րոպե", "tr": "Mek rope", "ru": "Одну минуту" },
-        { "hy": "Երկու սուրճ", "tr": "Yerku surch", "ru": "Два кофе" }
+        { "hy": "Քանի՞ հատ", "tr": "Kani hat?", "ru": "Сколько штук?", "en": "How many?" },
+        { "hy": "Ինչքա՞ն արժե", "tr": "Inchkan arzhe?", "ru": "Сколько стоит?", "en": "How much is it?" },
+        { "hy": "Մեկ րոպե", "tr": "Mek rope", "ru": "Одну минуту", "en": "One minute" },
+        { "hy": "Երկու սուրճ", "tr": "Yerku surch", "ru": "Два кофе", "en": "Two coffees" }
       ],
       "sentences": [
-        { "hy": "Ես երկու քույր ունեմ", "ru": "У меня две сестры" },
-        { "hy": "Մեկ սուրճ, խնդրեմ", "ru": "Один кофе, пожалуйста" },
-        { "hy": "Նա հինգ տարեկան է", "ru": "Ему пять лет" },
-        { "hy": "Երեք խնձոր տվեք", "ru": "Дайте три яблока" }
+        { "hy": "Ես երկու քույր ունեմ", "ru": "У меня две сестры", "en": "I have two sisters" },
+        { "hy": "Մեկ սուրճ, խնդրեմ", "ru": "Один кофе, пожалуйста", "en": "One coffee, please" },
+        { "hy": "Նա հինգ տարեկան է", "ru": "Ему пять лет", "en": "He is five years old" },
+        { "hy": "Երեք խնձոր տվեք", "ru": "Дайте три яблока", "en": "Give me three apples" }
       ],
       "notes": [
         "После числительного существительное стоит в единственном числе: երկու քույր — дословно «две сестра».",
         "Մեկ (один) в разговоре часто заменяют на մի: մի սուրճ — «один кофе».",
         "Телефонные номера в Армении диктуют парами цифр: 55-12-34."
+      ],
+      "notes_en": [
+        "After a numeral the noun stays singular: երկու քույր is literally “two sister”.",
+        "In speech մեկ (one) is often replaced by մի: մի սուրճ, “one coffee”.",
+        "Phone numbers in Armenia are read out in pairs of digits: 55-12-34."
       ]
     },
     {
       "id": "num2",
       "title": "Числа 11–1000",
+      "title_en": "Numbers 11–1000",
       "subtitle": "Цены, драмы и тысячи",
+      "subtitle_en": "Prices, drams and thousands",
       "emoji": "💯",
       "words": [
-        { "hy": "տասնմեկ", "tr": "tasnmek", "ru": "одиннадцать", "e": "🔢" },
-        { "hy": "տասներկու", "tr": "tasnerku", "ru": "двенадцать", "e": "🕛" },
-        { "hy": "քսան", "tr": "ksan", "ru": "двадцать", "e": "🔢" },
-        { "hy": "երեսուն", "tr": "yeresun", "ru": "тридцать", "e": "🔢" },
-        { "hy": "քառասուն", "tr": "karrasun", "ru": "сорок", "e": "🔢" },
-        { "hy": "հիսուն", "tr": "hisun", "ru": "пятьдесят", "e": "🔢" },
-        { "hy": "վաթսուն", "tr": "vatsun", "ru": "шестьдесят", "e": "🔢" },
-        { "hy": "յոթանասուն", "tr": "yotanasun", "ru": "семьдесят", "e": "🔢" },
-        { "hy": "ութսուն", "tr": "utsun", "ru": "восемьдесят", "e": "🔢" },
-        { "hy": "իննսուն", "tr": "innsun", "ru": "девяносто", "e": "🔢" },
-        { "hy": "հարյուր", "tr": "haryur", "ru": "сто", "e": "💯" },
-        { "hy": "հազար", "tr": "hazar", "ru": "тысяча", "e": "💰" },
-        { "hy": "դրամ", "tr": "dram", "ru": "драм", "e": "֏" },
-        { "hy": "թանկ", "tr": "tank", "ru": "дорогой", "e": "💎" },
-        { "hy": "էժան", "tr": "ezhan", "ru": "дешёвый", "e": "🏷️" }
+        { "hy": "տասնմեկ", "tr": "tasnmek", "ru": "одиннадцать", "en": "eleven", "e": "🔢" },
+        { "hy": "տասներկու", "tr": "tasnerku", "ru": "двенадцать", "en": "twelve", "e": "🕛" },
+        { "hy": "քսան", "tr": "ksan", "ru": "двадцать", "en": "twenty", "e": "🔢" },
+        { "hy": "երեսուն", "tr": "yeresun", "ru": "тридцать", "en": "thirty", "e": "🔢" },
+        { "hy": "քառասուն", "tr": "karrasun", "ru": "сорок", "en": "forty", "e": "🔢" },
+        { "hy": "հիսուն", "tr": "hisun", "ru": "пятьдесят", "en": "fifty", "e": "🔢" },
+        { "hy": "վաթսուն", "tr": "vatsun", "ru": "шестьдесят", "en": "sixty", "e": "🔢" },
+        { "hy": "յոթանասուն", "tr": "yotanasun", "ru": "семьдесят", "en": "seventy", "e": "🔢" },
+        { "hy": "ութսուն", "tr": "utsun", "ru": "восемьдесят", "en": "eighty", "e": "🔢" },
+        { "hy": "իննսուն", "tr": "innsun", "ru": "девяносто", "en": "ninety", "e": "🔢" },
+        { "hy": "հարյուր", "tr": "haryur", "ru": "сто", "en": "a hundred", "e": "💯" },
+        { "hy": "հազար", "tr": "hazar", "ru": "тысяча", "en": "a thousand", "e": "💰" },
+        { "hy": "դրամ", "tr": "dram", "ru": "драм", "en": "dram", "e": "֏" },
+        { "hy": "թանկ", "tr": "tank", "ru": "дорогой", "en": "expensive", "e": "💎" },
+        { "hy": "էժան", "tr": "ezhan", "ru": "дешёвый", "en": "cheap", "e": "🏷️" }
       ],
       "phrases": [
-        { "hy": "Հինգ հազար դրամ", "tr": "Hing hazar dram", "ru": "Пять тысяч драмов" },
-        { "hy": "Երկու հարյուր", "tr": "Yerku haryur", "ru": "Двести" },
-        { "hy": "Քսանհինգ", "tr": "Ksanhing", "ru": "Двадцать пять" },
-        { "hy": "Շատ թանկ է", "tr": "Shat tank e", "ru": "Очень дорого" },
-        { "hy": "Էժան է", "tr": "Ezhan e", "ru": "Дёшево" }
+        { "hy": "Հինգ հազար դրամ", "tr": "Hing hazar dram", "ru": "Пять тысяч драмов", "en": "Five thousand drams" },
+        { "hy": "Երկու հարյուր", "tr": "Yerku haryur", "ru": "Двести", "en": "Two hundred" },
+        { "hy": "Քսանհինգ", "tr": "Ksanhing", "ru": "Двадцать пять", "en": "Twenty-five" },
+        { "hy": "Շատ թանկ է", "tr": "Shat tank e", "ru": "Очень дорого", "en": "It's very expensive" },
+        { "hy": "Էժան է", "tr": "Ezhan e", "ru": "Дёшево", "en": "It's cheap" }
       ],
       "sentences": [
-        { "hy": "Սա հազար դրամ է", "ru": "Это стоит тысячу драмов" },
-        { "hy": "Տաքսին երկու հազար դրամ է", "ru": "Такси — две тысячи драмов" },
-        { "hy": "Սա շատ թանկ է", "ru": "Это очень дорого" }
+        { "hy": "Սա հազար դրամ է", "ru": "Это стоит тысячу драмов", "en": "This costs a thousand drams" },
+        { "hy": "Տաքսին երկու հազար դրամ է", "ru": "Такси — две тысячи драмов", "en": "The taxi is two thousand drams" },
+        { "hy": "Սա շատ թանկ է", "ru": "Это очень дорого", "en": "This is very expensive" }
       ],
       "notes": [
         "Составные числа пишутся слитно: քսան + հինգ = քսանհինգ (25).",
         "11–19: տասն + число: տասնմեկ, տասներկու, տասնհինգ.",
         "Валюта — армянский драм (֏). Цены часто звучат в тысячах: «хинг хазар» = 5 000 ֏."
+      ],
+      "notes_en": [
+        "Compound numbers are written as one word: քսան + հինգ = քսանհինգ (25).",
+        "11–19 are տասն + the digit: տասնմեկ, տասներկու, տասնհինգ.",
+        "The currency is the Armenian dram (֏). Prices are often said in thousands: “hing hazar” = 5,000 ֏."
       ]
     },
     {
       "id": "family",
       "title": "Семья",
+      "title_en": "Family",
       "subtitle": "Мама, папа, татик и все-все-все",
+      "subtitle_en": "Mum, dad, tatik and everyone else",
       "emoji": "👨‍👩‍👧",
       "host": "char_tatik",
       "hostName": "Татик",
+      "hostName_en": "Tatik",
       "hostEmoji": "👵",
       "words": [
-        { "hy": "մայր", "tr": "mayr", "ru": "мать", "e": "👩" },
-        { "hy": "հայր", "tr": "hayr", "ru": "отец", "e": "👨" },
-        { "hy": "մամա", "tr": "mama", "ru": "мама", "e": "🤱" },
-        { "hy": "պապա", "tr": "papa", "ru": "папа", "e": "🧔" },
-        { "hy": "եղբայր", "tr": "yeghbayr", "ru": "брат", "e": "👦" },
-        { "hy": "քույր", "tr": "kuyr", "ru": "сестра", "e": "👧" },
-        { "hy": "տատիկ", "tr": "tatik", "ru": "бабушка", "e": "👵" },
-        { "hy": "պապիկ", "tr": "papik", "ru": "дедушка", "e": "👴" },
-        { "hy": "որդի", "tr": "vordi", "ru": "сын", "e": "👶" },
-        { "hy": "աղջիկ", "tr": "aghjik", "ru": "дочь / девочка", "e": "👧" },
-        { "hy": "տղա", "tr": "tgha", "ru": "мальчик / парень", "e": "🧒" },
-        { "hy": "ամուսին", "tr": "amusin", "ru": "муж / супруг", "e": "🤵" },
-        { "hy": "կին", "tr": "kin", "ru": "жена / женщина", "e": "👰" },
-        { "hy": "երեխա", "tr": "yerekha", "ru": "ребёнок", "e": "🧸" },
-        { "hy": "ընտանիք", "tr": "yntanik", "ru": "семья", "e": "👨‍👩‍👧‍👦" },
-        { "hy": "ծնողներ", "tr": "tsnoghner", "ru": "родители", "e": "👫" }
+        { "hy": "մայր", "tr": "mayr", "ru": "мать", "en": "mother", "e": "👩" },
+        { "hy": "հայր", "tr": "hayr", "ru": "отец", "en": "father", "e": "👨" },
+        { "hy": "մամա", "tr": "mama", "ru": "мама", "en": "mum", "e": "🤱" },
+        { "hy": "պապա", "tr": "papa", "ru": "папа", "en": "dad", "e": "🧔" },
+        { "hy": "եղբայր", "tr": "yeghbayr", "ru": "брат", "en": "brother", "e": "👦" },
+        { "hy": "քույր", "tr": "kuyr", "ru": "сестра", "en": "sister", "e": "👧" },
+        { "hy": "տատիկ", "tr": "tatik", "ru": "бабушка", "en": "grandma", "e": "👵" },
+        { "hy": "պապիկ", "tr": "papik", "ru": "дедушка", "en": "grandpa", "e": "👴" },
+        { "hy": "որդի", "tr": "vordi", "ru": "сын", "en": "son", "e": "👶" },
+        { "hy": "աղջիկ", "tr": "aghjik", "ru": "дочь / девочка", "en": "daughter / girl", "e": "👧" },
+        { "hy": "տղա", "tr": "tgha", "ru": "мальчик / парень", "en": "boy / guy", "e": "🧒" },
+        { "hy": "ամուսին", "tr": "amusin", "ru": "муж / супруг", "en": "husband", "e": "🤵" },
+        { "hy": "կին", "tr": "kin", "ru": "жена / женщина", "en": "wife / woman", "e": "👰" },
+        { "hy": "երեխա", "tr": "yerekha", "ru": "ребёнок", "en": "child", "e": "🧸" },
+        { "hy": "ընտանիք", "tr": "yntanik", "ru": "семья", "en": "family", "e": "👨‍👩‍👧‍👦" },
+        { "hy": "ծնողներ", "tr": "tsnoghner", "ru": "родители", "en": "parents", "e": "👫" }
       ],
       "phrases": [
-        { "hy": "Սա իմ մայրն է", "tr": "Sa im mayrn e", "ru": "Это моя мама" },
-        { "hy": "Եղբայր ունե՞ս", "tr": "Yeghbayr unes?", "ru": "У тебя есть брат?" },
-        { "hy": "Ես մեծ ընտանիք ունեմ", "tr": "Yes mets yntanik unem", "ru": "У меня большая семья" },
-        { "hy": "Ամուսնացա՞ծ ես", "tr": "Amusnatsats es?", "ru": "Ты женат / замужем?" }
+        { "hy": "Սա իմ մայրն է", "tr": "Sa im mayrn e", "ru": "Это моя мама", "en": "This is my mum" },
+        { "hy": "Եղբայր ունե՞ս", "tr": "Yeghbayr unes?", "ru": "У тебя есть брат?", "en": "Do you have a brother?" },
+        { "hy": "Ես մեծ ընտանիք ունեմ", "tr": "Yes mets yntanik unem", "ru": "У меня большая семья", "en": "I have a big family" },
+        { "hy": "Ամուսնացա՞ծ ես", "tr": "Amusnatsats es?", "ru": "Ты женат / замужем?", "en": "Are you married?" }
       ],
       "sentences": [
-        { "hy": "Սա իմ քույրն է", "ru": "Это моя сестра" },
-        { "hy": "Ես երկու եղբայր ունեմ", "ru": "У меня два брата" },
-        { "hy": "Տատիկը տանն է", "ru": "Бабушка дома" },
-        { "hy": "Իմ հայրը բժիշկ է", "ru": "Мой отец — врач" }
+        { "hy": "Սա իմ քույրն է", "ru": "Это моя сестра", "en": "This is my sister" },
+        { "hy": "Ես երկու եղբայր ունեմ", "ru": "У меня два брата", "en": "I have two brothers" },
+        { "hy": "Տատիկը տանն է", "ru": "Бабушка дома", "en": "Grandma is at home" },
+        { "hy": "Իմ հայրը բժիշկ է", "ru": "Мой отец — врач", "en": "My father is a doctor" }
       ],
       "notes": [
         "Определённый артикль крепится к концу слова: մայր → մայրը (мать, эта мать). Перед гласной он становится -ն: մայրն է.",
         "Տատիկ и պապիկ — ласковые формы с суффиксом -իկ. Так же: աղջիկ, երեխա-ջան.",
         "Семья для армян — центр жизни: двоюродных братьев и сестёр часто называют просто «брат» и «сестра»."
+      ],
+      "notes_en": [
+        "The definite article attaches to the end of a word: մայր → մայրը (the mother). Before a vowel it becomes -ն: մայրն է.",
+        "Տատիկ and պապիկ are affectionate forms with the suffix -իկ. Likewise աղջիկ and երեխա-ջան.",
+        "Family is the centre of life for Armenians: cousins are often simply called “brother” and “sister”."
       ]
     },
     {
       "id": "colors",
       "title": "Цвета",
+      "title_en": "Colours",
       "subtitle": "Красный, синий, абрикосовый",
+      "subtitle_en": "Red, blue, apricot",
       "emoji": "🎨",
       "words": [
-        { "hy": "կարմիր", "tr": "karmir", "ru": "красный", "e": "🔴" },
-        { "hy": "կապույտ", "tr": "kapuyt", "ru": "синий", "e": "🔵" },
-        { "hy": "կանաչ", "tr": "kanach", "ru": "зелёный", "e": "🟢" },
-        { "hy": "դեղին", "tr": "deghin", "ru": "жёлтый", "e": "🟡" },
-        { "hy": "սպիտակ", "tr": "spitak", "ru": "белый", "e": "⚪" },
-        { "hy": "սև", "tr": "sev", "ru": "чёрный", "e": "⚫" },
-        { "hy": "նարնջագույն", "tr": "narnjaguyn", "ru": "оранжевый", "e": "🟠" },
-        { "hy": "մանուշակագույն", "tr": "manushakaguyn", "ru": "фиолетовый", "e": "🟣" },
-        { "hy": "վարդագույն", "tr": "vardaguyn", "ru": "розовый", "e": "🌸" },
-        { "hy": "մոխրագույն", "tr": "mokhraguyn", "ru": "серый", "e": "🐘" },
-        { "hy": "շագանակագույն", "tr": "shaganakaguyn", "ru": "коричневый", "e": "🟤" },
-        { "hy": "ծիրանագույն", "tr": "tsiranaguyn", "ru": "абрикосовый", "e": "🍑" },
-        { "hy": "երկնագույն", "tr": "yerknaguyn", "ru": "голубой", "e": "🩵" },
-        { "hy": "գույն", "tr": "guyn", "ru": "цвет", "e": "🎨" }
+        { "hy": "կարմիր", "tr": "karmir", "ru": "красный", "en": "red", "e": "🔴" },
+        { "hy": "կապույտ", "tr": "kapuyt", "ru": "синий", "en": "blue", "e": "🔵" },
+        { "hy": "կանաչ", "tr": "kanach", "ru": "зелёный", "en": "green", "e": "🟢" },
+        { "hy": "դեղին", "tr": "deghin", "ru": "жёлтый", "en": "yellow", "e": "🟡" },
+        { "hy": "սպիտակ", "tr": "spitak", "ru": "белый", "en": "white", "e": "⚪" },
+        { "hy": "սև", "tr": "sev", "ru": "чёрный", "en": "black", "e": "⚫" },
+        { "hy": "նարնջագույն", "tr": "narnjaguyn", "ru": "оранжевый", "en": "orange", "e": "🟠" },
+        { "hy": "մանուշակագույն", "tr": "manushakaguyn", "ru": "фиолетовый", "en": "purple", "e": "🟣" },
+        { "hy": "վարդագույն", "tr": "vardaguyn", "ru": "розовый", "en": "pink", "e": "🌸" },
+        { "hy": "մոխրագույն", "tr": "mokhraguyn", "ru": "серый", "en": "grey", "e": "🐘" },
+        { "hy": "շագանակագույն", "tr": "shaganakaguyn", "ru": "коричневый", "en": "brown", "e": "🟤" },
+        { "hy": "ծիրանագույն", "tr": "tsiranaguyn", "ru": "абрикосовый", "en": "apricot (colour)", "e": "🍑" },
+        { "hy": "երկնագույն", "tr": "yerknaguyn", "ru": "голубой", "en": "sky blue", "e": "🩵" },
+        { "hy": "գույն", "tr": "guyn", "ru": "цвет", "en": "colour", "e": "🎨" }
       ],
       "phrases": [
-        { "hy": "Ի՞նչ գույն է", "tr": "Inch guyn e?", "ru": "Какого это цвета?" },
-        { "hy": "Իմ սիրած գույնը կապույտն է", "tr": "Im sirats guyny kapuytn e", "ru": "Мой любимый цвет — синий" }
+        { "hy": "Ի՞նչ գույն է", "tr": "Inch guyn e?", "ru": "Какого это цвета?", "en": "What colour is it?" },
+        { "hy": "Իմ սիրած գույնը կապույտն է", "tr": "Im sirats guyny kapuytn e", "ru": "Мой любимый цвет — синий", "en": "My favourite colour is blue" }
       ],
       "sentences": [
-        { "hy": "Մեքենան սպիտակ է", "ru": "Машина белая" },
-        { "hy": "Դրոշը կարմիր, կապույտ և ծիրանագույն է", "ru": "Флаг красный, синий и абрикосовый" },
-        { "hy": "Ես սիրում եմ կանաչ գույնը", "ru": "Я люблю зелёный цвет" }
+        { "hy": "Մեքենան սպիտակ է", "ru": "Машина белая", "en": "The car is white" },
+        { "hy": "Դրոշը կարմիր, կապույտ և ծիրանագույն է", "ru": "Флаг красный, синий и абрикосовый", "en": "The flag is red, blue and apricot" },
+        { "hy": "Ես սիրում եմ կանաչ գույնը", "ru": "Я люблю зелёный цвет", "en": "I like the colour green" }
       ],
       "notes": [
         "-ագույն значит «-цветный»: վարդ (роза) → վարդագույն (розовый), մոխիր (пепел) → մոխրագույն (серый).",
         "Флаг Армении: красный, синий и абрикосовый — ծիրանագույն, от слова ծիրան (абрикос).",
         "Прилагательное стоит перед существительным и не меняется: կարմիր մեքենա, կարմիր մեքենաներ."
+      ],
+      "notes_en": [
+        "-ագույն means “-coloured”: վարդ (rose) → վարդագույն (pink), մոխիր (ash) → մոխրագույն (grey).",
+        "The flag of Armenia is red, blue and apricot: ծիրանագույն, from ծիրան (apricot).",
+        "The adjective comes before the noun and never changes: կարմիր մեքենա, կարմիր մեքենաներ."
       ]
     }
   ]

@@ -6,6 +6,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import '../../course/course.dart';
 import '../meta/daily_challenge.dart';
 import 'srs.dart';
+import '../../core/l10n/l10n.dart';
 
 const kVocabBox = 'vocab';
 
@@ -43,13 +44,14 @@ class UserDeck {
 
 /// Which side of a flashcard is the question.
 enum CardDirection {
-  hy('Армянский → русский'),
-  ru('Русский → армянский'),
-  mix('Вперемешку');
+  hy(L('Армянский → русский', 'Armenian → English')),
+  ru(L('Русский → армянский', 'English → Armenian')),
+  mix(L('Вперемешку', 'Mixed'));
 
-  const CardDirection(this.label);
+  const CardDirection(this._label);
 
-  final String label;
+  final L _label;
+  String get label => _label.text;
 }
 
 /// Everything the dictionary remembers. Stored as a plain map in Hive (box [kVocabBox]).
@@ -333,8 +335,27 @@ class VocabLibrary {
   ];
 
   late final List<Deck> userDecks = [
-    for (final d in state.decks) Deck(id: d.id, title: d.title, kind: DeckKind.user, items: d.items, emoji: d.emoji),
+    for (final d in state.decks)
+      Deck(id: d.id, title: d.title, kind: DeckKind.user, items: [for (final w in d.items) _current(w)], emoji: d.emoji),
   ];
+
+  late final Map<String, List<VocabItem>> _courseWords = () {
+    final out = <String, List<VocabItem>>{};
+    for (final w in [...course.allWords, ...course.allPhrases]) {
+      (out[w.hy] ??= []).add(w);
+    }
+    return out;
+  }();
+
+  /// A course word saved in a dictionary keeps the translation it was added
+  /// with; after a language switch show the course's current one. The player's
+  /// own translations stay as typed.
+  VocabItem _current(VocabItem saved) {
+    for (final w in _courseWords[saved.hy] ?? const <VocabItem>[]) {
+      if (saved.ru == w.ru || saved.ru == w.alt) return w;
+    }
+    return saved;
+  }
 
   /// Every known word by its Armenian spelling (course first, then the player's own words).
   late final Map<String, VocabItem> index = {
@@ -372,8 +393,8 @@ class VocabLibrary {
   List<Deck> smartDecks(DateTime now) => [
     Deck(
       id: dueId,
-      title: 'К повторению',
-      subtitle: 'Пора освежить в памяти',
+      title: tr('К повторению', 'To review'),
+      subtitle: tr('Пора освежить в памяти', 'Time to refresh your memory'),
       kind: DeckKind.smart,
       items: dueItems(now),
       emoji: '🔁',
@@ -381,8 +402,8 @@ class VocabLibrary {
     ),
     Deck(
       id: favId,
-      title: 'Избранное',
-      subtitle: 'Слова со звёздочкой',
+      title: tr('Избранное', 'Favourites'),
+      subtitle: tr('Слова со звёздочкой', 'Starred words'),
       kind: DeckKind.smart,
       items: [
         for (final hy in state.favorites)
@@ -393,8 +414,8 @@ class VocabLibrary {
     ),
     Deck(
       id: hardId,
-      title: 'Трудные слова',
-      subtitle: 'Часто забываются — учим чаще',
+      title: tr('Трудные слова', 'Hard words'),
+      subtitle: tr('Часто забываются — учим чаще', 'Often forgotten, practised more'),
       kind: DeckKind.smart,
       items: _studied((_, p) => p.isHard),
       emoji: '🧠',
@@ -402,8 +423,8 @@ class VocabLibrary {
     ),
     Deck(
       id: allId,
-      title: 'Все мои слова',
-      subtitle: 'Всё, что уже в повторении',
+      title: tr('Все мои слова', 'All my words'),
+      subtitle: tr('Всё, что уже в повторении', 'Everything already in review'),
       kind: DeckKind.smart,
       items: _studied((_, _) => true),
       emoji: '📚',

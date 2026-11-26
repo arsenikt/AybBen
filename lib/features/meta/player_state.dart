@@ -1,9 +1,13 @@
 import 'dart:math' as math;
+import 'dart:ui' show Locale;
 
+import 'package:flutter/material.dart' show ThemeMode, WidgetsBinding;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import '../../core/audio/sfx.dart';
+import '../../core/l10n/l10n.dart';
+import '../../core/audio/voice.dart';
 import '../../course/course.dart';
 import '../../course/lesson_generator.dart';
 import '../../data/memes.dart';
@@ -37,6 +41,10 @@ class PlayerState {
     this.sound = true,
     this.haptics = true,
     this.calmMode = false,
+    this.voice = VoiceGender.female,
+    this.autoSpeak = true,
+    this.themeMode = ThemeMode.system,
+    this.language = LanguagePref.system,
   });
 
   final int coins;
@@ -75,6 +83,18 @@ class PlayerState {
 
   /// No countdown anywhere — the player learns at their own pace.
   final bool calmMode;
+
+  /// Who reads the Armenian aloud.
+  final VoiceGender voice;
+
+  /// Read new words aloud as they appear.
+  final bool autoSpeak;
+
+  /// Light / dark look, or follow the phone.
+  final ThemeMode themeMode;
+
+  /// Interface and translation language, or follow the device.
+  final LanguagePref language;
 
   int get completedLessons => lessonStars.length;
   int get totalStars => lessonStars.values.fold(0, (a, b) => a + b);
@@ -132,6 +152,10 @@ class PlayerState {
     bool? sound,
     bool? haptics,
     bool? calmMode,
+    VoiceGender? voice,
+    bool? autoSpeak,
+    ThemeMode? themeMode,
+    LanguagePref? language,
   }) => PlayerState(
     coins: coins ?? this.coins,
     wins: wins ?? this.wins,
@@ -153,6 +177,10 @@ class PlayerState {
     sound: sound ?? this.sound,
     haptics: haptics ?? this.haptics,
     calmMode: calmMode ?? this.calmMode,
+    voice: voice ?? this.voice,
+    autoSpeak: autoSpeak ?? this.autoSpeak,
+    themeMode: themeMode ?? this.themeMode,
+    language: language ?? this.language,
   );
 
   Map<String, dynamic> toMap() => {
@@ -176,6 +204,10 @@ class PlayerState {
     'sound': sound,
     'haptics': haptics,
     'calmMode': calmMode,
+    'voice': voice.name,
+    'autoSpeak': autoSpeak,
+    'themeMode': themeMode.name,
+    'language': language.name,
   };
 
   static Map<String, int> _intMap(Object? m) =>
@@ -204,6 +236,10 @@ class PlayerState {
       sound: m['sound'] as bool? ?? true,
       haptics: m['haptics'] as bool? ?? true,
       calmMode: m['calmMode'] as bool? ?? false,
+      voice: VoiceGender.values.asNameMap()[m['voice']] ?? VoiceGender.female,
+      autoSpeak: m['autoSpeak'] as bool? ?? true,
+      themeMode: ThemeMode.values.asNameMap()[m['themeMode']] ?? ThemeMode.system,
+      language: LanguagePref.values.asNameMap()[m['language']] ?? LanguagePref.system,
     );
   }
 }
@@ -219,6 +255,15 @@ class RewardSummary {
 }
 
 final playerProvider = NotifierProvider<PlayerNotifier, PlayerState>(PlayerNotifier.new);
+
+/// The device's preferred languages; the app keeps it current.
+final deviceLocalesProvider = StateProvider<List<Locale>>((ref) => WidgetsBinding.instance.platformDispatcher.locales);
+
+/// The language in effect. Also publishes it to [L10n] for code without a ref.
+final langProvider = Provider<LearnerLang>((ref) {
+  final pref = ref.watch(playerProvider.select((p) => p.language));
+  return L10n.lang = pref.resolve(ref.watch(deviceLocalesProvider));
+});
 
 final dailyChallengeProvider = Provider<DailyChallenge>((ref) => DailyChallenge.forDate(DateTime.now()));
 
@@ -353,8 +398,32 @@ class PlayerNotifier extends Notifier<PlayerState> {
 
   void toggleCalmMode() => _save(state.copyWith(calmMode: !state.calmMode));
 
+  void setVoice(VoiceGender v) {
+    final s = state.copyWith(voice: v);
+    _applySettings(s);
+    _save(s);
+  }
+
+  void toggleAutoSpeak() {
+    final s = state.copyWith(autoSpeak: !state.autoSpeak);
+    _applySettings(s);
+    _save(s);
+  }
+
+  void setThemeMode(ThemeMode m) => _save(state.copyWith(themeMode: m));
+
+  void setLanguage(LanguagePref l) => _save(state.copyWith(language: l));
+
   void resetProgress() {
-    final s = PlayerState(sound: state.sound, haptics: state.haptics, calmMode: state.calmMode);
+    final s = PlayerState(
+      sound: state.sound,
+      haptics: state.haptics,
+      calmMode: state.calmMode,
+      voice: state.voice,
+      autoSpeak: state.autoSpeak,
+      themeMode: state.themeMode,
+      language: state.language,
+    );
     _save(_rollDaily(s));
   }
 
@@ -368,6 +437,9 @@ class PlayerNotifier extends Notifier<PlayerState> {
     SfxService.instance
       ..soundOn = s.sound
       ..hapticsOn = s.haptics;
+    VoiceService.instance
+      ..gender = s.voice
+      ..autoPlay = s.autoSpeak;
   }
 }
 

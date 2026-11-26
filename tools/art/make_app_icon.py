@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Иконка приложения из art_src/app/app_icon.* -> Android mipmap + Windows .ico.
+"""Иконка приложения из art_src/app/app_icon.* -> Android mipmap + Windows .ico + iOS AppIcon.
 
     py tools/art/make_app_icon.py
 
@@ -7,6 +7,7 @@ Android: android/app/src/main/res/mipmap-*/ic_launcher.png (квадрат; ла
 Windows: windows/runner/resources/app_icon.ico (16–256 px).
 """
 import glob
+import json
 import os
 import sys
 
@@ -38,6 +39,14 @@ def main():
     if os.path.isdir(os.path.dirname(ico)):
         img.resize((256, 256), Image.LANCZOS).save(ico, sizes=ICO_SIZES)
         print("windows app_icon.ico")
+    icons = os.path.join(ROOT, "ios", "Runner", "Assets.xcassets", "AppIcon.appiconset")
+    if os.path.isdir(icons):
+        with open(os.path.join(icons, "Contents.json"), encoding="utf-8") as f:
+            entries = json.load(f)["images"]
+        for e in entries:
+            px = round(float(e["size"].split("x")[0]) * int(e["scale"][0]))
+            img.resize((px, px), Image.LANCZOS).save(os.path.join(icons, e["filename"]), optimize=True)
+        print("ios %d icons" % len(entries))
     return 0
 
 

@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../core/l10n/l10n.dart';
 
 /// How hard a mini-game plays, derived from the player's progress.
 ///
@@ -37,7 +38,7 @@ class Difficulty {
   /// Full-speed profile — what the handcrafted levels were tuned for.
   static const standard = Difficulty(tier: 4);
 
-  static const tierNames = ['Новичок', 'Ученик', 'Знаток', 'Мастер', 'Легенда'];
+  static List<String> get tierNames => [tr('Новичок', 'Newbie'), tr('Ученик', 'Learner'), tr('Знаток', 'Adept'), tr('Мастер', 'Master'), tr('Легенда', 'Legend')];
 
   /// Lessons completed to reach each tier.
   static const tierThresholds = [0, 6, 20, 50, 100];

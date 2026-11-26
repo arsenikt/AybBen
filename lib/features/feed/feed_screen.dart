@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/game_image.dart';
+import '../../core/widgets/glass.dart';
 import '../../core/widgets/juice.dart';
 import '../../core/widgets/shimmer.dart';
 import '../../course/course.dart';
@@ -10,6 +11,7 @@ import '../../course/lesson_generator.dart';
 import '../../engine/mini_game_host.dart';
 import '../../engine/mini_game_level.dart';
 import '../meta/player_state.dart';
+import '../../core/l10n/l10n.dart';
 
 /// The vertical "Reels" feed of one topic: its lessons in order, then
 /// endless review pages built from the same material.
@@ -28,13 +30,12 @@ class FeedScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      backgroundColor: AppColors.plumDeep,
       body: ref
           .watch(courseProvider)
           .when(
             loading: () => const _FeedSkeleton(),
             error:
-                (e, _) => Center(child: Padding(padding: const EdgeInsets.all(24), child: Text('Ошибка курса:\n$e'))),
+                (e, _) => Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(tr('Ошибка курса:\n$e', 'Course error:\n$e')))),
             data: (course) {
               final player = ref.read(playerProvider);
               final unit = course.unit(unitId ?? '') ?? player.currentUnitIn(course);
@@ -122,7 +123,7 @@ class _UnitFeedState extends ConsumerState<_UnitFeed> {
               active: index == _current,
               completed: _isCompleted(player, index),
               difficulty: player.difficultyFor(lesson.id),
-              skipLabel: review ? 'Пропустить' : 'К темам',
+              skipLabel: review ? tr('Пропустить', 'Skip') : tr('К темам', 'All topics'),
               onResult: (result, replay) {
                 final reward = ref
                     .read(playerProvider.notifier)
@@ -145,7 +146,7 @@ class _UnitFeedState extends ConsumerState<_UnitFeed> {
         _TopBar(
           coins: player.coins,
           unit: _unit,
-          label: _current < n ? 'Урок ${_current + 1}/$n' : '🔁 Повторение',
+          label: _current < n ? tr('Урок ${_current + 1}/$n', 'Lesson ${_current + 1}/$n') : tr('🔁 Повторение', '🔁 Review'),
           done: player.unitDone(_unit),
         ),
       ],
@@ -164,6 +165,7 @@ class _TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final total = unit.lessons.length;
+    final pal = context.pal;
     return SafeArea(
       bottom: false,
       child: Padding(
@@ -175,39 +177,41 @@ class _TopBar extends StatelessWidget {
               icon: const Icon(Icons.arrow_back_rounded),
             ),
             const SizedBox(width: 6),
-            Flexible(
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(10, 5, 12, 5),
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: .35),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SizedBox.square(
-                      dimension: 22,
-                      child: CircularProgressIndicator(
-                        value: total == 0 ? 0 : done / total,
-                        strokeWidth: 3,
-                        color: AppColors.mint,
-                        backgroundColor: Colors.white24,
+            // Takes the free space (a Spacer next to a Flexible used to halve it and cut the label).
+            Expanded(
+              child: Align(
+                alignment: Alignment.centerLeft,
+                heightFactor: 1,
+                child: Glass(
+                  strong: true,
+                  padding: const EdgeInsets.fromLTRB(8, 5, 12, 5),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox.square(
+                        dimension: 22,
+                        child: CircularProgressIndicator(
+                          value: total == 0 ? 0 : done / total,
+                          strokeWidth: 3,
+                          color: AppColors.mint,
+                          backgroundColor: pal.track,
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontWeight: FontWeight.w900),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontWeight: FontWeight.w900, color: pal.text),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
-            const Spacer(),
+            const SizedBox(width: 8),
             CoinBadge(coins: coins),
           ],
         ),
@@ -222,15 +226,16 @@ class _FeedSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     Widget bar(double w, double h) => Container(
       width: w,
       height: h,
-      decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(h / 2)),
+      decoration: BoxDecoration(color: pal.glassStrong, borderRadius: BorderRadius.circular(h / 2)),
     );
     return Stack(
       fit: StackFit.expand,
       children: [
-        const SceneBackdrop(palette: 'dusk'),
+        SceneBackdrop(palette: pal.isDark ? 'dusk' : 'morning'),
         Shimmer(
           child: SafeArea(
             child: Padding(
@@ -243,7 +248,7 @@ class _FeedSkeleton extends StatelessWidget {
                   const SizedBox(height: 40),
                   Expanded(
                     child: Container(
-                      decoration: BoxDecoration(color: Colors.white12, borderRadius: BorderRadius.circular(28)),
+                      decoration: BoxDecoration(color: pal.glass, borderRadius: BorderRadius.circular(28)),
                     ),
                   ),
                   const SizedBox(height: 24),

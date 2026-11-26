@@ -1,7 +1,9 @@
 {
   "id": "alphabet",
   "title": "Алфавит",
+  "title_en": "Alphabet",
   "subtitle": "38 букв Маштоца: учимся читать",
+  "subtitle_en": "Mashtots' 38 letters: learning to read",
   "emoji": "🔤",
   "level": "A0",
   "unlockAt": 0,
@@ -9,160 +11,206 @@
   "background": "bg_alphabet",
   "host": "char_mashtots",
   "hostName": "Месроп Маштоц",
+  "hostName_en": "Mesrop Mashtots",
   "hostEmoji": "🧔",
   "units": [
     {
       "id": "abc1",
       "title": "Буквы Ա Մ Ն Ս Տ Ր",
+      "title_en": "Letters Ա Մ Ն Ս Տ Ր",
       "subtitle": "Первые шесть — и уже читаем «мама»",
+      "subtitle_en": "The first six, and you can already read “mum”",
       "emoji": "Ա",
       "skill": "alphabet",
       "letters": ["Ա", "Մ", "Ն", "Ս", "Տ", "Ր"],
       "words": [
-        { "hy": "մամա", "tr": "mama", "ru": "мама", "e": "👩" },
-        { "hy": "նա", "tr": "na", "ru": "он / она", "e": "🧑" },
-        { "hy": "տատ", "tr": "tat", "ru": "бабушка", "e": "👵" },
-        { "hy": "մատ", "tr": "mat", "ru": "палец", "e": "☝️" },
-        { "hy": "սար", "tr": "sar", "ru": "гора", "e": "⛰️" },
-        { "hy": "ատամ", "tr": "atam", "ru": "зуб", "e": "🦷" },
-        { "hy": "մարտ", "tr": "mart", "ru": "март", "e": "📅" },
-        { "hy": "Արամ", "tr": "Aram", "ru": "Арам (имя)", "e": "😎" }
+        { "hy": "մամա", "tr": "mama", "ru": "мама", "en": "mum", "e": "👩" },
+        { "hy": "նա", "tr": "na", "ru": "он / она", "en": "he / she", "e": "🧑" },
+        { "hy": "տատ", "tr": "tat", "ru": "бабушка", "en": "grandma", "e": "👵" },
+        { "hy": "մատ", "tr": "mat", "ru": "палец", "en": "finger", "e": "☝️" },
+        { "hy": "սար", "tr": "sar", "ru": "гора", "en": "mountain", "e": "⛰️" },
+        { "hy": "ատամ", "tr": "atam", "ru": "зуб", "en": "tooth", "e": "🦷" },
+        { "hy": "մարտ", "tr": "mart", "ru": "март", "en": "March", "e": "📅" },
+        { "hy": "Արամ", "tr": "Aram", "ru": "Арам (имя)", "en": "Aram (name)", "e": "😎" }
       ],
       "notes": [
         "У каждой буквы есть заглавная и строчная форма: Ա — ա, Մ — մ. Армянский читается слева направо, и почти всегда как пишется.",
         "Ударение в армянском почти всегда падает на последний слог: մամա́, ատա́մ.",
         "Р бывает двух видов: Ր — мягкое, одноударное [р], а Ռ (будет позже) — раскатистое [рр].",
         "Буква Ա называется «Айб», а Բ — «Бен». Отсюда и название игры: AybBen = «азбука»."
+      ],
+      "notes_en": [
+        "Every letter has a capital and a small form: Ա — ա, Մ — մ. Armenian is read left to right and almost always the way it is written.",
+        "Stress in Armenian almost always falls on the last syllable: մամա́, ատա́մ.",
+        "There are two kinds of R: Ր is a soft single tap, and Ռ (coming later) is a rolled “rr”.",
+        "The letter Ա is called “Ayb” and Բ is “Ben”. Hence the name of the game: AybBen means “ABC”."
       ]
     },
     {
       "id": "abc2",
       "title": "Буквы Ե Ի Լ Կ Հ Պ",
+      "title_en": "Letters Ե Ի Լ Կ Հ Պ",
       "subtitle": "Гласные е, и и важный звук [h]",
+      "subtitle_en": "The vowels e, ee and the important sound [h]",
       "emoji": "Ե",
       "skill": "alphabet",
       "letters": ["Ե", "Ի", "Լ", "Կ", "Հ", "Պ"],
       "words": [
-        { "hy": "պապ", "tr": "pap", "ru": "дедушка", "e": "👴" },
-        { "hy": "կին", "tr": "kin", "ru": "женщина / жена", "e": "👩" },
-        { "hy": "միս", "tr": "mis", "ru": "мясо", "e": "🥩" },
-        { "hy": "մեկ", "tr": "mek", "ru": "один", "e": "1️⃣" },
-        { "hy": "իմ", "tr": "im", "ru": "мой", "e": "🙋" },
-        { "hy": "սեր", "tr": "ser", "ru": "любовь", "e": "❤️" },
-        { "hy": "հին", "tr": "hin", "ru": "старый", "e": "🏚️" },
-        { "hy": "պանիր", "tr": "panir", "ru": "сыр", "e": "🧀" },
-        { "hy": "կարմիր", "tr": "karmir", "ru": "красный", "e": "🔴" },
-        { "hy": "լամպ", "tr": "lamp", "ru": "лампа", "e": "💡" }
+        { "hy": "պապ", "tr": "pap", "ru": "дедушка", "en": "grandpa", "e": "👴" },
+        { "hy": "կին", "tr": "kin", "ru": "женщина / жена", "en": "woman / wife", "e": "👩" },
+        { "hy": "միս", "tr": "mis", "ru": "мясо", "en": "meat", "e": "🥩" },
+        { "hy": "մեկ", "tr": "mek", "ru": "один", "en": "one", "e": "1️⃣" },
+        { "hy": "իմ", "tr": "im", "ru": "мой", "en": "my", "e": "🙋" },
+        { "hy": "սեր", "tr": "ser", "ru": "любовь", "en": "love", "e": "❤️" },
+        { "hy": "հին", "tr": "hin", "ru": "старый", "en": "old", "e": "🏚️" },
+        { "hy": "պանիր", "tr": "panir", "ru": "сыр", "en": "cheese", "e": "🧀" },
+        { "hy": "կարմիր", "tr": "karmir", "ru": "красный", "en": "red", "e": "🔴" },
+        { "hy": "լամպ", "tr": "lamp", "ru": "лампа", "en": "lamp", "e": "💡" }
       ],
       "notes": [
         "Ե в начале слова читается [йе]: Երևան — «Йереван». В середине слова — просто [е]: մեկ.",
         "Հ — это мягкий выдох [h], как в английском hello, а не русское [х].",
         "Կ и Պ — «глухие» к и п без придыхания, звучат резко и коротко."
+      ],
+      "notes_en": [
+        "At the start of a word Ե reads “ye”: Երևան is “Yerevan”. In the middle it is a plain “e” as in met: մեկ.",
+        "Հ is a soft breathy [h], just like the h in hello.",
+        "Կ and Պ are k and p without any puff of air, like in sky and spy: short and crisp."
       ]
     },
     {
       "id": "abc3",
       "title": "Буквы Ո Ւ Վ Բ Գ Դ Յ",
+      "title_en": "Letters Ո Ւ Վ Բ Գ Դ Յ",
       "subtitle": "Звук [у] из двух букв",
+      "subtitle_en": "The sound “oo” written with two letters",
       "emoji": "Ո",
       "skill": "alphabet",
       "letters": ["Ո", "Ւ", "Վ", "Բ", "Գ", "Դ", "Յ"],
       "words": [
-        { "hy": "տուն", "tr": "tun", "ru": "дом", "e": "🏠" },
-        { "hy": "հայ", "tr": "hay", "ru": "армянин", "e": "🇦🇲" },
-        { "hy": "լավ", "tr": "lav", "ru": "хорошо", "e": "👍" },
-        { "hy": "գինի", "tr": "gini", "ru": "вино", "e": "🍷" },
-        { "hy": "բարի", "tr": "bari", "ru": "добрый", "e": "😊" },
-        { "hy": "դու", "tr": "du", "ru": "ты", "e": "👉" },
-        { "hy": "կատու", "tr": "katu", "ru": "кошка", "e": "🐈" },
-        { "hy": "ոսկի", "tr": "voski", "ru": "золото", "e": "🥇" },
-        { "hy": "վարդ", "tr": "vard", "ru": "роза", "e": "🌹" },
-        { "hy": "մայր", "tr": "mayr", "ru": "мать", "e": "👩‍👧" },
-        { "hy": "բանան", "tr": "banan", "ru": "банан", "e": "🍌" }
+        { "hy": "տուն", "tr": "tun", "ru": "дом", "en": "house", "e": "🏠" },
+        { "hy": "հայ", "tr": "hay", "ru": "армянин", "en": "Armenian (person)", "e": "🇦🇲" },
+        { "hy": "լավ", "tr": "lav", "ru": "хорошо", "en": "good, fine", "e": "👍" },
+        { "hy": "գինի", "tr": "gini", "ru": "вино", "en": "wine", "e": "🍷" },
+        { "hy": "բարի", "tr": "bari", "ru": "добрый", "en": "kind", "e": "😊" },
+        { "hy": "դու", "tr": "du", "ru": "ты", "en": "you", "e": "👉" },
+        { "hy": "կատու", "tr": "katu", "ru": "кошка", "en": "cat", "e": "🐈" },
+        { "hy": "ոսկի", "tr": "voski", "ru": "золото", "en": "gold", "e": "🥇" },
+        { "hy": "վարդ", "tr": "vard", "ru": "роза", "en": "rose", "e": "🌹" },
+        { "hy": "մայր", "tr": "mayr", "ru": "мать", "en": "mother", "e": "👩‍👧" },
+        { "hy": "բանան", "tr": "banan", "ru": "банан", "en": "banana", "e": "🍌" }
       ],
       "notes": [
         "Звук [у] пишется двумя буквами: ու. Одна ւ почти не встречается: տուն — «тун», դու — «ду».",
         "Ո в начале слова читается [во]: ոսկի — «воски». В середине — [о]: մոտ.",
         "Յ — это [й]: հայ — «хай» (армянин). А сама Армения по-армянски — Հայաստան."
+      ],
+      "notes_en": [
+        "The sound “oo” is written with two letters: ու. A lone ւ hardly ever appears: տուն is “toon”, դու is “doo”.",
+        "At the start of a word Ո reads “vo”: ոսկի is “voski”. In the middle it is “o”: մոտ.",
+        "Յ is the “y” in yes: հայ is “hay” (an Armenian). Armenia itself is Հայաստան (Hayastan)."
       ]
     },
     {
       "id": "abc4",
       "title": "Буквы Զ Է Ը Թ Ժ Խ Ծ",
+      "title_en": "Letters Զ Է Ը Թ Ժ Խ Ծ",
       "subtitle": "Беглый [ы] и придыхательное [тʰ]",
+      "subtitle_en": "The fleeting “uh” and the breathy [tʰ]",
       "emoji": "Ը",
       "skill": "alphabet",
       "letters": ["Զ", "Է", "Ը", "Թ", "Ժ", "Խ", "Ծ"],
       "words": [
-        { "hy": "թեյ", "tr": "tey", "ru": "чай", "e": "🍵" },
-        { "hy": "ծով", "tr": "tsov", "ru": "море", "e": "🌊" },
-        { "hy": "զանգ", "tr": "zang", "ru": "звонок", "e": "🔔" },
-        { "hy": "ժամ", "tr": "zham", "ru": "час", "e": "⏰" },
-        { "hy": "թութ", "tr": "tut", "ru": "шелковица (тута)", "e": "🫐" },
-        { "hy": "տասը", "tr": "tasy", "ru": "десять", "e": "🔟" },
-        { "hy": "խոտ", "tr": "khot", "ru": "трава", "e": "🌿" },
-        { "hy": "ժպիտ", "tr": "zhpit", "ru": "улыбка", "e": "😁" },
-        { "hy": "էժան", "tr": "ezhan", "ru": "дешёвый", "e": "🏷️" },
-        { "hy": "զատիկ", "tr": "zatik", "ru": "божья коровка / Пасха", "e": "🐞" }
+        { "hy": "թեյ", "tr": "tey", "ru": "чай", "en": "tea", "e": "🍵" },
+        { "hy": "ծով", "tr": "tsov", "ru": "море", "en": "sea", "e": "🌊" },
+        { "hy": "զանգ", "tr": "zang", "ru": "звонок", "en": "bell, phone call", "e": "🔔" },
+        { "hy": "ժամ", "tr": "zham", "ru": "час", "en": "hour", "e": "⏰" },
+        { "hy": "թութ", "tr": "tut", "ru": "шелковица (тута)", "en": "mulberry", "e": "🫐" },
+        { "hy": "տասը", "tr": "tasy", "ru": "десять", "en": "ten", "e": "🔟" },
+        { "hy": "խոտ", "tr": "khot", "ru": "трава", "en": "grass", "e": "🌿" },
+        { "hy": "ժպիտ", "tr": "zhpit", "ru": "улыбка", "en": "smile", "e": "😁" },
+        { "hy": "էժան", "tr": "ezhan", "ru": "дешёвый", "en": "cheap", "e": "🏷️" },
+        { "hy": "զատիկ", "tr": "zatik", "ru": "божья коровка / Пасха", "en": "ladybird / Easter", "e": "🐞" }
       ],
       "notes": [
         "Ը — короткий «беглый» звук между [ы] и [э]. Часто слышится, но не пишется: ժպիտ читается «жэпит».",
         "Թ — это [т] с выдохом [тʰ], а Տ — резкое [т] без выдоха. Разница важна!",
         "Է читается [э] в любой позиции: էժան — «эжан». А Ե в начале слова — [йе].",
         "Ծ — резкое [ц] без выдоха, Խ — русское [х]."
+      ],
+      "notes_en": [
+        "Ը is a short “uh” like the a in about. You often hear it even when it is not written: ժպիտ sounds like “zhuh-peet”.",
+        "Թ is a t with a puff of air [tʰ], as in top, while Տ is a tight t without it, as in stop. The difference matters!",
+        "Է reads “e” in any position: էժան is “ezhan”. Ե at the start of a word reads “ye”.",
+        "Ծ is a tight “ts” without a puff of air; Խ is the rough “kh” in the Scottish loch."
       ]
     },
     {
       "id": "abc5",
       "title": "Буквы Ձ Ղ Ճ Շ Չ Ջ Ռ",
+      "title_en": "Letters Ձ Ղ Ճ Շ Չ Ջ Ռ",
       "subtitle": "Шипящие, [дж] и раскатистое [рр]",
+      "subtitle_en": "Hushing sounds, “j” and the rolled “rr”",
       "emoji": "Ջ",
       "skill": "alphabet",
       "letters": ["Ձ", "Ղ", "Ճ", "Շ", "Չ", "Ջ", "Ռ"],
       "words": [
-        { "hy": "ձուկ", "tr": "dzuk", "ru": "рыба", "e": "🐟" },
-        { "hy": "ձի", "tr": "dzi", "ru": "конь", "e": "🐎" },
-        { "hy": "ջուր", "tr": "jur", "ru": "вода", "e": "💧" },
-        { "hy": "շուն", "tr": "shun", "ru": "собака", "e": "🐕" },
-        { "hy": "ճաշ", "tr": "chash", "ru": "обед", "e": "🍲" },
-        { "hy": "խնձոր", "tr": "khndzor", "ru": "яблоко", "e": "🍏" },
-        { "hy": "ծառ", "tr": "tsarr", "ru": "дерево", "e": "🌳" },
-        { "hy": "դուռ", "tr": "durr", "ru": "дверь", "e": "🚪" },
-        { "hy": "աղ", "tr": "agh", "ru": "соль", "e": "🧂" },
-        { "hy": "չոր", "tr": "chor", "ru": "сухой", "e": "🏜️" },
-        { "hy": "լեռ", "tr": "lerr", "ru": "гора", "e": "🏔️" }
+        { "hy": "ձուկ", "tr": "dzuk", "ru": "рыба", "en": "fish", "e": "🐟" },
+        { "hy": "ձի", "tr": "dzi", "ru": "конь", "en": "horse", "e": "🐎" },
+        { "hy": "ջուր", "tr": "jur", "ru": "вода", "en": "water", "e": "💧" },
+        { "hy": "շուն", "tr": "shun", "ru": "собака", "en": "dog", "e": "🐕" },
+        { "hy": "ճաշ", "tr": "chash", "ru": "обед", "en": "lunch", "e": "🍲" },
+        { "hy": "խնձոր", "tr": "khndzor", "ru": "яблоко", "en": "apple", "e": "🍏" },
+        { "hy": "ծառ", "tr": "tsarr", "ru": "дерево", "en": "tree", "e": "🌳" },
+        { "hy": "դուռ", "tr": "durr", "ru": "дверь", "en": "door", "e": "🚪" },
+        { "hy": "աղ", "tr": "agh", "ru": "соль", "en": "salt", "e": "🧂" },
+        { "hy": "չոր", "tr": "chor", "ru": "сухой", "en": "dry", "e": "🏜️" },
+        { "hy": "լեռ", "tr": "lerr", "ru": "гора", "en": "mountain", "e": "🏔️" }
       ],
       "notes": [
         "Ղ — картавое, «грассирующее» [гх], как французское r: աղ — «агх» (соль).",
         "Ճ — резкое [ч], Չ — [чʰ] с выдохом. Ջ — это [дж]: ջուր — «джур» (вода).",
         "Ռ — раскатистое [рр]: ծառ, դուռ. Сравни с мягкой Ր в словах սար, մարտ."
+      ],
+      "notes_en": [
+        "Ղ is a throaty “gh”, much like the French r: աղ is “agh” (salt).",
+        "Ճ is a tight “ch”, Չ is “ch” with a puff of air. Ջ is the “j” in jam: ջուր is “joor” (water).",
+        "Ռ is a rolled “rr”: ծառ, դուռ. Compare it with the soft Ր in սար and մարտ."
       ]
     },
     {
       "id": "abc6",
       "title": "Буквы Ց Փ Ք Օ Ֆ и և",
+      "title_en": "Letters Ց Փ Ք Օ Ֆ and և",
       "subtitle": "Финал алфавита — читаем «Երևան»",
+      "subtitle_en": "The end of the alphabet: let's read “Երևան”",
       "emoji": "Ք",
       "skill": "alphabet",
       "letters": ["Ց", "Փ", "Ք", "Օ", "Ֆ"],
       "words": [
-        { "hy": "հաց", "tr": "hats", "ru": "хлеб", "e": "🍞" },
-        { "hy": "քաղաք", "tr": "kaghak", "ru": "город", "e": "🏙️" },
-        { "hy": "փող", "tr": "pogh", "ru": "деньги", "e": "💵" },
-        { "hy": "օր", "tr": "or", "ru": "день", "e": "☀️" },
-        { "hy": "ֆիլմ", "tr": "film", "ru": "фильм", "e": "🎬" },
-        { "hy": "գիրք", "tr": "girk", "ru": "книга", "e": "📖" },
-        { "hy": "փողոց", "tr": "poghots", "ru": "улица", "e": "🛣️" },
-        { "hy": "քույր", "tr": "kuyr", "ru": "сестра", "e": "👧" },
-        { "hy": "ֆուտբոլ", "tr": "futbol", "ru": "футбол", "e": "⚽" },
-        { "hy": "Երևան", "tr": "Yerevan", "ru": "Ереван", "e": "🏙️" },
-        { "hy": "և", "tr": "yev", "ru": "и", "e": "➕" }
+        { "hy": "հաց", "tr": "hats", "ru": "хлеб", "en": "bread", "e": "🍞" },
+        { "hy": "քաղաք", "tr": "kaghak", "ru": "город", "en": "city", "e": "🏙️" },
+        { "hy": "փող", "tr": "pogh", "ru": "деньги", "en": "money", "e": "💵" },
+        { "hy": "օր", "tr": "or", "ru": "день", "en": "day", "e": "☀️" },
+        { "hy": "ֆիլմ", "tr": "film", "ru": "фильм", "en": "film, movie", "e": "🎬" },
+        { "hy": "գիրք", "tr": "girk", "ru": "книга", "en": "book", "e": "📖" },
+        { "hy": "փողոց", "tr": "poghots", "ru": "улица", "en": "street", "e": "🛣️" },
+        { "hy": "քույր", "tr": "kuyr", "ru": "сестра", "en": "sister", "e": "👧" },
+        { "hy": "ֆուտբոլ", "tr": "futbol", "ru": "футбол", "en": "football", "e": "⚽" },
+        { "hy": "Երևան", "tr": "Yerevan", "ru": "Ереван", "en": "Yerevan", "e": "🏙️" },
+        { "hy": "և", "tr": "yev", "ru": "и", "en": "and", "e": "➕" }
       ],
       "notes": [
         "Ց — [цʰ], Փ — [пʰ], Ք — [кʰ]: все три с лёгким выдохом.",
         "Օ и Ֆ появились в алфавите позже, в XII–XIII веках, для иностранных слов и звука [о] в начале слова: օր.",
         "և — особая лигатура «ев»: и союз «и», и часть слов: Երևան. Заглавной формы у неё нет.",
         "Поздравляем: ты знаешь все 38 букв! Дальше — живые слова и фразы."
+      ],
+      "notes_en": [
+        "Ց is “ts”, Փ is “p”, Ք is “k”: all three come with a light puff of air.",
+        "Օ and Ֆ joined the alphabet later, in the 12th–13th centuries, for foreign words and for the “o” sound at the start of a word: օր.",
+        "և is a special ligature, “ev”: both the word “and” and a part of words: Երևան. It has no capital form.",
+        "Congratulations: you know all 38 letters! Next come real words and phrases."
       ]
     }
   ]

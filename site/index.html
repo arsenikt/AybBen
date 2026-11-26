@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AybBen: армянский язык в мини-играх · Learn Armenian</title>
+<meta name="description" content="AybBen учит современному армянскому в коротких мини-играх: алфавит, слова, грамматика и озвучка. Android, Windows, iOS. Learn Armenian through mini-games, in English or Russian.">
+<link rel="canonical" href="https://aybben.doepic.ai/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aybben.doepic.ai/">
+<meta property="og:title" content="AybBen: learn Armenian through mini-games">
+<meta property="og:description" content="Армянский в мини-играх · Android, Windows, iOS · English & Russian">
+<meta property="og:image" content="https://aybben.doepic.ai/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c0f24">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/hero.webp">
+<style>
+:root{--bg:#1c0f24;--bg2:#27142f;--card:#331b3c;--line:#5a3560;--text:#fff4e6;--mute:#cdb3c4;--gold:#ffcb52;--gold2:#e09a2b;--apricot:#ff9a55;--pom:#d9355c;--mint:#3cb979;--sky:#5b92d6;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold);text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,100% - 36px);margin:0 auto}
+.hy{font-family:"Noto Sans Armenian","Sylfaen","Segoe UI",sans-serif}
+nav{position:fixed;inset:0 0 auto;z-index:20;background:rgba(28,15,36,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,203,82,.14)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;color:var(--text)}
+.brand img{width:34px;height:34px;border-radius:9px}
+.menu{display:flex;gap:18px;margin-left:auto}
+.menu a{color:var(--mute);font-weight:600;font-size:14px}
+.menu a:hover{color:var(--gold)}
+.soc{display:flex;gap:2px;padding-right:10px;border-right:1px solid var(--line)}
+.soc a{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:var(--mute);transition:color .15s,background .15s}
+.soc a:hover{color:var(--gold);background:var(--card)}
+.soc svg{width:18px;height:18px}
+.lang{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 12px;font-weight:800;font-size:13px}
+header{position:relative;min-height:min(900px,100svh);display:flex;align-items:center;padding:96px 0 60px;isolation:isolate}
+header .bg{position:absolute;inset:0;z-index:-2;background:url(img/hero.webp) center/cover}
+header::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(28,15,36,.35),rgba(28,15,36,.25) 35%,rgba(28,15,36,.82) 72%,var(--bg))}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.hero .logo{width:min(520px,82vw);filter:drop-shadow(0 14px 34px rgba(60,10,30,.55));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+h1{font-size:clamp(28px,4.6vw,52px);line-height:1.12;font-weight:900;text-wrap:balance;text-shadow:0 3px 18px rgba(40,8,30,.7)}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{max-width:640px;font-size:clamp(16px,2vw,19px);text-wrap:balance;text-shadow:0 2px 12px rgba(40,8,30,.9)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:60px;padding:10px 30px;border-radius:18px;font-weight:900;font-size:18px;border:1px solid rgba(255,255,255,.35);box-shadow:0 5px 0 rgba(0,0,0,.28),0 14px 30px rgba(0,0,0,.3);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(2px)}
+.btn small{font-size:12px;font-weight:700;opacity:.8}
+.btn.p{background:linear-gradient(135deg,#ffe08a,var(--gold) 45%,var(--gold2));color:#3a1840}
+.btn.s{background:rgba(51,27,60,.85);color:var(--text)}
+.btn.off{filter:grayscale(.7);opacity:.65;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.chips span{background:rgba(51,27,60,.8);border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:13px;font-weight:700}
+section{padding:64px 0}
+.kicker{color:var(--apricot);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:clamp(25px,3.4vw,38px);font-weight:900;line-height:1.2;margin:6px 0 10px}
+.sub{color:var(--mute);max-width:660px;margin-bottom:30px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-26px;position:relative}
+.stat{background:linear-gradient(160deg,#4a2050,#2c1634);border:1px solid rgba(255,203,82,.35);border-radius:var(--r);padding:20px;text-align:center}
+.stat b{display:block;font-size:clamp(28px,4vw,42px);color:var(--gold);line-height:1.1}
+.stat span{color:var(--mute);font-size:14px}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+.crew{filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 22px}
+.feat img{width:100%;height:170px;object-fit:contain;margin-bottom:12px;transition:transform .3s}
+.feat:hover img{transform:translateY(-6px) rotate(-2deg)}
+.feat h3,.step h3{font-size:18px;margin-bottom:6px}
+.feat p,.step p{color:var(--mute);font-size:14.5px}
+.band{background:linear-gradient(180deg,var(--bg),var(--bg2) 12%,var(--bg2) 88%,var(--bg))}
+.letters{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-bottom:22px}
+.letters button{aspect-ratio:1;background:#fff4e6;color:#3a1840;border:0;border-radius:14px;font-size:clamp(20px,3vw,30px);font-weight:800;box-shadow:0 4px 0 #b98d9f}
+.words{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.word{background:#fff4e6;color:#3a1840;border:2px solid transparent;border-radius:var(--r);padding:18px 10px 14px;text-align:center;transition:transform .15s}
+.word:hover{transform:translateY(-4px)}
+.word .e{font-size:44px;line-height:1.1}
+.word b{display:block;font-size:clamp(15px,4.4vw,22px);overflow-wrap:anywhere}
+.word i{display:block;font-style:normal;color:#8b6680;font-size:13px}
+.word span{display:block;color:var(--pom);font-weight:800}
+.playing{border-color:var(--gold)!important;background:var(--gold)!important}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 20px;scrollbar-color:var(--line) transparent}
+.rail figure{flex:0 0 min(270px,74vw);scroll-snap-align:start}
+.rail img{border-radius:30px;border:6px solid #100716;box-shadow:0 16px 34px rgba(0,0,0,.45);width:100%;aspect-ratio:430/851;object-fit:cover;object-position:top}
+.rail figcaption{text-align:center;color:var(--mute);font-size:14px;font-weight:700;margin-top:10px}
+.secs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sec{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.sec img{width:46px;height:46px;object-fit:contain}
+.sec b{display:block;line-height:1.25}
+.sec small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;margin-top:3px}
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.os{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.os.me{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 20px 40px rgba(0,0,0,.35)}
+.os .tag{font-size:12px;font-weight:900;color:#3a1840;background:var(--gold);border-radius:99px;padding:2px 12px;visibility:hidden}
+.os.me .tag{visibility:visible}
+.os h3{font-size:24px}
+.os p{color:var(--mute);font-size:14px}
+.os .btn{width:100%;margin-top:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 14px}
+.tabs button{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 18px;font-weight:800;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#3a1840}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pom);font-weight:900;margin-bottom:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;padding:15px 0}
+details p{color:var(--mute);padding-bottom:16px}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;text-align:center;color:var(--mute);font-size:14px}
+footer a{display:inline-block;margin:0 9px}
+@media (max-width:900px){
+ .menu{display:none}.soc{margin-left:auto}
+ .stats,.feats,.words,.secs{grid-template-columns:repeat(2,1fr)}
+ .split,.dl,.steps{grid-template-columns:1fr}
+ .letters{grid-template-columns:repeat(6,1fr)}
+}
+@media (max-width:520px){nav .wrap{gap:10px}.soc{gap:0;padding-right:6px}.soc a{width:32px}.secs{grid-template-columns:1fr}.feat{padding:14px}.feat img{height:120px}header .bg{background-position:30% center}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="img/apple-touch-icon.png" alt="" width="34" height="34">AybBen</a>
+  <div class="menu"><a href="#try" data-t="n_try"></a><a href="#screens" data-t="n_screens"></a><a href="#course" data-t="n_course"></a><a href="#download" data-t="n_dl"></a><a href="#faq" data-t="n_faq"></a></div>
+  <div class="soc">
+    <a href="https://www.instagram.com/doepic.ai" target="_blank" rel="me noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg></a>
+    <a href="https://github.com/doepicai" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.300-1.300-1.700-1.300-1.700-1-.7.1-.7.1-.7 1.200.1 1.800 1.200 1.800 1.200 1 1.800 2.800 1.300 3.400 1 .1-.8.4-1.300.7-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.800 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.400.8 1.100.8 2.200v3.200c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5z"/></svg></a>
+    <a href="https://www.linkedin.com/in/arsenik/" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.4h-3.6v-5.600c0-1.300 0-3-1.800-3s-2.100 1.400-2.100 2.900v5.700H9.300V9h3.400v1.600h.1c.5-.9 1.600-1.800 3.400-1.800 3.600 0 4.300 2.400 4.300 5.500v6.100zM5.300 7.400a2.100 2.100 0 1 1 0-4.200 2.100 2.100 0 0 1 0 4.200zM7.100 20.400H3.600V9h3.500v11.400zM22.200 0H1.800C.8 0 0 .8 0 1.700v20.600c0 .9.8 1.700 1.800 1.700h20.400c1 0 1.800-.8 1.800-1.700V1.700C24 .8 23.200 0 22.200 0z"/></svg></a>
+  </div>
+  <button class="lang" id="lang" type="button"></button>
+</div></nav>
+
+<header id="top"><div class="bg"></div><div class="wrap hero">
+  <img class="logo" src="img/logo.webp" alt="AybBen" width="720" height="313">
+  <h1 data-h="h1"></h1>
+  <p class="lead" data-t="lead"></p>
+  <div class="cta"><a class="btn p" id="main-dl" href="#download"></a><a class="btn s" href="#try" data-t="try_btn"></a></div>
+  <div class="chips" id="chips"></div>
+</div></header>
+
+<main>
+<div class="wrap stats" id="stats"></div>
+
+<section><div class="wrap split">
+  <img class="crew" src="img/crew.webp" alt="" loading="lazy" width="1100" height="726">
+  <div><p class="kicker" data-t="k_why"></p><h2 data-t="why_h"></h2><p class="sub" data-t="why_p"></p><div class="chips" style="justify-content:flex-start" id="why"></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker" data-t="k_feat"></p><h2 data-t="feat_h"></h2><p class="sub" data-t="feat_p"></p>
+  <div class="feats" id="feats"></div>
+</div></section>
+
+<section class="band" id="try"><div class="wrap">
+  <p class="kicker" data-t="k_try"></p><h2 data-t="try_h"></h2><p class="sub" data-t="try_p"></p>
+  <div class="letters" id="letters"></div>
+  <div class="words" id="words"></div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+  <p class="kicker" data-t="k_screens"></p><h2 data-t="screens_h"></h2><p class="sub" data-t="screens_p"></p>
+  <div class="rail" id="rail" tabindex="0"></div>
+</div></section>
+
+<section id="course"><div class="wrap">
+  <p class="kicker" data-t="k_course"></p><h2 data-t="course_h"></h2><p class="sub" data-t="course_p"></p>
+  <div class="secs" id="secs"></div>
+</div></section>
+
+<section class="band" id="download"><div class="wrap">
+  <p class="kicker" data-t="k_dl"></p><h2 data-t="dl_h"></h2><p class="sub" id="dl-sub"></p>
+  <div class="dl" id="dl"></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <p class="kicker" data-t="k_faq"></p><h2 data-t="faq_h"></h2>
+  <div id="qa"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">AybBen · <span data-t="foot"></span><br><span style="display:inline-block;margin-top:8px"><a href="https://doepic.ai">doepic.ai</a><a href="https://www.instagram.com/doepic.ai" target="_blank" rel="me noopener">Instagram</a><a href="https://github.com/doepicai" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/arsenikt" target="_blank" rel="me noopener">GitHub · arsenikt</a><a href="https://www.linkedin.com/in/arsenik/" target="_blank" rel="me noopener">LinkedIn</a><a href="#download" data-t="n_dl"></a><a href="#top" data-t="up"></a></span></div></footer>
+
+<script src="data.js"></script>
+<script>
+/* Файлы выпусков лежат в релизах репозитория сайта. */
+const REPO="doepicai/aybben-site";
+const OS=[
+ {id:"android",name:"Android",file:"AybBen-android.apk",req:"Android 5+ · APK"},
+ {id:"windows",name:"Windows",file:"AybBen-windows-x64.zip",req:"Windows 10/11 · x64"},
+ {id:"ios",name:"iOS",file:"AybBen-ios-unsigned.ipa",req:"iOS 13+ · AltStore / Sideloadly"}
+];
+const SCREENS=["home","feed","path","unit","deck","vocab","progress"];
+const I={
+ru:{n_try:"Попробовать",n_screens:"Экраны",n_course:"Курс",n_dl:"Скачать",n_faq:"Вопросы",
+ h1:"Армянский, который <em>хочется</em> учить",
+ lead:"AybBen превращает современный армянский в ленту коротких мини-игр: от первой буквы до разговора в ереванском кафе. Бесплатно, без рекламы и регистрации.",
+ try_btn:"Услышать армянский",chips:["Работает офлайн","Без аккаунтов","Женский и мужской голос","Русский и English"],
+ dl_for:"Скачать для",all:"Все платформы",
+ stats:[["38","букв алфавита"],["48","тем в 8 разделах"],["605","уроков-игр"],["735+","слов и фраз"]],
+ k_why:"Зачем",why_h:"Язык, на котором говорят во дворе",why_p:"Приветствия, рынок, такси, сторис, тосты и сленг Еревана. Бабушка предложит ещё долмы, а вы уже знаете, что ответить.",
+ why:["Живая разговорная речь","Транслитерация новичкам","Таймер появляется постепенно","Спокойный режим"],
+ k_feat:"Как это устроено",feat_h:"Играете, а язык остаётся",feat_p:"Уроки сменяют друг друга одним свайпом, а сложность растёт вместе с вами.",
+ feats:[["cards","Лента мини-игр","Карточки, пары, свайп-перевод, «Слово-битва», сборка фраз и диктант."],["book","Словарь с повторениями","Слово возвращается прямо перед тем, как забудется. Свои словари и избранное тоже есть."],["voice","Всё озвучено","Буквы, слова и фразы звучат женским или мужским голосом. Аудирование без текста."],["trophy","Прогресс и награды","Серии дней, уровни, ежедневный сундук и коллекция армянских мемасиков."]],
+ k_try:"Прямо здесь",try_h:"Нажмите и послушайте",try_p:"Первые буквы алфавита Маштоца и несколько слов из курса. Озвучка та же, что в игре.",
+ k_screens:"Экраны",screens_h:"Так выглядит игра",screens_p:"Настоящие снимки приложения на русском языке.",
+ shots:{home:"Главная",feed:"Урок",path:"Путь изучения",unit:"Тема",deck:"Слова темы",vocab:"Словарь",progress:"Прогресс"},
+ k_course:"Курс",course_h:"От «Ա» до глаголов",course_p:"Восточный армянский, как в Ереване. Первые разделы открыты сразу, остальные по мере прохождения.",topics:"тем",
+ k_dl:"Скачать",dl_h:"На телефон и на компьютер",dl_sub:"Одна игра для трёх платформ. Прогресс хранится только на вашем устройстве.",ver:"Версия",soon:"Скоро",get:"Скачать",mine:"ваша система",
+ steps:{android:[["Скачайте APK","Откройте эту страницу на телефоне и скачайте файл."],["Разрешите установку","Android спросит, можно ли ставить приложения из браузера. Разрешите для этой установки."],["Начните с буквы Ա","Откройте AybBen и нажмите «Начать»."]],
+  windows:[["Скачайте архив","Распакуйте ZIP в любую папку, например в «Документы»."],["Запустите aybben.exe","Если появится SmartScreen, нажмите «Подробнее», затем «Выполнить в любом случае»: сборка не подписана."],["Играйте мышью","Ленту уроков можно листать перетаскиванием."]],
+  ios:[["Поставьте AltStore или Sideloadly","Эти программы устанавливают приложения с вашим Apple ID."],["Установите IPA","Скачайте файл и откройте его в выбранной программе."],["Доверьте разработчику","Настройки → Основные → VPN и управление устройством. С бесплатным Apple ID подпись обновляют раз в 7 дней."]]},
+ k_faq:"Вопросы",faq_h:"Коротко о главном",
+ faq:[["Это бесплатно?","Да. В игре нет рекламы, покупок и регистрации."],["Какой армянский здесь учат?","Восточный армянский, на котором говорят в Армении, вместе с разговорными формами Еревана."],["Можно учить на английском?","Да. Язык выбирается по языку системы, а в настройках его можно поменять на русский или английский."],["Нужен ли интернет?","Нет. Картинки, озвучка и курс уже внутри приложения."],["Почему на iPhone нужна отдельная программа?","AybBen пока не опубликован в App Store, поэтому ставится через AltStore или Sideloadly."]],
+ foot:"армянский в мини-играх",up:"Наверх ↑"},
+en:{n_try:"Try it",n_screens:"Screens",n_course:"Course",n_dl:"Download",n_faq:"FAQ",
+ h1:"Armenian you will actually <em>want</em> to learn",
+ lead:"AybBen turns modern Armenian into a feed of short mini-games, from your first letter to a chat in a Yerevan café. Free, with no ads and no sign-up.",
+ try_btn:"Hear some Armenian",chips:["Works offline","No accounts","Female and male voice","English and Русский"],
+ dl_for:"Download for",all:"All platforms",
+ stats:[["38","letters of the alphabet"],["48","topics in 8 sections"],["605","lesson games"],["735+","words and phrases"]],
+ k_why:"Why",why_h:"The language people really speak",why_p:"Greetings, markets, taxis, stories, toasts and Yerevan slang. When grandma offers more dolma, you will know what to say.",
+ why:["Living spoken language","Latin transliteration for beginners","Timers arrive gradually","Calm mode"],
+ k_feat:"How it works",feat_h:"You play, the language stays",feat_p:"One swipe takes you to the next lesson, and the challenge grows with you.",
+ feats:[["cards","A feed of mini-games","Flashcards, pairs, swipe translation, Word Battle, phrase building and dictation."],["book","Spaced-repetition dictionary","A word comes back just before you forget it. Make your own lists and favourites."],["voice","Everything is voiced","Hear letters, words and phrases in a female or male voice, with listening drills."],["trophy","Progress and rewards","Day streaks, levels, a daily chest and a collection of Armenian meme stickers."]],
+ k_try:"Right here",try_h:"Tap and listen",try_p:"The first letters of Mashtots' alphabet and a few words from the course, with the same voice as in the game.",
+ k_screens:"Screens",screens_h:"A look inside",screens_p:"Real screenshots of the app in English.",
+ shots:{home:"Home",feed:"Lesson",path:"Learning path",unit:"Topic",deck:"Topic words",vocab:"Dictionary",progress:"Progress"},
+ k_course:"Course",course_h:"From “Ա” to verbs",course_p:"Eastern Armenian as spoken in Yerevan. The first sections are open from the start, the rest unlock as you play.",topics:"topics",
+ k_dl:"Download",dl_h:"For your phone and your computer",dl_sub:"One game on three platforms. Your progress stays on your device.",ver:"Version",soon:"Coming soon",get:"Download",mine:"your system",
+ steps:{android:[["Download the APK","Open this page on your phone and download the file."],["Allow the install","Android asks whether your browser may install apps. Allow it for this install."],["Start with Ա","Open AybBen and tap Start."]],
+  windows:[["Download the archive","Unzip it into any folder, such as Documents."],["Run aybben.exe","If SmartScreen appears, click “More info”, then “Run anyway”: the build is not signed."],["Play with a mouse","Drag to swipe through the lesson feed."]],
+  ios:[["Get AltStore or Sideloadly","These tools install apps using your own Apple ID."],["Install the IPA","Download the file and open it in the tool you chose."],["Trust the developer","Settings → General → VPN & Device Management. With a free Apple ID, refresh the signature every 7 days."]]},
+ k_faq:"FAQ",faq_h:"Good to know",
+ faq:[["Is it free?","Yes. There are no ads, purchases or sign-ups."],["Which Armenian is this?","Eastern Armenian, spoken in Armenia, including the everyday forms you hear in Yerevan."],["Can I learn in English?","Yes. The app follows your system language, and you can switch between English and Russian in the settings."],["Do I need the internet?","No. The art, audio and course are all inside the app."],["Why does the iPhone need an extra tool?","AybBen is not on the App Store yet, so it is installed with AltStore or Sideloadly."]],
+ foot:"learn Armenian through mini-games",up:"Back to top ↑"}};
+
+/* Как в игре: русский для русскоязычных систем, английский для остальных. */
+const RU=["ru","be","kk","ky","tg"];
+const store={get:()=>{try{return localStorage.getItem("lang")}catch(e){return null}},set:v=>{try{localStorage.setItem("lang",v)}catch(e){}}};
+const asked=new URLSearchParams(location.search).get("lang");
+let L=[asked,store.get()].find(v=>v==="ru"||v==="en")||(RU.includes((navigator.language||"en").slice(0,2).toLowerCase())?"ru":"en");
+const ua=navigator.userAgent;
+const MINE=/android/i.test(ua)?"android":/iphone|ipad|ipod/i.test(ua)||(/mac/i.test(ua)&&navigator.maxTouchPoints>1)?"ios":/windows/i.test(ua)?"windows":null;
+let tab=MINE||"android", release=null;
+const $=s=>document.querySelector(s);
+const el=(s,h)=>$(s).innerHTML=h;
+const asset=os=>release&&release.assets.find(a=>a.name===os.file);
+/* Пока список выпусков не получен, ссылки ведут на последний выпуск напрямую. */
+const link=os=>`https://github.com/${REPO}/releases/latest/download/${os.file}`;
+const missing=os=>release&&!asset(os);
+const size=os=>asset(os)?` · ${Math.round(asset(os).size/1048576)} MB`:"";
+
+function renderDownload(){
+  const t=I[L];
+  el("#dl",OS.map(o=>`<div class="os${o.id===MINE?" me":""}"><span class="tag">${t.mine}</span><h3>${o.name}</h3><p>${o.req}${size(o)}</p>${missing(o)?`<span class="btn s off">${t.soon}</span>`:`<a class="btn p" href="${link(o)}">${t.get}</a>`}</div>`).join(""));
+  $("#dl-sub").textContent=t.dl_sub+(release?` ${t.ver} ${release.tag_name.replace(/^v/,"")}.`:"");
+  const mine=OS.find(o=>o.id===MINE), b=$("#main-dl"), ok=mine&&!missing(mine);
+  b.href=ok?link(mine):"#download";
+  b.innerHTML=ok?`${t.dl_for} ${mine.name}<small>${mine.req}${size(mine)}</small>`:`${t.get}<small>${t.all}</small>`;
+}
+function renderSteps(){
+  el("#tabs",OS.map(o=>`<button type="button" role="tab" aria-selected="${o.id===tab}" data-os="${o.id}">${o.name}</button>`).join(""));
+  el("#steps",I[L].steps[tab].map(([h,p])=>`<div class="step"><h3>${h}</h3><p>${p}</p></div>`).join(""));
+}
+function render(){
+  const t=I[L];
+  document.documentElement.lang=L;
+  document.querySelectorAll("[data-t]").forEach(n=>n.textContent=t[n.dataset.t]);
+  document.querySelectorAll("[data-h]").forEach(n=>n.innerHTML=t[n.dataset.h]);
+  $("#lang").textContent=L==="ru"?"EN":"RU";
+  $("#lang").setAttribute("aria-label",L==="ru"?"Switch to English":"Переключить на русский");
+  el("#chips",t.chips.map(c=>`<span>${c}</span>`).join(""));
+  el("#why",t.why.map(c=>`<span>${c}</span>`).join(""));
+  el("#stats",t.stats.map(([n,s])=>`<div class="stat"><b>${n}</b><span>${s}</span></div>`).join(""));
+  el("#feats",t.feats.map(([i,h,p])=>`<article class="feat"><img src="img/feat-${i}.webp" alt="" loading="lazy"><h3>${h}</h3><p>${p}</p></article>`).join(""));
+  el("#letters",LETTERS.map(l=>`<button type="button" class="hy" data-a="${l.a}">${l.hy}</button>`).join(""));
+  el("#words",WORDS.map(w=>`<button type="button" class="word" data-a="${w.a}"><div class="e" aria-hidden="true">${w.e}</div><b class="hy" lang="hy">${w.hy}</b><i>${w.tr}</i><span>${w[L]}</span></button>`).join(""));
+  el("#rail",SCREENS.map(s=>`<figure><img src="img/screens/${L}_${s}.webp" alt="${t.shots[s]}" loading="lazy" width="430" height="851"><figcaption>${t.shots[s]}</figcaption></figure>`).join(""));
+  el("#secs",SECTIONS.map(s=>`<div class="sec"><img src="img/sec/${s.id}.webp" alt="" loading="lazy" width="46" height="46"><div><b>${s[L]}</b><small>${s["d"+L]} · ${s.n} ${t.topics}</small></div></div>`).join(""));
+  el("#qa",t.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join(""));
+  renderDownload();renderSteps();
+}
+let audio=null, lit=null;
+document.addEventListener("click",e=>{
+  const say=e.target.closest("[data-a]");
+  if(say){
+    if(audio) audio.pause();
+    if(lit) lit.classList.remove("playing");
+    lit=say;say.classList.add("playing");
+    audio=new Audio(say.dataset.a);
+    const off=()=>say.classList.remove("playing");
+    audio.onended=off;audio.play().catch(off);
+  }
+  const os=e.target.closest("[data-os]");
+  if(os){tab=os.dataset.os;renderSteps();$(`[data-os="${tab}"]`).focus()}
+});
+$("#lang").onclick=()=>{L=L==="ru"?"en":"ru";store.set(L);render()};
+render();
+fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r=>r.ok?r.json():null).then(r=>{if(r&&r.assets){release=r;renderDownload()}}).catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,7 +1,9 @@
 {
   "id": "city",
   "title": "Город и дела",
+  "title_en": "City and errands",
   "subtitle": "Дорога, транспорт, покупки, врач, работа, учёба, поездки",
+  "subtitle_en": "Directions, transport, shopping, doctor, work, study, trips",
   "emoji": "🏙️",
   "level": "A2",
   "unlockAt": 12,
@@ -9,296 +11,347 @@
   "background": "bg_yerevan_street",
   "host": "char_aram",
   "hostName": "Арам",
+  "hostName_en": "Aram",
   "hostEmoji": "😎",
   "units": [
     {
       "id": "city_nav",
       "title": "Город и дорога",
+      "title_en": "City and directions",
       "subtitle": "Направо, налево, прямо",
+      "subtitle_en": "Right, left, straight ahead",
       "emoji": "🧭",
       "scenes": ["street_1"],
       "words": [
-        { "hy": "փողոց", "tr": "poghots", "ru": "улица", "e": "🛣️" },
-        { "hy": "պողոտա", "tr": "poghota", "ru": "проспект", "e": "🏙️" },
-        { "hy": "հրապարակ", "tr": "hraparak", "ru": "площадь", "e": "⛲" },
-        { "hy": "կամուրջ", "tr": "kamurj", "ru": "мост", "e": "🌉" },
-        { "hy": "այգի", "tr": "aygi", "ru": "парк, сад", "e": "🌳" },
-        { "hy": "թանգարան", "tr": "tangaran", "ru": "музей", "e": "🏛️" },
-        { "hy": "եկեղեցի", "tr": "yekeghetsi", "ru": "церковь", "e": "⛪" },
-        { "hy": "հիվանդանոց", "tr": "hivandanots", "ru": "больница", "e": "🏥" },
-        { "hy": "դեղատուն", "tr": "deghatun", "ru": "аптека", "e": "💊" },
-        { "hy": "աջ", "tr": "aj", "ru": "направо", "e": "➡️" },
-        { "hy": "ձախ", "tr": "dzakh", "ru": "налево", "e": "⬅️" },
-        { "hy": "ուղիղ", "tr": "ughigh", "ru": "прямо", "e": "⬆️" },
-        { "hy": "մոտ", "tr": "mot", "ru": "близко, рядом", "e": "📍" },
-        { "hy": "հեռու", "tr": "herru", "ru": "далеко", "e": "🗺️" },
-        { "hy": "անկյուն", "tr": "ankyun", "ru": "угол", "e": "↪️" },
-        { "hy": "լուսացույց", "tr": "lusatsuyts", "ru": "светофор", "e": "🚦" }
+        { "hy": "փողոց", "tr": "poghots", "ru": "улица", "en": "street", "e": "🛣️" },
+        { "hy": "պողոտա", "tr": "poghota", "ru": "проспект", "en": "avenue", "e": "🏙️" },
+        { "hy": "հրապարակ", "tr": "hraparak", "ru": "площадь", "en": "square", "e": "⛲" },
+        { "hy": "կամուրջ", "tr": "kamurj", "ru": "мост", "en": "bridge", "e": "🌉" },
+        { "hy": "այգի", "tr": "aygi", "ru": "парк, сад", "en": "park, garden", "e": "🌳" },
+        { "hy": "թանգարան", "tr": "tangaran", "ru": "музей", "en": "museum", "e": "🏛️" },
+        { "hy": "եկեղեցի", "tr": "yekeghetsi", "ru": "церковь", "en": "church", "e": "⛪" },
+        { "hy": "հիվանդանոց", "tr": "hivandanots", "ru": "больница", "en": "hospital", "e": "🏥" },
+        { "hy": "դեղատուն", "tr": "deghatun", "ru": "аптека", "en": "pharmacy", "e": "💊" },
+        { "hy": "աջ", "tr": "aj", "ru": "направо", "en": "right", "e": "➡️" },
+        { "hy": "ձախ", "tr": "dzakh", "ru": "налево", "en": "left", "e": "⬅️" },
+        { "hy": "ուղիղ", "tr": "ughigh", "ru": "прямо", "en": "straight ahead", "e": "⬆️" },
+        { "hy": "մոտ", "tr": "mot", "ru": "близко, рядом", "en": "near, close", "e": "📍" },
+        { "hy": "հեռու", "tr": "herru", "ru": "далеко", "en": "far", "e": "🗺️" },
+        { "hy": "անկյուն", "tr": "ankyun", "ru": "угол", "en": "corner", "e": "↪️" },
+        { "hy": "լուսացույց", "tr": "lusatsuyts", "ru": "светофор", "en": "traffic light", "e": "🚦" }
       ],
       "phrases": [
-        { "hy": "Որտե՞ղ է մետրոն", "tr": "Vortegh e metron?", "ru": "Где метро?" },
-        { "hy": "Թեքվեք աջ", "tr": "Tekvek aj", "ru": "Поверните направо" },
-        { "hy": "Ուղիղ գնացեք", "tr": "Ughigh gnatsek", "ru": "Идите прямо" },
-        { "hy": "Հեռու՞ է", "tr": "Herru e?", "ru": "Далеко?" },
-        { "hy": "Ես մոլորվել եմ", "tr": "Yes molorvel em", "ru": "Я заблудился" }
+        { "hy": "Որտե՞ղ է մետրոն", "tr": "Vortegh e metron?", "ru": "Где метро?", "en": "Where is the metro?" },
+        { "hy": "Թեքվեք աջ", "tr": "Tekvek aj", "ru": "Поверните направо", "en": "Turn right" },
+        { "hy": "Ուղիղ գնացեք", "tr": "Ughigh gnatsek", "ru": "Идите прямо", "en": "Go straight ahead" },
+        { "hy": "Հեռու՞ է", "tr": "Herru e?", "ru": "Далеко?", "en": "Is it far?" },
+        { "hy": "Ես մոլորվել եմ", "tr": "Yes molorvel em", "ru": "Я заблудился", "en": "I'm lost" }
       ],
       "sentences": [
-        { "hy": "Թանգարանը այգու մոտ է", "ru": "Музей рядом с парком" },
-        { "hy": "Գնացեք ուղիղ, հետո ձախ", "ru": "Идите прямо, потом налево" },
-        { "hy": "Դեղատունը անկյունում է", "ru": "Аптека на углу" },
-        { "hy": "Հրապարակը հեռու չէ", "ru": "Площадь недалеко" }
+        { "hy": "Թանգարանը այգու մոտ է", "ru": "Музей рядом с парком", "en": "The museum is next to the park" },
+        { "hy": "Գնացեք ուղիղ, հետո ձախ", "ru": "Идите прямо, потом налево", "en": "Go straight, then left" },
+        { "hy": "Դեղատունը անկյունում է", "ru": "Аптека на углу", "en": "The pharmacy is on the corner" },
+        { "hy": "Հրապարակը հեռու չէ", "ru": "Площадь недалеко", "en": "The square is not far" }
       ],
       "notes": [
         "«Рядом с» = слово в родительном падеже + մոտ: այգու մոտ — у парка.",
         "Главная площадь Еревана — Հանրապետության հրապարակ (площадь Республики) с поющими фонтанами.",
         "Северный проспект (Հյուսիսային պողոտա) — пешеходная улица в самом центре."
+      ],
+      "notes_en": [
+        "“Next to” is the noun in the genitive + մոտ: այգու մոտ, by the park.",
+        "Yerevan's main square is Հանրապետության հրապարակ (Republic Square), with its singing fountains.",
+        "Northern Avenue (Հյուսիսային պողոտա) is a pedestrian street right in the centre."
       ]
     },
     {
       "id": "transport",
       "title": "Транспорт",
+      "title_en": "Transport",
       "subtitle": "Метро, маршрутка, такси",
+      "subtitle_en": "Metro, minibus, taxi",
       "emoji": "🚇",
       "words": [
-        { "hy": "մետրո", "tr": "metro", "ru": "метро", "e": "🚇" },
-        { "hy": "ավտոբուս", "tr": "avtobus", "ru": "автобус", "e": "🚌" },
-        { "hy": "երթուղային", "tr": "yertughayin", "ru": "маршрутка", "e": "🚐" },
-        { "hy": "տաքսի", "tr": "taksi", "ru": "такси", "e": "🚕" },
-        { "hy": "մեքենա", "tr": "mekena", "ru": "машина", "e": "🚗" },
-        { "hy": "կանգառ", "tr": "kangarr", "ru": "остановка", "e": "🚏" },
-        { "hy": "տոմս", "tr": "toms", "ru": "билет", "e": "🎫" },
-        { "hy": "վարորդ", "tr": "varord", "ru": "водитель", "e": "🧑‍✈️" },
-        { "hy": "ճանապարհ", "tr": "chanaparh", "ru": "дорога, путь", "e": "🛤️" },
-        { "hy": "խցանում", "tr": "khtsanum", "ru": "пробка", "e": "🚥" },
-        { "hy": "կայարան", "tr": "kayaran", "ru": "вокзал, станция", "e": "🚉" },
-        { "hy": "օդանավակայան", "tr": "odanavakayan", "ru": "аэропорт", "e": "✈️" },
-        { "hy": "հեծանիվ", "tr": "hetsaniv", "ru": "велосипед", "e": "🚲" },
-        { "hy": "նստել", "tr": "nstel", "ru": "садиться", "e": "🪑" },
-        { "hy": "իջնել", "tr": "ijnel", "ru": "выходить (из транспорта)", "e": "🚶" }
+        { "hy": "մետրո", "tr": "metro", "ru": "метро", "en": "metro", "e": "🚇" },
+        { "hy": "ավտոբուս", "tr": "avtobus", "ru": "автобус", "en": "bus", "e": "🚌" },
+        { "hy": "երթուղային", "tr": "yertughayin", "ru": "маршрутка", "en": "minibus (marshrutka)", "e": "🚐" },
+        { "hy": "տաքսի", "tr": "taksi", "ru": "такси", "en": "taxi", "e": "🚕" },
+        { "hy": "մեքենա", "tr": "mekena", "ru": "машина", "en": "car", "e": "🚗" },
+        { "hy": "կանգառ", "tr": "kangarr", "ru": "остановка", "en": "bus stop", "e": "🚏" },
+        { "hy": "տոմս", "tr": "toms", "ru": "билет", "en": "ticket", "e": "🎫" },
+        { "hy": "վարորդ", "tr": "varord", "ru": "водитель", "en": "driver", "e": "🧑‍✈️" },
+        { "hy": "ճանապարհ", "tr": "chanaparh", "ru": "дорога, путь", "en": "road, way", "e": "🛤️" },
+        { "hy": "խցանում", "tr": "khtsanum", "ru": "пробка", "en": "traffic jam", "e": "🚥" },
+        { "hy": "կայարան", "tr": "kayaran", "ru": "вокзал, станция", "en": "railway station", "e": "🚉" },
+        { "hy": "օդանավակայան", "tr": "odanavakayan", "ru": "аэропорт", "en": "airport", "e": "✈️" },
+        { "hy": "հեծանիվ", "tr": "hetsaniv", "ru": "велосипед", "en": "bicycle", "e": "🚲" },
+        { "hy": "նստել", "tr": "nstel", "ru": "садиться", "en": "to get on", "e": "🪑" },
+        { "hy": "իջնել", "tr": "ijnel", "ru": "выходить (из транспорта)", "en": "to get off", "e": "🚶" }
       ],
       "phrases": [
-        { "hy": "Կանգնեցրեք այստեղ, խնդրեմ", "tr": "Kangnetsrek aystegh, khndrem", "ru": "Остановите здесь, пожалуйста" },
-        { "hy": "Այս ավտոբուսը կենտրոն գնո՞ւմ է", "tr": "Ays avtobusy kentron gnum e?", "ru": "Этот автобус идёт в центр?" },
-        { "hy": "Հաջորդ կանգառում իջնում եմ", "tr": "Hajord kangarrum ijnum em", "ru": "Выхожу на следующей" },
-        { "hy": "Ինչքա՞ն է մինչև օդանավակայան", "tr": "Inchkan e minchev odanavakayan?", "ru": "Сколько до аэропорта?" }
+        { "hy": "Կանգնեցրեք այստեղ, խնդրեմ", "tr": "Kangnetsrek aystegh, khndrem", "ru": "Остановите здесь, пожалуйста", "en": "Stop here, please" },
+        { "hy": "Այս ավտոբուսը կենտրոն գնո՞ւմ է", "tr": "Ays avtobusy kentron gnum e?", "ru": "Этот автобус идёт в центр?", "en": "Does this bus go to the centre?" },
+        { "hy": "Հաջորդ կանգառում իջնում եմ", "tr": "Hajord kangarrum ijnum em", "ru": "Выхожу на следующей", "en": "I'm getting off at the next stop" },
+        { "hy": "Ինչքա՞ն է մինչև օդանավակայան", "tr": "Inchkan e minchev odanavakayan?", "ru": "Сколько до аэропорта?", "en": "How much is it to the airport?" }
       ],
       "sentences": [
-        { "hy": "Ես մետրոյով եմ գնում", "ru": "Я еду на метро" },
-        { "hy": "Տաքսին սպասում է", "ru": "Такси ждёт" },
-        { "hy": "Այսօր մեծ խցանում կա", "ru": "Сегодня большая пробка" },
-        { "hy": "Կանգնեցրեք այստեղ, խնդրեմ", "ru": "Остановите здесь, пожалуйста" }
+        { "hy": "Ես մետրոյով եմ գնում", "ru": "Я еду на метро", "en": "I go by metro" },
+        { "hy": "Տաքսին սպասում է", "ru": "Такси ждёт", "en": "The taxi is waiting" },
+        { "hy": "Այսօր մեծ խցանում կա", "ru": "Сегодня большая пробка", "en": "There is a big traffic jam today" },
+        { "hy": "Կանգնեցրեք այստեղ, խնդրեմ", "ru": "Остановите здесь, пожалуйста", "en": "Stop here, please" }
       ],
       "notes": [
         "-ով = «на / с помощью»: մետրոյով — на метро, տաքսիով — на такси, ոտքով — пешком.",
         "Օդանավակայան = օդանավ (самолёт) + կայան (станция). Ереванский аэропорт — «Звартноц».",
         "Մինչև = «до»: մինչև կենտրոն — до центра, մինչև վաղը — до завтра."
+      ],
+      "notes_en": [
+        "-ով means “by”: մետրոյով (by metro), տաքսիով (by taxi), ոտքով (on foot).",
+        "Օդանավակայան = օդանավ (aircraft) + կայան (station). Yerevan's airport is called Zvartnots.",
+        "Մինչև means “to, until”: մինչև կենտրոն (to the centre), մինչև վաղը (until tomorrow)."
       ]
     },
     {
       "id": "shopping",
       "title": "Покупки и деньги",
+      "title_en": "Shopping and money",
       "subtitle": "Карта, наличные, сдача",
+      "subtitle_en": "Card, cash, change",
       "emoji": "🛍️",
       "words": [
-        { "hy": "փող", "tr": "pogh", "ru": "деньги", "e": "💵" },
-        { "hy": "կանխիկ", "tr": "kankhik", "ru": "наличные", "e": "💴" },
-        { "hy": "քարտ", "tr": "kart", "ru": "карта", "e": "💳" },
-        { "hy": "մանր", "tr": "manr", "ru": "мелочь", "e": "🪙" },
-        { "hy": "չեկ", "tr": "chek", "ru": "чек", "e": "🧾" },
-        { "hy": "գնել", "tr": "gnel", "ru": "покупать", "e": "🛒" },
-        { "hy": "վաճառել", "tr": "vacharrel", "ru": "продавать", "e": "🏷️" },
-        { "hy": "վճարել", "tr": "vcharel", "ru": "платить", "e": "💸" },
-        { "hy": "թանկ", "tr": "tank", "ru": "дорогой", "e": "💎" },
-        { "hy": "էժան", "tr": "ezhan", "ru": "дешёвый", "e": "🏷️" },
-        { "hy": "վաճառող", "tr": "vacharrogh", "ru": "продавец", "e": "🧑‍💼" },
-        { "hy": "առևտրի կենտրոն", "tr": "arrevtri kentron", "ru": "торговый центр", "e": "🏬" },
-        { "hy": "ակցիա", "tr": "aktsia", "ru": "акция", "e": "🎉" },
-        { "hy": "նվեր", "tr": "nver", "ru": "подарок", "e": "🎁" }
+        { "hy": "փող", "tr": "pogh", "ru": "деньги", "en": "money", "e": "💵" },
+        { "hy": "կանխիկ", "tr": "kankhik", "ru": "наличные", "en": "cash", "e": "💴" },
+        { "hy": "քարտ", "tr": "kart", "ru": "карта", "en": "bank card", "e": "💳" },
+        { "hy": "մանր", "tr": "manr", "ru": "мелочь", "en": "small change", "e": "🪙" },
+        { "hy": "չեկ", "tr": "chek", "ru": "чек", "en": "receipt", "e": "🧾" },
+        { "hy": "գնել", "tr": "gnel", "ru": "покупать", "en": "to buy", "e": "🛒" },
+        { "hy": "վաճառել", "tr": "vacharrel", "ru": "продавать", "en": "to sell", "e": "🏷️" },
+        { "hy": "վճարել", "tr": "vcharel", "ru": "платить", "en": "to pay", "e": "💸" },
+        { "hy": "թանկ", "tr": "tank", "ru": "дорогой", "en": "expensive", "e": "💎" },
+        { "hy": "էժան", "tr": "ezhan", "ru": "дешёвый", "en": "cheap", "e": "🏷️" },
+        { "hy": "վաճառող", "tr": "vacharrogh", "ru": "продавец", "en": "seller", "e": "🧑‍💼" },
+        { "hy": "առևտրի կենտրոն", "tr": "arrevtri kentron", "ru": "торговый центр", "en": "shopping centre", "e": "🏬" },
+        { "hy": "ակցիա", "tr": "aktsia", "ru": "акция", "en": "special offer", "e": "🎉" },
+        { "hy": "նվեր", "tr": "nver", "ru": "подарок", "en": "gift", "e": "🎁" }
       ],
       "phrases": [
-        { "hy": "Քարտով կարելի՞ է", "tr": "Kartov kareli e?", "ru": "Можно картой?" },
-        { "hy": "Մանր չունեմ", "tr": "Manr chunem", "ru": "Нет мелочи" },
-        { "hy": "Ուղղակի նայում եմ", "tr": "Ughghaki nayum em", "ru": "Я просто смотрю" },
-        { "hy": "Կարո՞ղ եմ վերադարձնել", "tr": "Karogh em veradardznel?", "ru": "Можно вернуть?" },
-        { "hy": "Փաթեթավորեք, խնդրեմ", "tr": "Patetavorek, khndrem", "ru": "Упакуйте, пожалуйста" }
+        { "hy": "Քարտով կարելի՞ է", "tr": "Kartov kareli e?", "ru": "Можно картой?", "en": "Can I pay by card?" },
+        { "hy": "Մանր չունեմ", "tr": "Manr chunem", "ru": "Нет мелочи", "en": "I have no change" },
+        { "hy": "Ուղղակի նայում եմ", "tr": "Ughghaki nayum em", "ru": "Я просто смотрю", "en": "I'm just looking" },
+        { "hy": "Կարո՞ղ եմ վերադարձնել", "tr": "Karogh em veradardznel?", "ru": "Можно вернуть?", "en": "Can I return it?" },
+        { "hy": "Փաթեթավորեք, խնդրեմ", "tr": "Patetavorek, khndrem", "ru": "Упакуйте, пожалуйста", "en": "Please wrap it up" }
       ],
       "sentences": [
-        { "hy": "Ես քարտով կվճարեմ", "ru": "Я заплачу картой" },
-        { "hy": "Սա շատ թանկ է", "ru": "Это очень дорого" },
-        { "hy": "Ես ուզում եմ սա գնել", "ru": "Я хочу это купить" },
-        { "hy": "Կանխիկ չունեմ", "ru": "У меня нет наличных" }
+        { "hy": "Ես քարտով կվճարեմ", "ru": "Я заплачу картой", "en": "I will pay by card" },
+        { "hy": "Սա շատ թանկ է", "ru": "Это очень дорого", "en": "This is very expensive" },
+        { "hy": "Ես ուզում եմ սա գնել", "ru": "Я хочу это купить", "en": "I want to buy this" },
+        { "hy": "Կանխիկ չունեմ", "ru": "У меня нет наличных", "en": "I have no cash" }
       ],
       "notes": [
         "Будущее время: կ + глагол: կվճարեմ — заплачу, կգնեմ — куплю.",
         "Ուղղակի նայում եմ — спасительная фраза, когда продавец слишком активен 😉",
         "Картой платят почти везде в Ереване, но на рынке и в маршрутке нужны наличные."
+      ],
+      "notes_en": [
+        "The future tense is կ + verb: կվճարեմ (I will pay), կգնեմ (I will buy).",
+        "Ուղղակի նայում եմ is the lifesaver phrase when a shop assistant is too keen 😉",
+        "Cards work almost everywhere in Yerevan, but you need cash at markets and in minibuses."
       ]
     },
     {
       "id": "health",
       "title": "Здоровье и аптека",
+      "title_en": "Health and pharmacy",
       "subtitle": "Что болит и где врач",
+      "subtitle_en": "What hurts and where the doctor is",
       "emoji": "🩺",
       "words": [
-        { "hy": "գլուխ", "tr": "glukh", "ru": "голова", "e": "🧠" },
-        { "hy": "ատամ", "tr": "atam", "ru": "зуб", "e": "🦷" },
-        { "hy": "փոր", "tr": "por", "ru": "живот", "e": "🫃" },
-        { "hy": "ձեռք", "tr": "dzerrk", "ru": "рука", "e": "✋" },
-        { "hy": "ոտք", "tr": "votk", "ru": "нога", "e": "🦵" },
-        { "hy": "աչք", "tr": "achk", "ru": "глаз", "e": "👁️" },
-        { "hy": "սիրտ", "tr": "sirt", "ru": "сердце", "e": "❤️" },
-        { "hy": "կոկորդ", "tr": "kokord", "ru": "горло", "e": "🗣️" },
-        { "hy": "ցավ", "tr": "tsav", "ru": "боль", "e": "🤕" },
-        { "hy": "ջերմություն", "tr": "jermutyun", "ru": "температура", "e": "🤒" },
-        { "hy": "հիվանդ", "tr": "hivand", "ru": "больной", "e": "🤧" },
-        { "hy": "բժիշկ", "tr": "bzhishk", "ru": "врач", "e": "🧑‍⚕️" },
-        { "hy": "դեղ", "tr": "degh", "ru": "лекарство", "e": "💊" },
-        { "hy": "դեղատոմս", "tr": "deghatoms", "ru": "рецепт", "e": "📄" },
-        { "hy": "առողջություն", "tr": "arroghjutyun", "ru": "здоровье", "e": "💪" }
+        { "hy": "գլուխ", "tr": "glukh", "ru": "голова", "en": "head", "e": "🧠" },
+        { "hy": "ատամ", "tr": "atam", "ru": "зуб", "en": "tooth", "e": "🦷" },
+        { "hy": "փոր", "tr": "por", "ru": "живот", "en": "stomach", "e": "🫃" },
+        { "hy": "ձեռք", "tr": "dzerrk", "ru": "рука", "en": "hand, arm", "e": "✋" },
+        { "hy": "ոտք", "tr": "votk", "ru": "нога", "en": "leg, foot", "e": "🦵" },
+        { "hy": "աչք", "tr": "achk", "ru": "глаз", "en": "eye", "e": "👁️" },
+        { "hy": "սիրտ", "tr": "sirt", "ru": "сердце", "en": "heart", "e": "❤️" },
+        { "hy": "կոկորդ", "tr": "kokord", "ru": "горло", "en": "throat", "e": "🗣️" },
+        { "hy": "ցավ", "tr": "tsav", "ru": "боль", "en": "pain", "e": "🤕" },
+        { "hy": "ջերմություն", "tr": "jermutyun", "ru": "температура", "en": "fever, temperature", "e": "🤒" },
+        { "hy": "հիվանդ", "tr": "hivand", "ru": "больной", "en": "sick", "e": "🤧" },
+        { "hy": "բժիշկ", "tr": "bzhishk", "ru": "врач", "en": "doctor", "e": "🧑‍⚕️" },
+        { "hy": "դեղ", "tr": "degh", "ru": "лекарство", "en": "medicine", "e": "💊" },
+        { "hy": "դեղատոմս", "tr": "deghatoms", "ru": "рецепт", "en": "prescription", "e": "📄" },
+        { "hy": "առողջություն", "tr": "arroghjutyun", "ru": "здоровье", "en": "health", "e": "💪" }
       ],
       "phrases": [
-        { "hy": "Գլուխս ցավում է", "tr": "Glukhs tsavum e", "ru": "У меня болит голова" },
-        { "hy": "Ինձ բժիշկ է պետք", "tr": "Indz bzhishk e petk", "ru": "Мне нужен врач" },
-        { "hy": "Ջերմություն ունեմ", "tr": "Jermutyun unem", "ru": "У меня температура" },
-        { "hy": "Առողջ եղեք", "tr": "Arroghj yeghek", "ru": "Будьте здоровы" },
-        { "hy": "Շտապ օգնություն", "tr": "Shtap ognutyun", "ru": "Скорая помощь" }
+        { "hy": "Գլուխս ցավում է", "tr": "Glukhs tsavum e", "ru": "У меня болит голова", "en": "I have a headache" },
+        { "hy": "Ինձ բժիշկ է պետք", "tr": "Indz bzhishk e petk", "ru": "Мне нужен врач", "en": "I need a doctor" },
+        { "hy": "Ջերմություն ունեմ", "tr": "Jermutyun unem", "ru": "У меня температура", "en": "I have a fever" },
+        { "hy": "Առողջ եղեք", "tr": "Arroghj yeghek", "ru": "Будьте здоровы", "en": "Stay healthy (bless you)" },
+        { "hy": "Շտապ օգնություն", "tr": "Shtap ognutyun", "ru": "Скорая помощь", "en": "Ambulance" }
       ],
       "sentences": [
-        { "hy": "Ատամս ցավում է", "ru": "У меня болит зуб" },
-        { "hy": "Ես այսօր հիվանդ եմ", "ru": "Я сегодня болею" },
-        { "hy": "Դեղատունը բաց է", "ru": "Аптека открыта" },
-        { "hy": "Ինձ դեղ է պետք", "ru": "Мне нужно лекарство" }
+        { "hy": "Ատամս ցավում է", "ru": "У меня болит зуб", "en": "I have a toothache" },
+        { "hy": "Ես այսօր հիվանդ եմ", "ru": "Я сегодня болею", "en": "I am sick today" },
+        { "hy": "Դեղատունը բաց է", "ru": "Аптека открыта", "en": "The pharmacy is open" },
+        { "hy": "Ինձ դեղ է պետք", "ru": "Мне нужно лекарство", "en": "I need medicine" }
       ],
       "notes": [
         "Боль описывают через суффикс «мой»: գլուխս ցավում է — «голова-моя болит».",
         "Պետք է = «нужно»: ինձ բժիշկ է պետք — мне нужен врач.",
         "Экстренный номер в Армении — 911 (скорая также 103)."
+      ],
+      "notes_en": [
+        "Pain is described with the suffix “my”: գլուխս ցավում է, “my head hurts”.",
+        "Պետք է means “need”: ինձ բժիշկ է պետք, I need a doctor.",
+        "The emergency number in Armenia is 911 (an ambulance is also 103)."
       ]
     },
     {
       "id": "work",
       "title": "Работа",
+      "title_en": "Work",
       "subtitle": "Профессии, офис, удалёнка",
+      "subtitle_en": "Jobs, office, remote work",
       "emoji": "💼",
       "words": [
-        { "hy": "աշխատանք", "tr": "ashkhatank", "ru": "работа", "e": "💼" },
-        { "hy": "աշխատել", "tr": "ashkhatel", "ru": "работать", "e": "🛠️" },
-        { "hy": "գրասենյակ", "tr": "grasenyak", "ru": "офис", "e": "🏢" },
-        { "hy": "ղեկավար", "tr": "ghekavar", "ru": "руководитель", "e": "👔" },
-        { "hy": "գործընկեր", "tr": "gortsynker", "ru": "коллега", "e": "🧑‍🤝‍🧑" },
-        { "hy": "աշխատավարձ", "tr": "ashkhatavardz", "ru": "зарплата", "e": "💰" },
-        { "hy": "հանդիպում", "tr": "handipum", "ru": "встреча", "e": "📆" },
-        { "hy": "ծրագրավորող", "tr": "tsragravorogh", "ru": "программист", "e": "👨‍💻" },
-        { "hy": "դիզայներ", "tr": "dizayner", "ru": "дизайнер", "e": "🎨" },
-        { "hy": "ինժեներ", "tr": "inzhener", "ru": "инженер", "e": "⚙️" },
-        { "hy": "իրավաբան", "tr": "iravaban", "ru": "юрист", "e": "⚖️" },
-        { "hy": "հաշվապահ", "tr": "hashvapah", "ru": "бухгалтер", "e": "🧮" },
-        { "hy": "մենեջեր", "tr": "menejer", "ru": "менеджер", "e": "📊" },
-        { "hy": "արձակուրդ", "tr": "ardzakurd", "ru": "отпуск", "e": "🏖️" },
-        { "hy": "հեռավար", "tr": "herravar", "ru": "удалённо", "e": "🏠" }
+        { "hy": "աշխատանք", "tr": "ashkhatank", "ru": "работа", "en": "job, work", "e": "💼" },
+        { "hy": "աշխատել", "tr": "ashkhatel", "ru": "работать", "en": "to work", "e": "🛠️" },
+        { "hy": "գրասենյակ", "tr": "grasenyak", "ru": "офис", "en": "office", "e": "🏢" },
+        { "hy": "ղեկավար", "tr": "ghekavar", "ru": "руководитель", "en": "manager (boss)", "e": "👔" },
+        { "hy": "գործընկեր", "tr": "gortsynker", "ru": "коллега", "en": "colleague", "e": "🧑‍🤝‍🧑" },
+        { "hy": "աշխատավարձ", "tr": "ashkhatavardz", "ru": "зарплата", "en": "salary", "e": "💰" },
+        { "hy": "հանդիպում", "tr": "handipum", "ru": "встреча", "en": "meeting", "e": "📆" },
+        { "hy": "ծրագրավորող", "tr": "tsragravorogh", "ru": "программист", "en": "programmer", "e": "👨‍💻" },
+        { "hy": "դիզայներ", "tr": "dizayner", "ru": "дизайнер", "en": "designer", "e": "🎨" },
+        { "hy": "ինժեներ", "tr": "inzhener", "ru": "инженер", "en": "engineer", "e": "⚙️" },
+        { "hy": "իրավաբան", "tr": "iravaban", "ru": "юрист", "en": "lawyer", "e": "⚖️" },
+        { "hy": "հաշվապահ", "tr": "hashvapah", "ru": "бухгалтер", "en": "accountant", "e": "🧮" },
+        { "hy": "մենեջեր", "tr": "menejer", "ru": "менеджер", "en": "manager (job title)", "e": "📊" },
+        { "hy": "արձակուրդ", "tr": "ardzakurd", "ru": "отпуск", "en": "holiday, leave", "e": "🏖️" },
+        { "hy": "հեռավար", "tr": "herravar", "ru": "удалённо", "en": "remotely", "e": "🏠" }
       ],
       "phrases": [
-        { "hy": "Որտե՞ղ ես աշխատում", "tr": "Vortegh es ashkhatum?", "ru": "Где ты работаешь?" },
-        { "hy": "Ես ծրագրավորող եմ", "tr": "Yes tsragravorogh em", "ru": "Я программист" },
-        { "hy": "Հեռավար եմ աշխատում", "tr": "Herravar em ashkhatum", "ru": "Работаю удалённо" },
-        { "hy": "Հանդիպումը ժամը տասին է", "tr": "Handipumy zhamy tasin e", "ru": "Встреча в десять" },
-        { "hy": "Զբաղված եմ", "tr": "Zbaghvats em", "ru": "Я занят" }
+        { "hy": "Որտե՞ղ ես աշխատում", "tr": "Vortegh es ashkhatum?", "ru": "Где ты работаешь?", "en": "Where do you work?" },
+        { "hy": "Ես ծրագրավորող եմ", "tr": "Yes tsragravorogh em", "ru": "Я программист", "en": "I am a programmer" },
+        { "hy": "Հեռավար եմ աշխատում", "tr": "Herravar em ashkhatum", "ru": "Работаю удалённо", "en": "I work remotely" },
+        { "hy": "Հանդիպումը ժամը տասին է", "tr": "Handipumy zhamy tasin e", "ru": "Встреча в десять", "en": "The meeting is at ten" },
+        { "hy": "Զբաղված եմ", "tr": "Zbaghvats em", "ru": "Я занят", "en": "I'm busy" }
       ],
       "sentences": [
-        { "hy": "Ես ՏՏ ոլորտում եմ աշխատում", "ru": "Я работаю в IT" },
-        { "hy": "Հանդիպումը հետաձգվեց", "ru": "Встречу перенесли" },
-        { "hy": "Վաղը արձակուրդ եմ գնում", "ru": "Завтра ухожу в отпуск" },
-        { "hy": "Իմ գործընկերը դիզայներ է", "ru": "Мой коллега — дизайнер" }
+        { "hy": "Ես ՏՏ ոլորտում եմ աշխատում", "ru": "Я работаю в IT", "en": "I work in IT" },
+        { "hy": "Հանդիպումը հետաձգվեց", "ru": "Встречу перенесли", "en": "The meeting was postponed" },
+        { "hy": "Վաղը արձակուրդ եմ գնում", "ru": "Завтра ухожу в отпуск", "en": "I'm going on holiday tomorrow" },
+        { "hy": "Իմ գործընկերը դիզայներ է", "ru": "Мой коллега — дизайнер", "en": "My colleague is a designer" }
       ],
       "notes": [
         "IT по-армянски — ՏՏ (տեղեկատվական տեխնոլոգիաներ). Ереван — заметный IT-хаб региона.",
         "Профессии на -ող = «тот, кто делает»: ծրագրավորող — программирующий, վարորդ — водитель.",
         "Время встречи — окончание -ին: ժամը տասին — в десять."
+      ],
+      "notes_en": [
+        "IT in Armenian is ՏՏ. Yerevan is a notable IT hub of the region.",
+        "Jobs ending in -ող mean “the one who does”: ծրագրավորող (programmer), վարորդ (driver).",
+        "A meeting time takes the ending -ին: ժամը տասին, at ten."
       ]
     },
     {
       "id": "study",
       "title": "Учёба и язык",
+      "title_en": "Study and language",
       "subtitle": "«Не понимаю, повторите»",
+      "subtitle_en": "“I don't understand, please repeat”",
       "emoji": "🎓",
       "host": "char_mashtots",
       "hostName": "Учитель Маштоц",
+      "hostName_en": "Teacher Mashtots",
       "hostEmoji": "🧔",
       "background": "bg_alphabet",
       "palette": "dusk",
       "words": [
-        { "hy": "դպրոց", "tr": "dprots", "ru": "школа", "e": "🏫" },
-        { "hy": "համալսարան", "tr": "hamalsaran", "ru": "университет", "e": "🎓" },
-        { "hy": "դաս", "tr": "das", "ru": "урок", "e": "📘" },
-        { "hy": "գիրք", "tr": "girk", "ru": "книга", "e": "📖" },
-        { "hy": "տետր", "tr": "tetr", "ru": "тетрадь", "e": "📓" },
-        { "hy": "գրիչ", "tr": "grich", "ru": "ручка", "e": "🖊️" },
-        { "hy": "քննություն", "tr": "knnutyun", "ru": "экзамен", "e": "📝" },
-        { "hy": "սովորել", "tr": "sovorel", "ru": "учить(ся)", "e": "🧠" },
-        { "hy": "կարդալ", "tr": "kardal", "ru": "читать", "e": "👓" },
-        { "hy": "գրել", "tr": "grel", "ru": "писать", "e": "✍️" },
-        { "hy": "լեզու", "tr": "lezu", "ru": "язык", "e": "🗣️" },
-        { "hy": "հասկանալ", "tr": "haskanal", "ru": "понимать", "e": "💡" },
-        { "hy": "հայերեն", "tr": "hayeren", "ru": "армянский (язык)", "e": "🇦🇲" },
-        { "hy": "ռուսերեն", "tr": "ruseren", "ru": "русский (язык)", "e": "🇷🇺" },
-        { "hy": "անգլերեն", "tr": "angleren", "ru": "английский (язык)", "e": "🇬🇧" }
+        { "hy": "դպրոց", "tr": "dprots", "ru": "школа", "en": "school", "e": "🏫" },
+        { "hy": "համալսարան", "tr": "hamalsaran", "ru": "университет", "en": "university", "e": "🎓" },
+        { "hy": "դաս", "tr": "das", "ru": "урок", "en": "lesson", "e": "📘" },
+        { "hy": "գիրք", "tr": "girk", "ru": "книга", "en": "book", "e": "📖" },
+        { "hy": "տետր", "tr": "tetr", "ru": "тетрадь", "en": "notebook", "e": "📓" },
+        { "hy": "գրիչ", "tr": "grich", "ru": "ручка", "en": "pen", "e": "🖊️" },
+        { "hy": "քննություն", "tr": "knnutyun", "ru": "экзамен", "en": "exam", "e": "📝" },
+        { "hy": "սովորել", "tr": "sovorel", "ru": "учить(ся)", "en": "to learn, to study", "e": "🧠" },
+        { "hy": "կարդալ", "tr": "kardal", "ru": "читать", "en": "to read", "e": "👓" },
+        { "hy": "գրել", "tr": "grel", "ru": "писать", "en": "to write", "e": "✍️" },
+        { "hy": "լեզու", "tr": "lezu", "ru": "язык", "en": "language", "e": "🗣️" },
+        { "hy": "հասկանալ", "tr": "haskanal", "ru": "понимать", "en": "to understand", "e": "💡" },
+        { "hy": "հայերեն", "tr": "hayeren", "ru": "армянский (язык)", "en": "Armenian (language)", "e": "🇦🇲" },
+        { "hy": "ռուսերեն", "tr": "ruseren", "ru": "русский (язык)", "en": "Russian (language)", "e": "🇷🇺" },
+        { "hy": "անգլերեն", "tr": "angleren", "ru": "английский (язык)", "en": "English (language)", "e": "🇬🇧" }
       ],
       "phrases": [
-        { "hy": "Չեմ հասկանում", "tr": "Chem haskanum", "ru": "Не понимаю" },
-        { "hy": "Կրկնեք, խնդրեմ", "tr": "Krknek, khndrem", "ru": "Повторите, пожалуйста" },
-        { "hy": "Դանդաղ խոսեք", "tr": "Dandagh khosek", "ru": "Говорите медленнее" },
-        { "hy": "Ռուսերեն խոսո՞ւմ եք", "tr": "Ruseren khosum ek?", "ru": "Вы говорите по-русски?" },
-        { "hy": "Ինչպե՞ս է հայերեն", "tr": "Inchpes e hayeren?", "ru": "Как это по-армянски?" }
+        { "hy": "Չեմ հասկանում", "tr": "Chem haskanum", "ru": "Не понимаю", "en": "I don't understand" },
+        { "hy": "Կրկնեք, խնդրեմ", "tr": "Krknek, khndrem", "ru": "Повторите, пожалуйста", "en": "Please repeat" },
+        { "hy": "Դանդաղ խոսեք", "tr": "Dandagh khosek", "ru": "Говорите медленнее", "en": "Speak more slowly" },
+        { "hy": "Ռուսերեն խոսո՞ւմ եք", "tr": "Ruseren khosum ek?", "ru": "Вы говорите по-русски?", "en": "Do you speak Russian?" },
+        { "hy": "Ինչպե՞ս է հայերեն", "tr": "Inchpes e hayeren?", "ru": "Как это по-армянски?", "en": "How do you say it in Armenian?" }
       ],
       "sentences": [
-        { "hy": "Ես հայերեն եմ սովորում", "ru": "Я учу армянский" },
-        { "hy": "Ես քիչ եմ հասկանում", "ru": "Я понимаю немного" },
-        { "hy": "Վաղը քննություն ունեմ", "ru": "Завтра у меня экзамен" },
-        { "hy": "Ես ամեն օր կարդում եմ", "ru": "Я читаю каждый день" }
+        { "hy": "Ես հայերեն եմ սովորում", "ru": "Я учу армянский", "en": "I am learning Armenian" },
+        { "hy": "Ես քիչ եմ հասկանում", "ru": "Я понимаю немного", "en": "I understand a little" },
+        { "hy": "Վաղը քննություն ունեմ", "ru": "Завтра у меня экзамен", "en": "I have an exam tomorrow" },
+        { "hy": "Ես ամեն օր կարդում եմ", "ru": "Я читаю каждый день", "en": "I read every day" }
       ],
       "notes": [
         "Названия языков оканчиваются на -երեն: հայերեն, ռուսերեն, անգլերեն, ֆրանսերեն.",
         "«По-армянски» — тоже հայերեն: հայերեն խոսել — говорить по-армянски.",
         "Не стесняйся просить: «Դանդաղ խոսեք» — армяне с радостью помогут и похвалят за старание."
+      ],
+      "notes_en": [
+        "Language names end in -երեն: հայերեն, ռուսերեն, անգլերեն, ֆրանսերեն.",
+        "“In Armenian” is also հայերեն: հայերեն խոսել, to speak Armenian.",
+        "Don't be shy to ask «Դանդաղ խոսեք» (speak slowly): Armenians are happy to help and will praise your effort."
       ]
     },
     {
       "id": "travel",
       "title": "Путешествия",
+      "title_en": "Travel",
       "subtitle": "Отель, паспорт, Севан и Гарни",
+      "subtitle_en": "Hotel, passport, Sevan and Garni",
       "emoji": "🧳",
       "words": [
-        { "hy": "ճամփորդություն", "tr": "champordutyun", "ru": "путешествие", "e": "🧭" },
-        { "hy": "հյուրանոց", "tr": "hyuranots", "ru": "гостиница", "e": "🏨" },
-        { "hy": "ճամպրուկ", "tr": "champruk", "ru": "чемодан", "e": "🧳" },
-        { "hy": "անձնագիր", "tr": "andznagir", "ru": "паспорт", "e": "🛂" },
-        { "hy": "ինքնաթիռ", "tr": "inknatirr", "ru": "самолёт", "e": "✈️" },
-        { "hy": "ամրագրում", "tr": "amragrum", "ru": "бронь", "e": "📑" },
-        { "hy": "սահման", "tr": "sahman", "ru": "граница", "e": "🚧" },
-        { "hy": "լիճ", "tr": "lich", "ru": "озеро", "e": "🏞️" },
-        { "hy": "վանք", "tr": "vank", "ru": "монастырь", "e": "⛪" },
-        { "hy": "լեռ", "tr": "lerr", "ru": "гора", "e": "⛰️" },
-        { "hy": "ծով", "tr": "tsov", "ru": "море", "e": "🌊" },
-        { "hy": "քարտեզ", "tr": "kartez", "ru": "карта (география)", "e": "🗺️" },
-        { "hy": "զբոսաշրջիկ", "tr": "zbosashrjik", "ru": "турист", "e": "📸" },
-        { "hy": "լուսանկար", "tr": "lusankar", "ru": "фотография", "e": "📷" }
+        { "hy": "ճամփորդություն", "tr": "champordutyun", "ru": "путешествие", "en": "journey", "e": "🧭" },
+        { "hy": "հյուրանոց", "tr": "hyuranots", "ru": "гостиница", "en": "hotel", "e": "🏨" },
+        { "hy": "ճամպրուկ", "tr": "champruk", "ru": "чемодан", "en": "suitcase", "e": "🧳" },
+        { "hy": "անձնագիր", "tr": "andznagir", "ru": "паспорт", "en": "passport", "e": "🛂" },
+        { "hy": "ինքնաթիռ", "tr": "inknatirr", "ru": "самолёт", "en": "plane", "e": "✈️" },
+        { "hy": "ամրագրում", "tr": "amragrum", "ru": "бронь", "en": "booking", "e": "📑" },
+        { "hy": "սահման", "tr": "sahman", "ru": "граница", "en": "border", "e": "🚧" },
+        { "hy": "լիճ", "tr": "lich", "ru": "озеро", "en": "lake", "e": "🏞️" },
+        { "hy": "վանք", "tr": "vank", "ru": "монастырь", "en": "monastery", "e": "⛪" },
+        { "hy": "լեռ", "tr": "lerr", "ru": "гора", "en": "mountain", "e": "⛰️" },
+        { "hy": "ծով", "tr": "tsov", "ru": "море", "en": "sea", "e": "🌊" },
+        { "hy": "քարտեզ", "tr": "kartez", "ru": "карта (география)", "en": "map", "e": "🗺️" },
+        { "hy": "զբոսաշրջիկ", "tr": "zbosashrjik", "ru": "турист", "en": "tourist", "e": "📸" },
+        { "hy": "լուսանկար", "tr": "lusankar", "ru": "фотография", "en": "photo", "e": "📷" }
       ],
       "phrases": [
-        { "hy": "Ես ամրագրում ունեմ", "tr": "Yes amragrum unem", "ru": "У меня бронь" },
-        { "hy": "Ինչպե՞ս հասնել Գառնի", "tr": "Inchpes hasnel Garrni?", "ru": "Как добраться до Гарни?" },
-        { "hy": "Լուսանկարեք մեզ, խնդրեմ", "tr": "Lusankarek mez, khndrem", "ru": "Сфотографируйте нас, пожалуйста" },
-        { "hy": "Ինչքա՞ն է մեկ գիշերը", "tr": "Inchkan e mek gishery?", "ru": "Сколько стоит ночь?" }
+        { "hy": "Ես ամրագրում ունեմ", "tr": "Yes amragrum unem", "ru": "У меня бронь", "en": "I have a booking" },
+        { "hy": "Ինչպե՞ս հասնել Գառնի", "tr": "Inchpes hasnel Garrni?", "ru": "Как добраться до Гарни?", "en": "How do I get to Garni?" },
+        { "hy": "Լուսանկարեք մեզ, խնդրեմ", "tr": "Lusankarek mez, khndrem", "ru": "Сфотографируйте нас, пожалуйста", "en": "Please take a photo of us" },
+        { "hy": "Ինչքա՞ն է մեկ գիշերը", "tr": "Inchkan e mek gishery?", "ru": "Сколько стоит ночь?", "en": "How much is one night?" }
       ],
       "sentences": [
-        { "hy": "Մենք Սևան ենք գնում", "ru": "Мы едем на Севан" },
-        { "hy": "Իմ անձնագիրը ճամպրուկում է", "ru": "Мой паспорт в чемодане" },
-        { "hy": "Գեղարդի վանքը շատ գեղեցիկ է", "ru": "Монастырь Гегард очень красивый" },
-        { "hy": "Հյուրանոցը ծովի մոտ է", "ru": "Гостиница у моря" }
+        { "hy": "Մենք Սևան ենք գնում", "ru": "Мы едем на Севан", "en": "We are going to Sevan" },
+        { "hy": "Իմ անձնագիրը ճամպրուկում է", "ru": "Мой паспорт в чемодане", "en": "My passport is in the suitcase" },
+        { "hy": "Գեղարդի վանքը շատ գեղեցիկ է", "ru": "Монастырь Гегард очень красивый", "en": "Geghard monastery is very beautiful" },
+        { "hy": "Հյուրանոցը ծովի մոտ է", "ru": "Гостиница у моря", "en": "The hotel is by the sea" }
       ],
       "notes": [
         "Ինքնաթիռ = ինքն (сам) + թիռ (полёт): «самолёт» — буквально как по-русски!",
         "Севан (Սևան) — большое высокогорное озеро; армяне в шутку зовут его «морем».",
         "Популярные места: Гарни (языческий храм), Гегард (монастырь в скале), Татев, Дилижан."
+      ],
+      "notes_en": [
+        "Ինքնաթիռ = ինքն (self) + թիռ (flight): a plane is literally a “self-flyer”.",
+        "Sevan (Սևան) is a large high-mountain lake; Armenians jokingly call it their “sea”.",
+        "Popular places: Garni (a pagan temple), Geghard (a monastery carved into rock), Tatev, Dilijan."
       ]
     }
   ]

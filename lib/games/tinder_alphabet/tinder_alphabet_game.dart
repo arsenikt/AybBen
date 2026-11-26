@@ -5,13 +5,17 @@ import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../core/assets/app_assets.dart';
 import '../../core/audio/sfx.dart';
+import '../../core/audio/voice.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/game_image.dart';
+import '../../core/widgets/glass.dart';
 import '../../core/widgets/juice.dart';
+import '../../core/widgets/speak_button.dart';
 import '../../data/armenian_alphabet.dart';
 import '../../engine/mini_game_controller.dart';
 import '../../engine/mini_game_level.dart';
 import '../../engine/mini_game_registry.dart';
+import '../../core/l10n/l10n.dart';
 
 // ---------------------------------------------------------------------------
 // Model
@@ -82,9 +86,9 @@ List<LetterCard> buildDeck(TinderAlphabetLevel level, math.Random rnd) {
       }
     }
     return switch (mode) {
-      AskMode.name => LetterCard(letter.upper, letter.lower, '«${shown.name}»', 'Это буква', isTrue),
-      AskMode.translit => LetterCard(letter.upper, letter.lower, shown.translit, 'Латиницей', isTrue),
-      _ => LetterCard(letter.upper, letter.lower, shown.sound, 'Звучит как', isTrue),
+      AskMode.name => LetterCard(letter.upper, letter.lower, '«${shown.name}»', tr('Это буква', 'This letter is'), isTrue),
+      AskMode.translit => LetterCard(letter.upper, letter.lower, shown.translit, tr('Латиницей', 'In Latin letters'), isTrue),
+      _ => LetterCard(letter.upper, letter.lower, shown.sound, tr('Звучит как', 'Sounds like'), isTrue),
     };
   });
 }
@@ -98,13 +102,13 @@ List<LetterCard> _buildWordDeck(TinderAlphabetLevel level, math.Random rnd) {
     while (!isTrue && shown.ru == word.ru) {
       shown = pool[rnd.nextInt(pool.length)];
     }
-    return LetterCard(word.hy, word.tr, shown.ru, 'Это значит', isTrue);
+    return LetterCard(word.hy, word.tr, shown.ru, tr('Это значит', 'It means'), isTrue);
   });
 }
 
 final tinderAlphabetDefinition = MiniGameDefinition<TinderAlphabetLevel>(
   type: 'tinder_alphabet',
-  displayName: 'Tinder-Алфавит',
+  name: const L('Tinder-Алфавит', 'Alphabet Swipe'),
   parse: TinderAlphabetLevel.fromJson,
   builder: (level, controller) => TinderAlphabetGame(level: level, controller: controller),
 );
@@ -139,6 +143,8 @@ class _TinderAlphabetGameState extends State<TinderAlphabetGame> with SingleTick
   /// while the player still needs hints.
   bool get _showSub => widget.level.ask != AskMode.words || _c.difficulty.hints;
 
+  bool get _wordMode => widget.level.ask == AskMode.words;
+
   @override
   void initState() {
     super.initState();
@@ -169,6 +175,8 @@ class _TinderAlphabetGameState extends State<TinderAlphabetGame> with SingleTick
   void _onFlyDone() {
     final card = _deck[_index];
     final right = _pendingAnswer == card.isTrue;
+    // Letters are named after the swipe (hearing the name first would give it away).
+    if (!_wordMode) VoiceService.instance.auto(card.front);
     if (right) {
       _c.registerCorrect();
     } else {
@@ -184,7 +192,7 @@ class _TinderAlphabetGameState extends State<TinderAlphabetGame> with SingleTick
       if (acc >= widget.level.minAccuracy) {
         _c.win();
       } else {
-        _c.lose('Слишком много ошибок — попробуй ещё!');
+        _c.lose(tr('Слишком много ошибок — попробуй ещё!', 'Too many mistakes, try again!'));
       }
     }
   }
@@ -254,13 +262,21 @@ class _TinderAlphabetGameState extends State<TinderAlphabetGame> with SingleTick
                 offset: _drag,
                 child: Transform.rotate(
                   angle: rot,
-                  child: _LetterCardView(
-                    key: ValueKey(_index),
-                    card: card,
-                    width: cardW,
-                    height: cardH,
-                    lean: lean,
-                    showSub: _showSub,
+                  child: SpeakOnShow(
+                    key: ValueKey('say$_index'),
+                    text: _wordMode ? card.front : null,
+                    listenable: _c,
+                    ready: () => _c.isPlaying,
+                    delay: const Duration(milliseconds: 200),
+                    child: _LetterCardView(
+                      key: ValueKey(_index),
+                      card: card,
+                      width: cardW,
+                      height: cardH,
+                      lean: lean,
+                      showSub: _showSub,
+                      speak: _wordMode,
+                    ),
                   ),
                 ),
               ),
@@ -280,7 +296,7 @@ class _TinderAlphabetGameState extends State<TinderAlphabetGame> with SingleTick
         children: [
           Expanded(
             child: JuicyButton(
-              label: 'Нет',
+              label: tr('Нет', 'No'),
               icon: Icons.close_rounded,
               gradient: AppGradients.red,
               shadow: const Color(0xFF7A1720),
@@ -294,7 +310,7 @@ class _TinderAlphabetGameState extends State<TinderAlphabetGame> with SingleTick
           const SizedBox(width: 10),
           Expanded(
             child: JuicyButton(
-              label: 'Да',
+              label: tr('Да', 'Yes'),
               icon: Icons.check_rounded,
               gradient: AppGradients.mint,
               shadow: const Color(0xFF136A3C),
@@ -318,6 +334,7 @@ class _HostStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
@@ -328,16 +345,36 @@ class _HostStrip extends StatelessWidget {
             decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: AppColors.gold, width: 2)),
             child: ClipOval(child: GameImage(level.host, kind: PlaceholderKind.character, emoji: level.hostEmoji)),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 8),
           Expanded(
-            child: Text(
-              level.hostName ?? '',
-              style: const TextStyle(fontWeight: FontWeight.w700, shadows: kTextShadow),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              heightFactor: 1,
+              child:
+                  (level.hostName ?? '').isEmpty
+                      ? null
+                      : Glass(
+                        strong: true,
+                        radius: 14,
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                        child: Text(
+                          level.hostName!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontWeight: FontWeight.w800, color: pal.text),
+                        ),
+                      ),
             ),
           ),
-          Text(
-            '${math.min(index + 1, total)}/$total',
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18, shadows: kTextShadow),
+          const SizedBox(width: 8),
+          Glass(
+            strong: true,
+            radius: 14,
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+            child: Text(
+              '${math.min(index + 1, total)}/$total',
+              style: TextStyle(fontWeight: FontWeight.w900, fontSize: 18, color: pal.text),
+            ),
           ),
         ],
       ),
@@ -353,10 +390,14 @@ class _LetterCardView extends StatelessWidget {
     required this.height,
     this.lean = 0,
     this.showSub = true,
+    this.speak = false,
   });
 
   final LetterCard card;
   final bool showSub;
+
+  /// Show a speaker button for the Armenian side.
+  final bool speak;
   final double width;
   final double height;
 
@@ -372,7 +413,7 @@ class _LetterCardView extends StatelessWidget {
         borderRadius: BorderRadius.circular(28),
         gradient: AppGradients.card,
         border: Border.all(color: AppColors.gold, width: 3),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: .35), blurRadius: 24, offset: const Offset(0, 12))],
+        boxShadow: [BoxShadow(color: context.pal.shadow, blurRadius: 24, offset: const Offset(0, 12))],
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(25),
@@ -436,9 +477,10 @@ class _LetterCardView extends StatelessWidget {
                 ],
               ),
             ),
-            if (lean > .05) _Stamp(text: 'ДА', color: AppColors.mint, opacity: lean, alignment: Alignment.topLeft),
+            if (speak) Positioned(top: 12, right: 12, child: SpeakButton(card.front, size: 42)),
+            if (lean > .05) _Stamp(text: tr('ДА', 'YES'), color: AppColors.mint, opacity: lean, alignment: Alignment.topLeft),
             if (lean < -.05)
-              _Stamp(text: 'НЕТ', color: AppColors.danger, opacity: -lean, alignment: Alignment.topRight),
+              _Stamp(text: tr('НЕТ', 'NO'), color: AppColors.danger, opacity: -lean, alignment: Alignment.topRight),
           ],
         ),
       ),

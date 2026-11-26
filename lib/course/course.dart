@@ -3,6 +3,10 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/assets/app_assets.dart';
+import '../core/assets/asset_registry.dart';
+import '../core/l10n/l10n.dart';
+import '../features/meta/player_state.dart' show langProvider;
 import '../engine/level_repository.dart';
 import 'lesson_generator.dart';
 
@@ -15,16 +19,34 @@ import 'lesson_generator.dart';
 
 const kCourseDir = 'assets/data/course';
 
+/// Content files are Russian with English alongside: `en` next to a `ru`
+/// translation, `<key>_en` next to any other Russian `<key>`. Returns the tree
+/// with only [lang] left in the plain keys.
+Object? localizeContent(Object? node, LearnerLang lang) {
+  if (node is List) return [for (final v in node) localizeContent(v, lang)];
+  if (node is! Map) return node;
+  final english = lang == LearnerLang.en;
+  final out = <String, dynamic>{};
+  for (final MapEntry(:key as String, :value) in node.entries) {
+    if (key == 'en' || key.endsWith('_en')) continue;
+    final other = node[key == 'ru' ? 'en' : '${key}_en'];
+    out[key] = localizeContent(english && other != null ? other : value, lang);
+    if (key == 'ru' && node['tr'] != null && other != null) out['otherRu'] = english ? value : other;
+  }
+  return out;
+}
+
 /// Which part of the language a unit trains (drives the progress screen).
 enum Skill {
-  alphabet('Алфавит', '🔤', 'ico_s_alphabet'),
-  vocab('Лексика', '📚', 'ico_books'),
-  grammar('Грамматика', '🧩', 'ico_s_grammar1'),
-  speaking('Разговор', '🗣', 'ico_speech');
+  alphabet(L('Алфавит', 'Alphabet'), '🔤', 'ico_s_alphabet'),
+  vocab(L('Лексика', 'Vocabulary'), '📚', 'ico_books'),
+  grammar(L('Грамматика', 'Grammar'), '🧩', 'ico_s_grammar1'),
+  speaking(L('Разговор', 'Speaking'), '🗣', 'ico_speech');
 
-  const Skill(this.label, this.emoji, this.icon);
+  const Skill(this._label, this.emoji, this.icon);
 
-  final String label;
+  final L _label;
+  String get label => _label.text;
   final String emoji;
 
   /// Art icon in assets/icons/ ([emoji] is the fallback).
@@ -32,18 +54,23 @@ enum Skill {
 }
 
 class VocabItem {
-  const VocabItem({required this.hy, this.tr = '', required this.ru, this.emoji});
+  const VocabItem({required this.hy, this.tr = '', required this.ru, this.emoji, this.alt});
 
   VocabItem.fromJson(Map<String, dynamic> j)
     : hy = j['hy'] as String,
       tr = j['tr'] as String? ?? '',
       ru = j['ru'] as String,
-      emoji = j['e'] as String?;
+      emoji = j['e'] as String?,
+      alt = j['otherRu'] as String?;
 
   final String hy;
   final String tr;
+  /// The translation in the learner's language (Russian or English).
   final String ru;
   final String? emoji;
+
+  /// The course translation in the other language; not saved with user decks.
+  final String? alt;
 
   Map<String, dynamic> toJson() => {'hy': hy, 'tr': tr, 'ru': ru, if (emoji != null) 'e': emoji};
 }
@@ -70,7 +97,7 @@ class CourseUnit {
       emoji = j['emoji'] as String? ?? '📘',
       skill = Skill.values.byName(j['skill'] as String? ?? 'vocab'),
       palette = j['palette'] as String? ?? section.palette,
-      background = j['background'] as String? ?? section.background,
+      _background = j['background'] as String? ?? section.background,
       host = j['host'] as String? ?? section.host,
       hostName = j['hostName'] as String? ?? section.hostName,
       hostEmoji = j['hostEmoji'] as String? ?? section.hostEmoji,
@@ -95,7 +122,15 @@ class CourseUnit {
   String get icon => 'ico_u_$id';
   final Skill skill;
   final String palette;
-  final String background;
+  final String _background;
+
+  /// The topic's own scene (`bg_u_<id>`, tools/art/jobs.py); while its art is missing, the shared one
+  /// from the JSON (unit, else section).
+  String get background {
+    final own = 'bg_u_$id';
+    return AssetRegistry.instance.has(AppAssets.background(own)) ? own : _background;
+  }
+
   final String host;
   final String hostName;
   final String hostEmoji;
@@ -129,7 +164,7 @@ class CourseSection {
       palette = j['palette'] as String? ?? 'sunset',
       background = j['background'] as String? ?? 'bg_yerevan_street',
       host = j['host'] as String? ?? 'char_aram',
-      hostName = j['hostName'] as String? ?? 'Арам',
+      hostName = j['hostName'] as String? ?? tr('Арам', 'Aram'),
       hostEmoji = j['hostEmoji'] as String? ?? '😎' {
     units = [for (final u in (j['units'] as List).cast<Map<String, dynamic>>()) CourseUnit.fromJson(u, this)];
   }
@@ -164,8 +199,9 @@ class Course {
 
   /// Parses section files (in order) plus the handcrafted levels.json.
   factory Course.parse(List<String> sectionFiles, String levelsJson) {
-    final sections = [for (final f in sectionFiles) CourseSection.fromJson(jsonDecode(f) as Map<String, dynamic>)];
-    final levels = (jsonDecode(levelsJson) as Map<String, dynamic>)['levels'] as List;
+    Map<String, dynamic> read(String source) => localizeContent(jsonDecode(source), L10n.lang) as Map<String, dynamic>;
+    final sections = [for (final f in sectionFiles) CourseSection.fromJson(read(f))];
+    final levels = read(levelsJson)['levels'] as List;
     final scenes = {for (final l in levels.cast<Map<String, dynamic>>()) l['id'] as String: l};
     return Course(sections, scenes);
   }
@@ -192,6 +228,8 @@ class Course {
 }
 
 final courseProvider = FutureProvider<Course>((ref) async {
+  // Translations are resolved while parsing, so a new language means a new course.
+  ref.watch(langProvider);
   final index = jsonDecode(await rootBundle.loadString('$kCourseDir/index.json')) as Map<String, dynamic>;
   final files = <String>[
     for (final f in (index['sections'] as List).cast<String>()) await rootBundle.loadString('$kCourseDir/$f'),

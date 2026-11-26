@@ -4,9 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/art_icon.dart';
+import '../../core/widgets/speak_button.dart';
 import '../../course/course.dart';
 import 'srs.dart';
 import 'vocab_state.dart';
+import '../../core/l10n/l10n.dart';
 
 /// A word's picture, big: its 3D icon, or for phrases and icon-less words the
 /// first letter carved on a tuff tile.
@@ -27,9 +29,9 @@ class WordPicture extends StatelessWidget {
 
 String graphemeHead(String s) => s.startsWith('ու') || s.startsWith('Ու') ? s.substring(0, 2) : s.substring(0, 1);
 
-/// Colour of each memory strength, from "new" grey to "forever" gold.
+/// Colour of each memory strength, from "new" grey to "forever" gold (reads on both themes).
 Color strengthColor(Strength s) => switch (s) {
-  Strength.fresh => Colors.white38,
+  Strength.fresh => const Color(0xFF9A8AA0),
   Strength.learning => AppColors.apricot,
   Strength.familiar => AppColors.sky,
   Strength.learned => AppColors.mint,
@@ -38,24 +40,19 @@ Color strengthColor(Strength s) => switch (s) {
 
 /// Four little bars: how firmly the word is remembered.
 class StrengthMeter extends StatelessWidget {
-  const StrengthMeter({
-    super.key,
-    required this.strength,
-    this.width = 44,
-    this.height = 6,
-    this.track = Colors.white24,
-  });
+  const StrengthMeter({super.key, required this.strength, this.width = 44, this.height = 6, this.track});
 
   final Strength strength;
   final double width;
   final double height;
 
-  /// Colour of the empty segments (darker on cream cards).
-  final Color track;
+  /// Colour of the empty segments (darker on cream cards); the theme's track by default.
+  final Color? track;
 
   @override
   Widget build(BuildContext context) {
     final c = strengthColor(strength);
+    final empty = track ?? context.pal.track;
     return SizedBox(
       width: width,
       child: Row(
@@ -66,7 +63,7 @@ class StrengthMeter extends StatelessWidget {
               child: Container(
                 height: height,
                 decoration: BoxDecoration(
-                  color: i < strength.bars ? c : track,
+                  color: i < strength.bars ? c : empty,
                   borderRadius: BorderRadius.circular(height),
                 ),
               ),
@@ -91,19 +88,23 @@ class WordTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strength = progress?.strength ?? Strength.fresh;
+    final dark = context.pal.isDark;
     return Material(
       color: AppColors.cream,
       borderRadius: BorderRadius.circular(20),
       clipBehavior: Clip.antiAlias,
       elevation: 3,
-      shadowColor: Colors.black54,
+      shadowColor: dark ? Colors.black54 : const Color(0x663A2352),
       child: InkWell(
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: strengthColor(strength).withValues(alpha: strength == Strength.fresh ? .0 : .9),
+              color:
+                  strength == Strength.fresh
+                      ? (dark ? Colors.transparent : AppColors.goldDeep.withValues(alpha: .35))
+                      : strengthColor(strength).withValues(alpha: .9),
               width: 3,
             ),
           ),
@@ -122,7 +123,7 @@ class WordTile extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w900,
-                        color: AppColors.plum,
+                        color: AppColors.ink,
                         height: 1.1,
                       ),
                     ),
@@ -185,7 +186,6 @@ Future<void> showWordSheet(BuildContext context, VocabItem item, {String? userDe
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: AppColors.plum,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     builder: (_) => _WordSheet(item: item, userDeckId: userDeckId),
   );
@@ -205,6 +205,7 @@ class _WordSheet extends ConsumerWidget {
     final fav = s.favorites.contains(item.hy);
     final now = DateTime.now();
     final topic = ref.watch(vocabLibraryProvider)?.topicOf(item.hy);
+    final pal = context.pal;
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
@@ -214,7 +215,7 @@ class _WordSheet extends ConsumerWidget {
             Container(
               width: 44,
               height: 5,
-              decoration: BoxDecoration(color: Colors.white30, borderRadius: BorderRadius.circular(4)),
+              decoration: BoxDecoration(color: pal.outlineStrong, borderRadius: BorderRadius.circular(4)),
             ),
             const SizedBox(height: 14),
             Container(
@@ -239,7 +240,7 @@ class _WordSheet extends ConsumerWidget {
                       style: const TextStyle(
                         fontSize: 44,
                         fontWeight: FontWeight.w900,
-                        color: AppColors.plum,
+                        color: AppColors.ink,
                         height: 1.1,
                       ),
                     ),
@@ -249,6 +250,11 @@ class _WordSheet extends ConsumerWidget {
                       item.tr,
                       style: const TextStyle(fontSize: 19, fontStyle: FontStyle.italic, color: AppColors.dusk),
                     ),
+                  SpeakOnShow(
+                    text: item.hy,
+                    delay: const Duration(milliseconds: 250),
+                    child: Padding(padding: const EdgeInsets.only(top: 8), child: SpeakButton(item.hy)),
+                  ),
                   const Padding(padding: EdgeInsets.symmetric(vertical: 10), child: Divider(color: AppColors.tuff)),
                   Text(
                     item.ru,
@@ -266,9 +272,9 @@ class _WordSheet extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     p == null
-                        ? 'Новое слово — ещё не в повторении'
-                        : '${p.strength.label} · повтор ${Srs.dueLabel(p, now)}',
-                    style: const TextStyle(fontWeight: FontWeight.w800),
+                        ? tr('Новое слово — ещё не в повторении', 'New word, not in review yet')
+                        : tr('${p.strength.label} · повтор ${Srs.dueLabel(p, now)}', '${p.strength.label} · review ${Srs.dueLabel(p, now)}'),
+                    style: TextStyle(fontWeight: FontWeight.w800, color: pal.text),
                   ),
                 ),
               ],
@@ -279,8 +285,8 @@ class _WordSheet extends ConsumerWidget {
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Забывалось: ${p.lapses} ${plural(p.lapses, 'раз', 'раза', 'раз')}',
-                    style: const TextStyle(color: Colors.white60),
+                    tr('Забывалось: ${p.lapses} ${plural(p.lapses, 'раз', 'раза', 'раз')}', 'Forgotten ${p.lapses} ${enPlural(p.lapses, 'time', 'times')}'),
+                    style: TextStyle(color: pal.textMuted),
                   ),
                 ),
               ),
@@ -289,7 +295,7 @@ class _WordSheet extends ConsumerWidget {
                 padding: const EdgeInsets.only(top: 4),
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: Text('Тема: ${topic.title}', style: const TextStyle(color: Colors.white60)),
+                  child: Text(tr('Тема: ${topic.title}', 'Topic: ${topic.title}'), style: TextStyle(color: pal.textMuted)),
                 ),
               ),
             const SizedBox(height: 14),
@@ -300,13 +306,13 @@ class _WordSheet extends ConsumerWidget {
               children: [
                 FilledButton.tonalIcon(
                   onPressed: () => n.toggleFavorite(item.hy),
-                  icon: Icon(fav ? Icons.star_rounded : Icons.star_border_rounded, color: AppColors.gold),
-                  label: Text(fav ? 'В избранном' : 'В избранное'),
+                  icon: Icon(fav ? Icons.star_rounded : Icons.star_border_rounded, color: pal.accent),
+                  label: Text(fav ? tr('В избранном', 'In favourites') : tr('В избранное', 'Add to favourites')),
                 ),
                 FilledButton.tonalIcon(
                   onPressed: () => _addToDeck(context, ref),
                   icon: const Icon(Icons.playlist_add_rounded),
-                  label: const Text('В мой словарь'),
+                  label: Text(tr('В мой словарь', 'To my dictionary')),
                 ),
                 if (userDeckId != null)
                   FilledButton.tonalIcon(
@@ -314,8 +320,8 @@ class _WordSheet extends ConsumerWidget {
                       n.removeFromDeck(userDeckId!, item.hy);
                       Navigator.pop(context);
                     },
-                    icon: const Icon(Icons.delete_outline_rounded, color: AppColors.danger),
-                    label: const Text('Убрать'),
+                    icon: Icon(Icons.delete_outline_rounded, color: pal.danger),
+                    label: Text(tr('Убрать', 'Remove')),
                   ),
               ],
             ),
@@ -330,28 +336,27 @@ class _WordSheet extends ConsumerWidget {
     final n = ref.read(vocabProvider.notifier);
     final picked = await showModalBottomSheet<String>(
       context: context,
-      backgroundColor: AppColors.plum,
       builder:
           (context) => SafeArea(
             child: ListView(
               shrinkWrap: true,
               padding: const EdgeInsets.symmetric(vertical: 12),
               children: [
-                const Padding(
+                Padding(
                   padding: EdgeInsets.fromLTRB(20, 4, 20, 8),
-                  child: Text('Добавить в словарь', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
+                  child: Text(tr('Добавить в словарь', 'Add to dictionary'), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
                 ),
                 for (final d in decks)
                   ListTile(
                     leading: Text(d.emoji, style: const TextStyle(fontSize: 28)),
                     title: Text(d.title, style: const TextStyle(fontWeight: FontWeight.w800)),
-                    subtitle: Text('${d.items.length} ${plural(d.items.length, 'слово', 'слова', 'слов')}'),
-                    trailing: d.contains(item.hy) ? const Icon(Icons.check_rounded, color: AppColors.mint) : null,
+                    subtitle: Text(tr('${d.items.length} ${plural(d.items.length, 'слово', 'слова', 'слов')}', '${d.items.length} ${enPlural(d.items.length, 'word', 'words')}')),
+                    trailing: d.contains(item.hy) ? Icon(Icons.check_rounded, color: context.pal.success) : null,
                     onTap: () => Navigator.pop(context, d.id),
                   ),
                 ListTile(
-                  leading: const Icon(Icons.add_circle_outline_rounded, color: AppColors.gold, size: 30),
-                  title: const Text('Новый словарь', style: TextStyle(fontWeight: FontWeight.w800)),
+                  leading: Icon(Icons.add_circle_outline_rounded, color: context.pal.accent, size: 30),
+                  title: Text(tr('Новый словарь', 'New dictionary'), style: TextStyle(fontWeight: FontWeight.w800)),
                   onTap: () => Navigator.pop(context, ''),
                 ),
               ],
@@ -359,11 +364,11 @@ class _WordSheet extends ConsumerWidget {
           ),
     );
     if (picked == null) return;
-    final id = picked.isEmpty ? n.createDeck('Мой словарь ${decks.length + 1}') : picked;
+    final id = picked.isEmpty ? n.createDeck(tr('Мой словарь ${decks.length + 1}', 'My dictionary ${decks.length + 1}')) : picked;
     n.addToDeck(id, item);
     if (context.mounted) {
       final title = ref.read(vocabProvider).deck(id)?.title ?? '';
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('«${item.hy}» добавлено в «$title»')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('«${item.hy}» добавлено в «$title»', '“${item.hy}” added to “$title”'))));
     }
   }
 }

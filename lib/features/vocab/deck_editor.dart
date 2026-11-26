@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/art_icon.dart';
+import '../../core/widgets/speak_button.dart';
 import '../../course/course.dart';
 import '../../data/armenian_alphabet.dart';
 import 'srs.dart';
 import 'vocab_state.dart';
 import 'vocab_widgets.dart';
+import '../../core/l10n/l10n.dart';
 
 const _deckEmojis = ['📒', '📕', '📗', '📘', '📙', '⭐', '❤️', '🔥', '🧠', '🍎', '✈️', '💼', '🏠', '🎵', '⚽', '🎓'];
 
@@ -16,7 +18,6 @@ Future<String?> showDeckEditor(BuildContext context, WidgetRef ref, {UserDeck? d
   return showModalBottomSheet<String>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: AppColors.plum,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     builder: (_) => _DeckEditor(deck: deck),
   );
@@ -63,7 +64,7 @@ class _DeckEditorState extends ConsumerState<_DeckEditor> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            widget.deck == null ? 'Новый словарь' : 'Словарь',
+            widget.deck == null ? tr('Новый словарь', 'New dictionary') : tr('Словарь', 'Dictionary'),
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: 14),
@@ -72,7 +73,7 @@ class _DeckEditorState extends ConsumerState<_DeckEditor> {
             autofocus: true,
             textCapitalization: TextCapitalization.sentences,
             maxLength: 30,
-            decoration: const InputDecoration(labelText: 'Название', hintText: 'Например: «Для поездки»'),
+            decoration: InputDecoration(labelText: tr('Название', 'Name'), hintText: tr('Например: «Для поездки»', 'For example: “For my trip”')),
             onSubmitted: (_) => _save(),
           ),
           const SizedBox(height: 6),
@@ -88,7 +89,7 @@ class _DeckEditorState extends ConsumerState<_DeckEditor> {
                     height: 46,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: e == _emoji ? AppColors.gold : Colors.white10,
+                      color: e == _emoji ? AppColors.gold : context.pal.surfaceMuted,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(e, style: const TextStyle(fontSize: 26)),
@@ -101,7 +102,7 @@ class _DeckEditorState extends ConsumerState<_DeckEditor> {
             onPressed: _save,
             style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
             child: Text(
-              widget.deck == null ? 'Создать' : 'Сохранить',
+              widget.deck == null ? tr('Создать', 'Create') : tr('Сохранить', 'Save'),
               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
             ),
           ),
@@ -138,10 +139,11 @@ class _AddWordsScreenState extends ConsumerState<AddWordsScreen> {
     if (lib == null || deck == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
     final n = ref.read(vocabProvider.notifier);
     final results = lib.search(_query.text);
+    final pal = context.pal;
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.plum,
+        backgroundColor: pal.sheet,
         title: Text(
           '${deck.emoji} ${deck.title} · ${deck.items.length}',
           style: const TextStyle(fontWeight: FontWeight.w900),
@@ -152,7 +154,7 @@ class _AddWordsScreenState extends ConsumerState<AddWordsScreen> {
         foregroundColor: AppColors.plum,
         onPressed: () => showCustomWordSheet(context, ref, deckId: widget.deckId),
         icon: const Icon(Icons.edit_rounded),
-        label: const Text('Своё слово', style: TextStyle(fontWeight: FontWeight.w900)),
+        label: Text(tr('Своё слово', 'My own word'), style: TextStyle(fontWeight: FontWeight.w900)),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
@@ -162,18 +164,18 @@ class _AddWordsScreenState extends ConsumerState<AddWordsScreen> {
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
               prefixIcon: const Icon(Icons.search_rounded),
-              hintText: 'Найти слово: по-армянски, латиницей или по-русски',
+              hintText: tr('Найти слово: по-армянски, латиницей или по-русски', 'Find a word: Armenian, Latin or English'),
               filled: true,
-              fillColor: Colors.white10,
+              fillColor: pal.surfaceMuted,
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
             ),
           ),
           const SizedBox(height: 12),
           if (_query.text.trim().isNotEmpty) ...[
             if (results.isEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.all(24),
-                child: Text('Ничего не нашлось — добавь его как своё слово', textAlign: TextAlign.center),
+                child: Text(tr('Ничего не нашлось — добавь его как своё слово', 'Nothing found. Add it as your own word'), textAlign: TextAlign.center),
               ),
             for (final w in results.take(60))
               _PickRow(
@@ -182,29 +184,30 @@ class _AddWordsScreenState extends ConsumerState<AddWordsScreen> {
                 onToggle: () => deck.contains(w.hy) ? n.removeFromDeck(deck.id, w.hy) : n.addToDeck(deck.id, w),
               ),
           ] else ...[
-            const Text(
-              'Целые темы',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppColors.gold),
-            ),
+            Text(tr('Целые темы', 'Whole topics'), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: pal.accent)),
             const SizedBox(height: 8),
             for (final t in lib.topicDecks)
               Builder(
                 builder: (context) {
                   final missing = t.items.where((w) => !deck.contains(w.hy)).toList();
                   return Card(
-                    color: Colors.white.withValues(alpha: .06),
+                    color: pal.surface,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      side: BorderSide(color: pal.outline),
+                    ),
                     margin: const EdgeInsets.only(bottom: 8),
                     child: ListTile(
                       leading: UnitBadge(unit: t.unit!, size: 44),
                       title: Text(t.title, style: const TextStyle(fontWeight: FontWeight.w800)),
                       subtitle: Text(
-                        '${t.subtitle} · ${t.items.length} ${plural(t.items.length, 'слово', 'слова', 'слов')}',
+                        tr('${t.subtitle} · ${t.items.length} ${plural(t.items.length, 'слово', 'слова', 'слов')}', '${t.subtitle} · ${t.items.length} ${enPlural(t.items.length, 'word', 'words')}'),
                       ),
                       trailing:
                           missing.isEmpty
-                              ? const Icon(Icons.check_circle_rounded, color: AppColors.mint)
+                              ? Icon(Icons.check_circle_rounded, color: pal.success)
                               : IconButton.filledTonal(
-                                tooltip: 'Добавить всю тему',
+                                tooltip: tr('Добавить всю тему', 'Add the whole topic'),
                                 icon: const Icon(Icons.add_rounded),
                                 onPressed: () {
                                   for (final w in missing) {
@@ -212,7 +215,7 @@ class _AddWordsScreenState extends ConsumerState<AddWordsScreen> {
                                   }
                                   ScaffoldMessenger.of(
                                     context,
-                                  ).showSnackBar(SnackBar(content: Text('+${missing.length} из темы «${t.title}»')));
+                                  ).showSnackBar(SnackBar(content: Text(tr('+${missing.length} из темы «${t.title}»', '+${missing.length} from “${t.title}”'))));
                                 },
                               ),
                     ),
@@ -235,13 +238,14 @@ class _PickRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: .06),
+        color: pal.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: added ? AppColors.mint.withValues(alpha: .6) : Colors.white12),
+        border: Border.all(color: added ? AppColors.mint.withValues(alpha: .7) : pal.outline),
       ),
       child: Row(
         children: [
@@ -251,14 +255,16 @@ class _PickRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(item.hy, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
-                Text(item.ru, style: const TextStyle(color: AppColors.apricotLight)),
+                Text(item.hy, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: pal.text)),
+                Text(item.ru, style: TextStyle(fontWeight: FontWeight.w600, color: pal.accentWarm)),
               ],
             ),
           ),
+          SpeakButton(item.hy, size: 36),
+          const SizedBox(width: 6),
           IconButton.filledTonal(
             onPressed: onToggle,
-            icon: Icon(added ? Icons.check_rounded : Icons.add_rounded, color: added ? AppColors.mint : null),
+            icon: Icon(added ? Icons.check_rounded : Icons.add_rounded, color: added ? pal.success : null),
           ),
         ],
       ),
@@ -272,7 +278,6 @@ Future<void> showCustomWordSheet(BuildContext context, WidgetRef ref, {required 
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: AppColors.plum,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     builder: (_) => _CustomWordSheet(deckId: deckId),
   );
@@ -320,7 +325,7 @@ class _CustomWordSheetState extends ConsumerState<_CustomWordSheet> {
     final item = VocabItem(hy: _hy.text.trim(), tr: _tr.text.trim(), ru: _ru.text.trim(), emoji: _emoji);
     ref.read(vocabProvider.notifier).addToDeck(widget.deckId, item);
     Navigator.pop(context);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('«${item.hy}» добавлено')));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('«${item.hy}» добавлено', '“${item.hy}” added'))));
   }
 
   @override
@@ -345,8 +350,8 @@ class _CustomWordSheetState extends ConsumerState<_CustomWordSheet> {
                 children: [
                   WordPicture(preview, size: 72),
                   const SizedBox(width: 14),
-                  const Expanded(
-                    child: Text('Своё слово', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900)),
+                  Expanded(
+                    child: Text(tr('Своё слово', 'My own word'), style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900)),
                   ),
                 ],
               ),
@@ -355,7 +360,7 @@ class _CustomWordSheetState extends ConsumerState<_CustomWordSheet> {
                 controller: _hy,
                 onChanged: (_) => setState(() {}),
                 style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-                decoration: const InputDecoration(labelText: 'По-армянски *'),
+                decoration: InputDecoration(labelText: tr('По-армянски *', 'In Armenian *')),
               ),
               const SizedBox(height: 6),
               // No Armenian keyboard installed? Tap the letters.
@@ -377,15 +382,15 @@ class _CustomWordSheetState extends ConsumerState<_CustomWordSheet> {
               ),
               TextField(
                 controller: _tr,
-                decoration: const InputDecoration(labelText: 'Транслитерация (необязательно)'),
+                decoration: InputDecoration(labelText: tr('Транслитерация (необязательно)', 'Transliteration (optional)')),
               ),
               TextField(
                 controller: _ru,
                 onChanged: (_) => setState(() {}),
-                decoration: const InputDecoration(labelText: 'Перевод *'),
+                decoration: InputDecoration(labelText: tr('Перевод *', 'Translation *')),
               ),
               const SizedBox(height: 14),
-              const Text('Картинка', style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.gold)),
+              Text(tr('Картинка', 'Picture'), style: TextStyle(fontWeight: FontWeight.w900, color: context.pal.accent)),
               const SizedBox(height: 6),
               SizedBox(
                 height: 132,
@@ -403,7 +408,7 @@ class _CustomWordSheetState extends ConsumerState<_CustomWordSheet> {
                         child: Container(
                           padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
-                            color: emojis[i] == _emoji ? AppColors.gold : Colors.white10,
+                            color: emojis[i] == _emoji ? AppColors.gold : context.pal.surfaceMuted,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: WordIcon(emojis[i], size: 52),
@@ -415,7 +420,7 @@ class _CustomWordSheetState extends ConsumerState<_CustomWordSheet> {
               FilledButton(
                 onPressed: _valid ? _save : null,
                 style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
-                child: const Text('Добавить в словарь', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
+                child: Text(tr('Добавить в словарь', 'Add to dictionary'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
               ),
             ],
           ),

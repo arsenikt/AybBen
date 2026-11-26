@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import '../core/audio/sfx.dart';
 import 'difficulty.dart';
 import 'mini_game_level.dart';
+import '../core/l10n/l10n.dart';
 
 enum GameStatus { ready, playing, paused, won, lost }
 
@@ -186,9 +187,9 @@ class MiniGameController extends ChangeNotifier {
       final handler = onTimeUp;
       if (handler != null) {
         handler();
-        if (isPlaying) lose('Время вышло!');
+        if (isPlaying) lose(tr('Время вышло!', 'Time is up!'));
       } else {
-        lose('Время вышло!');
+        lose(tr('Время вышло!', 'Time is up!'));
       }
     }
   }

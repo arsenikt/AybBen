@@ -4,10 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../core/audio/sfx.dart';
+import '../../core/audio/voice.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/glass.dart';
 import '../../engine/mini_game_controller.dart';
 import '../../engine/mini_game_level.dart';
 import '../../engine/mini_game_registry.dart';
+import '../../core/l10n/l10n.dart';
 
 // ---------------------------------------------------------------------------
 // Model
@@ -39,7 +42,7 @@ class PairMatchLevel extends MiniGameLevel {
 
 final pairMatchDefinition = MiniGameDefinition<PairMatchLevel>(
   type: 'pair_match',
-  displayName: 'Пары',
+  name: const L('Пары', 'Pairs'),
   parse: PairMatchLevel.fromJson,
   builder: (level, controller) => PairMatchGame(level: level, controller: controller),
 );
@@ -100,6 +103,8 @@ class _PairMatchGameState extends State<PairMatchGame> {
   void _tap(MatchPair p, _Side side) {
     if (!_c.isPlaying || _done.contains(p) || _wrong != null) return;
     SfxService.instance.play(Sfx.tap);
+    // Hearing the Armenian side is half of learning it.
+    if (side == _Side.left) VoiceService.instance.speak(p.a);
     if (_selected == null || _selectedSide == side) {
       setState(() {
         _selected = p;
@@ -152,14 +157,29 @@ class _PairMatchGameState extends State<PairMatchGame> {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return Column(
       children: [
-        Text(
-          'Раунд ${_round + 1}/${_rounds.length}',
-          style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16, shadows: kTextShadow),
+        Glass(
+          strong: true,
+          radius: 16,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+          child: Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: tr('Раунд ${_round + 1}/${_rounds.length}', 'Round ${_round + 1}/${_rounds.length}'),
+                  style: TextStyle(fontWeight: FontWeight.w900, color: pal.text),
+                ),
+                TextSpan(
+                  text: tr('  ·  Соедини пары', '  ·  Match the pairs'),
+                  style: TextStyle(fontWeight: FontWeight.w600, color: pal.textMuted),
+                ),
+              ],
+            ),
+            style: const TextStyle(fontSize: 15),
+          ),
         ),
-        const SizedBox(height: 4),
-        const Text('Соедини пары', style: TextStyle(color: AppColors.tuffLight, shadows: kTextShadow)),
         const SizedBox(height: 10),
         Expanded(
           child: Padding(
@@ -213,11 +233,20 @@ class _PairTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     final (bg, fg, border) = switch (state) {
-      _TileState.selected => (AppColors.gold, AppColors.plum, Colors.white),
+      _TileState.selected => (AppColors.gold, AppColors.ink, Colors.white),
       _TileState.wrong => (AppColors.danger, Colors.white, Colors.white),
-      _TileState.done => (AppColors.mint.withValues(alpha: .35), Colors.white54, Colors.transparent),
-      _TileState.idle => (AppColors.cream, AppColors.plum, Colors.white70),
+      _TileState.done => (
+        AppColors.mint.withValues(alpha: pal.isDark ? .35 : .3),
+        pal.isDark ? Colors.white70 : AppColors.mintDeep,
+        Colors.transparent,
+      ),
+      _TileState.idle => (
+        AppColors.cream,
+        AppColors.ink,
+        pal.isDark ? Colors.white70 : AppColors.goldDeep.withValues(alpha: .5),
+      ),
     };
     return GestureDetector(
       onTapDown: (_) => onTap(),
@@ -235,7 +264,7 @@ class _PairTile extends StatelessWidget {
             boxShadow:
                 state == _TileState.done
                     ? null
-                    : const [BoxShadow(color: Color(0x66000000), blurRadius: 8, offset: Offset(0, 4))],
+                    : [BoxShadow(color: pal.shadow, blurRadius: 8, offset: const Offset(0, 4))],
           ),
           child: FittedBox(
             fit: BoxFit.scaleDown,

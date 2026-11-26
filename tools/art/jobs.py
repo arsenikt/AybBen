@@ -6,7 +6,7 @@
     py tools/art/jobs.py <ключ>       # один промпт целиком
 
 Конвейер (без загрузок и диалогов сохранения): промпт -> Gemini во встроенном браузере («Создание изображений»,
-модель Pro, нужные пропорции) -> tools/art/gemini_bridge.js отдаёт картинку base64-результатом javascript_tool
+модель Flash, нужные пропорции) -> tools/art/gemini_bridge.js отдаёт картинку base64-результатом javascript_tool
 -> py tools/art/assemble_b64.py <ключ> <файл результата> -> py tools/art/optimize.py (-> assets/*.webp).
 Иконка приложения: app_icon -> py tools/art/make_app_icon.py.
 """
@@ -283,6 +283,132 @@ job("bg_path", "9:16", BG + "A magical winding stone path of pink tuff slabs cli
     "a distant ancient Armenian monastery and snow-capped Mount Ararat at dusk, glowing lanterns along the path, "
     "the sky a deep purple-to-apricot gradient with first stars. The whole image is soft, calm and fairly dark so "
     "bright UI cards can sit on top; the most interesting details are in the top third. " + STYLE + " " + NO_TEXT)
+
+# --- Фоны тем 9:16: у каждой темы курса своя сцена (ключ bg_u_<id темы>) -------------------------------------
+# Поверх фона игра кладёт заголовок, карточки и игровое поле, поэтому сцена спокойная: мягкий свет, приглушённый
+# контраст, лёгкая дымка, крупные ровные плоскости в центре и снизу, детали по краям и в верхней трети.
+UNIT_BG = ("The composition is calm and readable: soft diffused light, gentle muted contrast, slight atmospheric haze "
+           "and a shallow depth of field; the center and the lower two thirds are simple with large smooth "
+           "uncluttered areas, the interesting details sit near the top and the side edges. ")
+UNIT_SCENES = {
+    # Алфавит
+    "abc1": "A monumental arched portal of an ancient Armenian manuscript library carved in grey-pink basalt at the "
+            "top of wide stone stairs, blossoming apricot trees of early spring on both sides, snow-capped Mount Ararat "
+            "floating in a pale morning sky",
+    "abc2": "A cozy old Armenian village kitchen in the evening: a glowing red oil lamp on a rough wooden table, a wheel "
+            "of white cheese on a board, a clay jug, strings of dried red peppers hanging from wooden beams, a small "
+            "window with a violet dusk sky",
+    "abc3": "A charming stone village courtyard in the Armenian countryside: a grapevine pergola, climbing pink roses on a "
+            "tuff wall, a sleepy ginger cat on the stone steps of a small house, clay pots, warm late-afternoon light",
+    "abc4": "A lush summer garden with a big old mulberry tree full of dark berries, red ladybugs on green leaves in the "
+            "foreground corners, a glass teapot and two small tea glasses on a little table, the blue water of Lake Sevan "
+            "shimmering far below",
+    "abc5": "A green mountain valley with a clear shallow river over smooth pebbles, a few trout in the water, apple "
+            "orchards with red apples on the slopes, a chestnut horse grazing far away and a fluffy white Armenian "
+            "shepherd dog resting under a tree",
+    "abc6": "Evening panorama of central Yerevan from above: the oval Republic Square of pink tuff with glowing blue and "
+            "gold fountains, warm city lights, rooftops, Mount Ararat faintly visible under a deep violet sky",
+    # Первые шаги
+    "greet": "The open wooden front door of a welcoming old Yerevan house in the morning: sunlight streaming in, pots of "
+             "red geraniums on the steps, a woven doormat, a grapevine over the doorway, birds in a soft blue sky",
+    "meet": "A quiet green park in Yerevan with a small round pond, a curved wooden bench under tall plane trees, two "
+            "cups of coffee left on the bench, dappled morning sunlight and soft bokeh",
+    "num1": "A cozy wooden toy shop interior: shelves with rows of wooden counting blocks, stacking rings, marbles in "
+            "glass jars, a rocking horse and a toy train, warm lamp light, everything soft and tidy",
+    "num2": "An old-fashioned Armenian shop counter: a polished brass cash register, a big brass balance scale, neat "
+            "stacks of shiny gold coins of different heights, a wooden abacus, warm light through a round window",
+    "family": "A cozy living room of a big Armenian family home: a red-and-gold carpet hanging on the wall, a soft sofa "
+              "with embroidered cushions, a long dining table with a lace tablecloth, framed landscape paintings, a "
+              "bowl of fruit, warm evening light",
+    "colors": "A bright artist's studio: wooden easels with abstract color splashes, jars of brushes, bright paint pots, "
+              "folded colorful Armenian carpets and a big open window with a rainbow over green hills",
+    # Грамматика: основа
+    "g_be": "The ancient Greek-style Garni temple with tall stone columns standing on the edge of a basalt cliff at "
+            "sunrise, a deep green gorge below, golden morning mist",
+    "g_pron": "Khor Virap monastery with its stone walls and round-domed church on a small hill in the foreground, the "
+              "enormous snow-capped Mount Ararat very close behind it, pink dawn light, green fields in the valley",
+    "g_plural": "Many small colorful old houses of the Kond district of Yerevan climbing a hill, rows of balconies, "
+                "many potted plants and several cats sitting on the rooftops, flocks of pigeons in a peach sky",
+    "g_questions": "A cozy detective's study: a big antique globe, a brass magnifying glass on an old map, a leather "
+                   "armchair, tall bookshelves, a green-shaded desk lamp glowing, mysterious purple evening light",
+    # Быт
+    "food": "Eye-level view inside a traditional Armenian village bakery: a round clay tonir oven glowing in the floor "
+            "on the left, thin lavash sheets hanging over wooden poles along the back wall, a wooden counter with bowls "
+            "of fresh green herbs, white cheese and red tomatoes on the right, warm steam, a small window with morning "
+            "light, a clean stone floor in the foreground",
+    "cafe": "A cozy Yerevan coffee house interior: a copper jazzve coffee pot on hot sand, tiny ornate cups, a glass "
+            "display of pastries, warm pendant lamps, a big window onto a pink tuff street",
+    "market": "A covered Yerevan food market: pyramids of dried apricots, figs and walnuts, garlands of churchkhela, "
+              "bright pomegranates, piles of spices in bowls, sunlight falling through tall arched windows",
+    "home": "A cozy apartment in an old Yerevan building: an open balcony door with a view of pink tuff rooftops, green "
+            "houseplants, a soft armchair with a knitted blanket, a small carpet, afternoon sunlight",
+    "clothes": "A stylish small clothing boutique: wooden racks of colorful shirts and dresses, stacks of folded "
+               "sweaters, hats and scarves on hooks, a tall mirror with a warm frame, a soft velvet curtain",
+    "time": "An antique clockmaker's workshop: many wall clocks and pendulum clocks with blank dials without numbers, "
+            "brass gears on a wooden workbench, an hourglass, warm golden light through dusty air",
+    "days": "A sunny weekend morning on a Yerevan balcony: a small breakfast table with coffee, apricot jam and bread, "
+            "flower boxes, a view over tuff rooftops toward Mount Ararat, a clear soft blue sky",
+    "weather": "Changeable spring weather over the green Armenian highlands: half of the sky sunny, half with soft rain "
+               "clouds, a bright rainbow arching over the hills, a light snow cap on Mount Aragats",
+    # Город и дела
+    "city_nav": "The round Yerevan Opera and Ballet Theatre building of pale tuff surrounded by a green park with "
+                "straight paths, a small lake with a fountain, lamp posts and plane trees, golden evening light",
+    "transport": "A grand Soviet-era Yerevan metro station hall: arched pink stone vaults, ornate chandeliers, polished "
+                 "granite floor, a blue metro train standing at the platform, soft warm light",
+    "shopping": "A bright modern shopping gallery with glass shop windows, colorful paper shopping bags on a bench, "
+                "potted palms, glowing warm lamps and a glass roof with soft daylight",
+    "health": "A calm old-style pharmacy interior: tall wooden shelves with glass jars and bottles, dried herbs hanging, "
+              "a marble counter with a mortar and pestle, green plants, soft clean daylight",
+    "work": "A modern bright co-working office in Yerevan: laptops on long wooden desks, green plants, soft chairs, "
+            "floor-to-ceiling windows with a view of the city and Mount Ararat, soft morning light",
+    "study": "An old university library hall: long wooden reading tables with green lamps, tall bookshelves with "
+             "ladders, stacks of books and notebooks, a blank chalkboard, sunlight through tall arched windows",
+    "travel": "Lake Sevan in summer: the small Sevanavank monastery of dark stone on a green peninsula, deep turquoise "
+              "water, a vintage suitcase and a straw hat on a wooden pier in the foreground corner, soft clouds",
+    # Современная жизнь
+    "phone": "A cozy bedroom at night: a smartphone with a softly glowing blank screen on the bed, a charging cable, "
+             "warm fairy lights on the wall, a big window with twinkling night lights of Yerevan",
+    "social": "A rooftop terrace in Yerevan at sunset: string lights, a ring light and a phone on a tripod, cushions and "
+              "a low table with drinks, the city skyline and Mount Ararat in pink evening haze",
+    # A plain roof light: with a "taxi" sign Gemini writes TAXI on it.
+    "apps": "A quiet Yerevan residential street at night: a delivery scooter with a box parked at an apartment entrance, "
+            "warm glowing windows, a yellow taxi car with a plain blank roof light and a checkered stripe waiting at "
+            "the curb, soft street lamps",
+    "bank": "A sleek modern bank lobby: glass walls, golden accents, a row of ATMs with blank glowing screens, a marble "
+            "floor, green plants, soft cool daylight",
+    "sport": "A sunny city park with a big outdoor chessboard with giant wooden pieces, a few chess tables under trees, "
+             "a football pitch with a goal in the background, joggers' path, green lawns",
+    "fun": "A vintage cinema hall: rows of red velvet seats, heavy stage curtains, a glowing blank screen, a popcorn box "
+           "on a seat, an old film projector beam through dusty air, warm dim lights",
+    "emotions": "A dreamy sky at sunset full of soft fluffy clouds in pink, apricot, lilac and gold, a few colorful "
+                "balloons floating up, the silhouette of Yerevan rooftops at the very bottom",
+    # Грамматика: глаголы
+    "g_present": "The old town of Dilijan in a green forest: a clear mountain stream running under a small stone bridge, "
+                 "wooden houses with carved balconies, fresh morning light, birds flying",
+    "g_neg": "A foggy mysterious forest path in the Armenian mountains ending at an old closed wooden gate in a stone "
+             "wall, fallen leaves, soft grey-violet mist, a single lantern on the gate",
+    "g_past": "The ancient ruins of Zvartnots cathedral at sunset: tall broken stone columns with carved capitals, "
+              "scattered stone blocks in golden grass, long soft shadows, Mount Ararat in the warm haze",
+    "g_future": "A futuristic Yerevan of tomorrow at night: sleek glowing towers of pink tuff and glass, flying lights, "
+                "green terraces, a small rocket climbing into a starry violet sky",
+    "g_modal": "A mountain trail climbing toward the rocky summit of Mount Aragats: a small red flag on the top, a "
+               "backpack and trekking poles by a stone marker in the foreground corner, wide blue sky",
+    "g_cases": "A crossroads in a green mountain valley: a wooden signpost with blank arrow boards pointing in different "
+               "directions, roads leading to a village, a monastery and a distant city, soft afternoon light",
+    # Культура и разговорный
+    "feast": "A festive table in a warm old Armenian home at night: crystal glasses, plates of dolma, lavash, herbs and "
+             "fruit, a duduk lying on a chair, carpets on the walls, candles and a soft golden glow",
+    "slang": "A narrow old Yerevan street in the Kond district at sunset: colorful wooden doors, laundry lines between "
+             "balconies, a small table with a backgammon board and two tiny coffee cups, a cat on the steps",
+    "holidays": "A snowy New Year's night on a Yerevan square seen at eye level: a huge decorated fir tree with golden "
+                "lights in the distance, colorful fireworks bursting in a deep blue sky, garlands of lights between pink "
+                "tuff buildings on both sides, a smooth empty snowy square in the foreground",
+    "history": "The throne hall of an ancient Armenian king: massive stone columns, red-and-gold banners with an "
+               "eight-pointed star, an ornate golden throne on steps, bronze braziers with warm fire, shafts of light",
+}
+for uid, scene in UNIT_SCENES.items():
+    job("bg_u_" + uid, "9:16", BG + scene + ". " + UNIT_BG + STYLE + " No text, no letters, no numbers, "
+        "no signs with writing, no watermark.")
 
 # --- Иконки слов словаря: по одной на каждое уникальное эмоджи из курса (листы 4x4) ---------------------------
 # Ключ иконки: w_<кодовые точки без FE0F> (как в lib/core/widgets/art_icon.dart, wordIconKey).

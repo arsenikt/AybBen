@@ -6,10 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/assets/app_assets.dart';
 import '../../core/assets/asset_registry.dart';
+import '../../core/audio/voice.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/art_icon.dart';
+import '../../core/widgets/glass.dart';
 import '../../core/widgets/juice.dart';
 import '../../core/widgets/routes.dart';
+import '../../core/widgets/speak_button.dart';
 import '../../course/course.dart';
 import '../../course/lesson_generator.dart';
 import '../../data/armenian_alphabet.dart';
@@ -19,8 +22,9 @@ import '../vocab/deck_screen.dart';
 import '../vocab/srs.dart';
 import '../vocab/vocab_state.dart';
 import '../vocab/vocab_widgets.dart';
+import '../../core/l10n/l10n.dart';
 
-/// One topic: its lesson path, dictionary and cheat sheet.
+/// One topic: its lesson path, dictionary and cheat sheet, all on the topic's own scene.
 class UnitScreen extends ConsumerWidget {
   const UnitScreen({super.key, required this.unitId});
 
@@ -47,19 +51,25 @@ class UnitScreen extends ConsumerWidget {
         body: Stack(
           fit: StackFit.expand,
           children: [
-            const ScreenBackdrop(dim: .72),
+            ScreenBackdrop(asset: AppAssets.background(unit.background), dim: .74, soft: true),
             NestedScrollView(
               headerSliverBuilder:
                   (context, _) => [
                     SliverToBoxAdapter(child: _Hero(unit: unit, player: player, next: next, onPlay: play)),
-                    const SliverToBoxAdapter(
-                      child: TabBar(
-                        indicatorColor: AppColors.gold,
-                        labelColor: AppColors.gold,
-                        unselectedLabelColor: Colors.white70,
-                        labelStyle: TextStyle(fontWeight: FontWeight.w900, fontSize: 15),
-                        dividerColor: Colors.white12,
-                        tabs: [Tab(text: 'Уроки'), Tab(text: 'Словарь'), Tab(text: 'Шпаргалка')],
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+                        child: Glass(
+                          strong: true,
+                          radius: 18,
+                          padding: EdgeInsets.zero,
+                          child: TabBar(
+                            indicatorSize: TabBarIndicatorSize.label,
+                            indicatorWeight: 3,
+                            dividerColor: Colors.transparent,
+                            tabs: [Tab(text: tr('Уроки', 'Lessons')), Tab(text: tr('Словарь', 'Words')), Tab(text: tr('Шпаргалка', 'Cheat sheet'))],
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -91,111 +101,119 @@ class _Hero extends StatelessWidget {
     final done = player.unitDone(unit);
     final total = unit.lessons.length;
     final pad = MediaQuery.paddingOf(context);
-    // The topic's own scene (feast, battle, street…) under a plum wash; the palette gradient without art.
+    final pal = context.pal;
+    // The topic's own scene, sharp here, under a wash that deepens towards the text.
     final bg = AssetRegistry.instance.resolve(AppAssets.background(unit.background));
+    final textStyle = TextStyle(color: pal.text, shadows: pal.textShadow);
     return Container(
-      padding: EdgeInsets.fromLTRB(16, pad.top + 8, 16, 18),
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         gradient: bg == null ? AppGradients.byName(unit.palette) : null,
         image:
             bg == null
                 ? null
-                : DecorationImage(
-                  image: AssetImage(bg),
-                  fit: BoxFit.cover,
-                  alignment: const Alignment(0, -.4),
-                  colorFilter: const ColorFilter.mode(Color(0x991E1230), BlendMode.srcATop),
-                ),
+                : DecorationImage(image: AssetImage(bg), fit: BoxFit.cover, alignment: const Alignment(0, -.4)),
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
-        boxShadow: const [BoxShadow(color: Color(0x88000000), blurRadius: 18, offset: Offset(0, 6))],
+        boxShadow: [BoxShadow(color: pal.shadow, blurRadius: 18, offset: const Offset(0, 6))],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              IconButton.filledTonal(
-                onPressed: () => Navigator.of(context).maybePop(),
-                icon: const Icon(Icons.arrow_back_rounded),
-              ),
-              const Spacer(),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: .3),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: IconLabel(
-                  unit.section.icon,
-                  unit.section.title,
-                  size: 20,
-                  fallback: unit.section.emoji,
-                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
-                ),
-              ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              pal.scrim.withValues(alpha: pal.isDark ? .2 : .3),
+              pal.scrim.withValues(alpha: pal.isDark ? .58 : .7),
+              pal.scrim.withValues(alpha: pal.isDark ? .86 : .9),
             ],
+            stops: const [0, .42, 1],
           ),
-          const SizedBox(height: 10),
-          Row(
+        ),
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(16, pad.top + 8, 16, 18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              UnitBadge(unit: unit, size: 76)
-                  .animate(onPlay: (c) => c.repeat(reverse: true))
-                  .moveY(begin: 0, end: -4, duration: 1400.ms, curve: Curves.easeInOut),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      unit.title,
-                      style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, shadows: kTextShadow),
-                    ),
-                    if (unit.subtitle.isNotEmpty)
-                      Text(unit.subtitle, style: const TextStyle(fontSize: 15, shadows: kTextShadow)),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: LinearProgressIndicator(
-                    value: total == 0 ? 0 : done / total,
-                    minHeight: 12,
-                    color: AppColors.gold,
-                    backgroundColor: Colors.black26,
+              Row(
+                children: [
+                  IconButton.filledTonal(
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    icon: const Icon(Icons.arrow_back_rounded),
                   ),
-                ),
+                  const Spacer(),
+                  Glass(
+                    radius: 12,
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    child: IconLabel(
+                      unit.section.icon,
+                      unit.section.title,
+                      size: 20,
+                      fallback: unit.section.emoji,
+                      style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12, color: pal.text),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 10),
-              Text('$done/$total  ·  ', style: const TextStyle(fontWeight: FontWeight.w900, shadows: kTextShadow)),
-              IconLabel(
-                'ico_star',
-                '${player.unitStars(unit)}',
-                size: 22,
-                gap: 3,
-                style: const TextStyle(fontWeight: FontWeight.w900, shadows: kTextShadow),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  UnitBadge(unit: unit, size: 76)
+                      .animate(onPlay: (c) => c.repeat(reverse: true))
+                      .moveY(begin: 0, end: -4, duration: 1400.ms, curve: Curves.easeInOut),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(unit.title, style: textStyle.copyWith(fontSize: 28, fontWeight: FontWeight.w900)),
+                        if (unit.subtitle.isNotEmpty)
+                          Text(unit.subtitle, style: textStyle.copyWith(fontSize: 15, fontWeight: FontWeight.w600)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: LinearProgressIndicator(
+                        value: total == 0 ? 0 : done / total,
+                        minHeight: 12,
+                        color: AppColors.gold,
+                        backgroundColor: pal.track,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Text('$done/$total  ·  ', style: textStyle.copyWith(fontWeight: FontWeight.w900)),
+                  IconLabel(
+                    'ico_star',
+                    '${player.unitStars(unit)}',
+                    size: 22,
+                    gap: 3,
+                    style: textStyle.copyWith(fontWeight: FontWeight.w900),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              JuicyButton(
+                label:
+                    next == null
+                        ? tr('ПОВТОРЯТЬ', 'REVIEW')
+                        : done == 0
+                        ? tr('НАЧАТЬ ТЕМУ', 'START TOPIC')
+                        : tr('ПРОДОЛЖИТЬ', 'CONTINUE'),
+                icon: next == null ? Icons.replay_rounded : Icons.play_arrow_rounded,
+                expand: true,
+                height: 56,
+                onTap: () => onPlay(),
               ),
             ],
           ),
-          const SizedBox(height: 14),
-          JuicyButton(
-            label:
-                next == null
-                    ? 'ПОВТОРЯТЬ'
-                    : done == 0
-                    ? 'НАЧАТЬ ТЕМУ'
-                    : 'ПРОДОЛЖИТЬ',
-            icon: next == null ? Icons.replay_rounded : Icons.play_arrow_rounded,
-            expand: true,
-            height: 56,
-            onTap: () => onPlay(),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -241,7 +259,7 @@ class _LessonPath extends StatelessWidget {
                   state == _NodeState.locked
                       ? () => ScaffoldMessenger.of(
                         context,
-                      ).showSnackBar(const SnackBar(content: Text('Сначала пройди предыдущий урок')))
+                      ).showSnackBar(SnackBar(content: Text(tr('Сначала пройди предыдущий урок', 'Finish the previous lesson first'))))
                       : () => onPlay(i),
             ).animate().fadeIn(delay: (30 * i).ms).scaleXY(begin: .8, end: 1, delay: (30 * i).ms);
           },
@@ -270,6 +288,7 @@ class _LessonNode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     final (medal, grad) = switch (state) {
       _NodeState.done => ('node_done', AppGradients.gold),
       _NodeState.current => ('node_current', const LinearGradient(colors: [Color(0xFFFFB36B), AppColors.pomegranate])),
@@ -306,29 +325,47 @@ class _LessonNode extends StatelessWidget {
               Container(
                 margin: const EdgeInsets.only(bottom: 6),
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                decoration: BoxDecoration(color: AppColors.cream, borderRadius: BorderRadius.circular(12)),
-                child: const Text('СТАРТ', style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.pomegranate)),
+                decoration: BoxDecoration(
+                  color: AppColors.cream,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.pomegranate.withValues(alpha: .5)),
+                ),
+                child: Text(tr('СТАРТ', 'START'), style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.pomegranate)),
               ),
             node,
             const SizedBox(height: 4),
-            if (state == _NodeState.done)
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (var s = 0; s < 3; s++)
-                    Opacity(opacity: s < stars ? 1 : .25, child: const ArtIcon('ico_star', size: 18, fallback: '⭐')),
-                ],
-              ),
-            SizedBox(
-              width: 150,
-              child: Text(
-                lesson.title,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
-                  color: state == _NodeState.locked ? Colors.white38 : AppColors.cream,
+            // Title (and stars) on a small glass plate: readable over any part of the scene.
+            Glass(
+              strong: !locked,
+              radius: 12,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 150),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (state == _NodeState.done)
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          for (var s = 0; s < 3; s++)
+                            Opacity(
+                              opacity: s < stars ? 1 : .3,
+                              child: const ArtIcon('ico_star', size: 16, fallback: '⭐'),
+                            ),
+                        ],
+                      ),
+                    Text(
+                      lesson.title,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                        color: locked ? pal.textFaint : pal.text,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -348,13 +385,14 @@ class _ReviewNode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return Transform.translate(
       offset: Offset(offset, 0),
-      child: Opacity(
-        opacity: open ? 1 : .4,
-        child: Column(
-          children: [
-            GestureDetector(
+      child: Column(
+        children: [
+          Opacity(
+            opacity: open ? 1 : .5,
+            child: GestureDetector(
               onTap: open ? onTap : null,
               child: Medallion(
                 medal: 'node_review',
@@ -363,13 +401,18 @@ class _ReviewNode extends StatelessWidget {
                 child: ArtIcon(open ? 'ico_review' : 'ico_lock', size: 52, fallback: open ? '🔁' : '🔒'),
               ),
             ),
-            const SizedBox(height: 6),
-            Text(
-              open ? 'Бесконечное повторение' : 'Повторение — после всех уроков',
-              style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 6),
+          Glass(
+            strong: true,
+            radius: 12,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+            child: Text(
+              open ? tr('Бесконечное повторение', 'Endless review') : tr('Повторение — после всех уроков', 'Review unlocks after all lessons'),
+              style: TextStyle(fontWeight: FontWeight.w800, color: open ? pal.text : pal.textMuted),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -397,11 +440,11 @@ class _Dictionary extends StatelessWidget {
                 const SizedBox(height: 16),
               ],
               if (letters.isNotEmpty) ...[
-                const _Heading('Буквы'),
+                _Heading(tr('Буквы', 'Letters')),
                 Wrap(spacing: 10, runSpacing: 10, children: [for (final l in letters) _LetterChip(letter: l)]),
                 const SizedBox(height: 18),
               ],
-              if (unit.words.isNotEmpty) _Heading(letters.isEmpty ? 'Слова' : 'Слова для чтения'),
+              if (unit.words.isNotEmpty) _Heading(letters.isEmpty ? tr('Слова', 'Words') : tr('Слова для чтения', 'Reading words')),
             ],
           ),
         ),
@@ -411,9 +454,9 @@ class _Dictionary extends StatelessWidget {
             sliver: SliverWordGrid(items: unit.words, onTap: open),
           ),
         if (unit.phrases.isNotEmpty) ...[
-          const SliverPadding(
+          SliverPadding(
             padding: EdgeInsets.fromLTRB(16, 18, 16, 0),
-            sliver: SliverToBoxAdapter(child: _Heading('Фразы')),
+            sliver: SliverToBoxAdapter(child: _Heading(tr('Фразы', 'Phrases'))),
           ),
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -421,9 +464,9 @@ class _Dictionary extends StatelessWidget {
           ),
         ],
         if (unit.sentences.isNotEmpty) ...[
-          const SliverPadding(
+          SliverPadding(
             padding: EdgeInsets.fromLTRB(16, 18, 16, 0),
-            sliver: SliverToBoxAdapter(child: _Heading('Примеры')),
+            sliver: SliverToBoxAdapter(child: _Heading(tr('Примеры', 'Examples'))),
           ),
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -460,7 +503,7 @@ class _StudyWordsCard extends ConsumerWidget {
           gradient: const LinearGradient(colors: [Color(0xFF2E7D55), Color(0xFF1F5A3E)]),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: AppColors.mint, width: 2),
-          boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 10, offset: Offset(0, 4))],
+          boxShadow: [BoxShadow(color: context.pal.shadow, blurRadius: 10, offset: const Offset(0, 4))],
         ),
         child: Row(
           children: [
@@ -475,17 +518,20 @@ class _StudyWordsCard extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Учить слова темы', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+                  Text(
+                    tr('Учить слова темы', 'Study topic words'),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Colors.white),
+                  ),
                   Text(
                     stats.due > 0
-                        ? 'К повторению: ${stats.due} · выучено ${stats.learned}/${stats.total}'
-                        : 'Карточки, тесты, сборка слов · выучено ${stats.learned}/${stats.total}',
-                    style: const TextStyle(fontSize: 13, color: AppColors.tuffLight),
+                        ? tr('К повторению: ${stats.due} · выучено ${stats.learned}/${stats.total}', 'To review: ${stats.due} · learned ${stats.learned}/${stats.total}')
+                        : tr('Карточки, тесты, сборка слов · выучено ${stats.learned}/${stats.total}', 'Cards, quizzes, spelling · learned ${stats.learned}/${stats.total}'),
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFFE3F5EA)),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, size: 30),
+            const Icon(Icons.chevron_right_rounded, size: 30, color: Colors.white),
           ],
         ),
       ),
@@ -499,10 +545,16 @@ class _Heading extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
-    child: Text(text, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppColors.gold)),
-  );
+  Widget build(BuildContext context) {
+    final pal = context.pal;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Text(
+        text,
+        style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: pal.accent, shadows: pal.textShadow),
+      ),
+    );
+  }
 }
 
 class _LetterChip extends StatelessWidget {
@@ -512,23 +564,30 @@ class _LetterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 74,
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      decoration: BoxDecoration(
-        color: AppColors.cream,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.gold, width: 2),
-      ),
-      child: Column(
-        children: [
-          Text(
-            '${letter.upper}${letter.lower}',
-            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: AppColors.plum),
-          ),
-          Text(letter.name, style: const TextStyle(fontSize: 12, color: AppColors.dusk, fontWeight: FontWeight.w700)),
-          Text(letter.sound, style: const TextStyle(fontSize: 12, color: AppColors.pomegranate)),
-        ],
+    return GestureDetector(
+      onTap: () => VoiceService.instance.speak(letter.lower),
+      child: Container(
+        width: 74,
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        decoration: BoxDecoration(
+          color: AppColors.cream,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.gold, width: 2),
+          boxShadow: [BoxShadow(color: context.pal.shadow, blurRadius: 6, offset: const Offset(0, 3))],
+        ),
+        child: Column(
+          children: [
+            Text(
+              '${letter.upper}${letter.lower}',
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: AppColors.ink),
+            ),
+            Text(letter.name, style: const TextStyle(fontSize: 12, color: AppColors.dusk, fontWeight: FontWeight.w700)),
+            Text(
+              letter.sound,
+              style: const TextStyle(fontSize: 12, color: AppColors.pomegranate, fontWeight: FontWeight.w600),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -544,15 +603,16 @@ class _WordRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final p = showMark ? ref.watch(vocabProvider.select((s) => s.cards[item.hy])) : null;
+    final pal = context.pal;
     return GestureDetector(
       onTap: onTap,
       child: Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: .06),
+          color: pal.glassStrong,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: p != null ? strengthColor(p.strength).withValues(alpha: .6) : Colors.white12),
+          border: Border.all(color: p != null ? strengthColor(p.strength).withValues(alpha: .7) : pal.outline),
         ),
         child: Row(
           children: [
@@ -561,17 +621,19 @@ class _WordRow extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(item.hy, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
+                  Text(item.hy, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: pal.text)),
                   if (item.tr.isNotEmpty)
-                    Text(
-                      item.tr,
-                      style: const TextStyle(fontSize: 13, fontStyle: FontStyle.italic, color: AppColors.tuffLight),
-                    ),
-                  Text(item.ru, style: const TextStyle(fontSize: 15, color: AppColors.apricotLight)),
+                    Text(item.tr, style: TextStyle(fontSize: 13, fontStyle: FontStyle.italic, color: pal.textMuted)),
+                  Text(item.ru, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: pal.accentWarm)),
                 ],
               ),
             ),
-            if (showMark) StrengthMeter(strength: p?.strength ?? Strength.fresh),
+            const SizedBox(width: 8),
+            SpeakButton(item.hy, size: 36),
+            if (showMark) ...[
+              const SizedBox(width: 8),
+              StrengthMeter(strength: p?.strength ?? Strength.fresh, track: pal.track),
+            ],
           ],
         ),
       ),
@@ -589,7 +651,13 @@ class _CheatSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (unit.notes.isEmpty) {
-      return const Center(child: Text('Для этой темы шпаргалки нет'));
+      return Center(
+        child: Glass(
+          strong: true,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          child: Text(tr('Для этой темы шпаргалки нет', 'No cheat sheet for this topic'), style: TextStyle(color: context.pal.text)),
+        ),
+      );
     }
     return ListView.separated(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
@@ -601,7 +669,8 @@ class _CheatSheet extends StatelessWidget {
             decoration: BoxDecoration(
               color: const Color(0xFFFFF1CF),
               borderRadius: BorderRadius.circular(18),
-              boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 10, offset: Offset(0, 4))],
+              border: Border.all(color: AppColors.goldDeep.withValues(alpha: .35)),
+              boxShadow: [BoxShadow(color: context.pal.shadow, blurRadius: 10, offset: const Offset(0, 4))],
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -609,7 +678,7 @@ class _CheatSheet extends StatelessWidget {
                 const ArtIcon('ico_bulb', size: 30, fallback: '💡'),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(unit.notes[i], style: const TextStyle(fontSize: 16, height: 1.4, color: AppColors.plum)),
+                  child: Text(unit.notes[i], style: const TextStyle(fontSize: 16, height: 1.4, color: AppColors.ink)),
                 ),
               ],
             ),

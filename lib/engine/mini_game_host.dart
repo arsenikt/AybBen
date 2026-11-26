@@ -10,12 +10,14 @@ import '../core/audio/sfx.dart';
 import '../core/theme/app_theme.dart';
 import '../core/widgets/art_icon.dart';
 import '../core/widgets/game_image.dart';
+import '../core/widgets/glass.dart';
 import '../core/widgets/juice.dart';
 import '../features/meta/player_state.dart';
 import 'difficulty.dart';
 import 'mini_game_controller.dart';
 import 'mini_game_level.dart';
 import 'mini_game_registry.dart';
+import '../core/l10n/l10n.dart';
 
 /// Wraps any mini-game with the shared chrome: background art, title, score,
 /// combo, countdown bar, intro/pause/result overlays and all the juice
@@ -31,7 +33,7 @@ class MiniGameHost extends StatefulWidget {
     required this.onNext,
     required this.onSkip,
     this.difficulty = Difficulty.standard,
-    this.skipLabel = 'Пропустить',
+    this.skipLabel,
     this.topInset = 64,
   });
 
@@ -52,7 +54,7 @@ class MiniGameHost extends StatefulWidget {
   final Difficulty difficulty;
 
   /// Label of the secondary button after a loss.
-  final String skipLabel;
+  final String? skipLabel;
 
   /// Space reserved for the feed's top bar.
   final double topInset;
@@ -161,7 +163,7 @@ class _MiniGameHostState extends State<MiniGameHost> with TickerProviderStateMix
           _bannerId++;
         });
       case FreezeEvent(:final seconds):
-        _float('❄ ${seconds.toStringAsFixed(0)}с', AppColors.ice);
+        _float(tr('❄ ${seconds.toStringAsFixed(0)}с', '❄ ${seconds.toStringAsFixed(0)}s'), AppColors.ice);
       case ToastEvent(:final text):
         _float(text, AppColors.apricotLight);
       case FinishedEvent(:final result):
@@ -292,7 +294,7 @@ class _MiniGameHostState extends State<MiniGameHost> with TickerProviderStateMix
             onNext: widget.onNext,
             onRetry: _retry,
             onSkip: widget.onSkip,
-            skipLabel: widget.skipLabel,
+            skipLabel: widget.skipLabel ?? tr('Пропустить', 'Skip'),
           ),
         if (_confettiId != null) ConfettiBurst(key: ValueKey('confetti$_confettiId')),
       ],
@@ -302,19 +304,22 @@ class _MiniGameHostState extends State<MiniGameHost> with TickerProviderStateMix
 
 // ---------------------------------------------------------------------------
 
+/// Wash over the scene: dense behind the header and the bottom controls, light over the play field.
 class _Scrim extends StatelessWidget {
   const _Scrim();
 
   @override
   Widget build(BuildContext context) {
-    return const IgnorePointer(
+    final p = context.pal;
+    final a = p.isDark ? const [.78, .4, .22, .8] : const [.82, .5, .3, .82];
+    return IgnorePointer(
       child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xAA120B22), Color(0x22120B22), Color(0x33120B22), Color(0xCC120B22)],
-            stops: [0, .3, .6, 1],
+            colors: [for (final v in a) p.scrim.withValues(alpha: v)],
+            stops: const [0, .3, .6, 1],
           ),
         ),
       ),
@@ -329,40 +334,42 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          decoration: BoxDecoration(
-            color: AppColors.pomegranate.withValues(alpha: .85),
-            borderRadius: BorderRadius.circular(20),
+    final pal = context.pal;
+    // The title card sits on glass: the scenes behind it are busy (lanterns, grapes, crowds).
+    return Glass(
+      strong: true,
+      radius: 22,
+      margin: const EdgeInsets.symmetric(horizontal: 24),
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+            decoration: BoxDecoration(color: AppColors.pomegranate, borderRadius: BorderRadius.circular(20)),
+            child: Text(
+              level.topic,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Colors.white),
+            ),
           ),
-          child: Text(
-            level.topic,
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Colors.white),
+          const SizedBox(height: 2),
+          Text(
+            level.title,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: pal.text, height: 1.15),
           ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          level.title,
-          style: const TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.w900,
-            color: AppColors.cream,
-            shadows: kTextShadow,
-            height: 1.1,
-          ),
-        ),
-        Text(
-          level.subtitle,
-          style: const TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.w700,
-            color: AppColors.gold,
-            shadows: kTextShadow,
-          ),
-        ),
-      ],
+          if (level.subtitle.isNotEmpty)
+            Text(
+              level.subtitle,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: pal.accent),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -376,6 +383,7 @@ class _Hud extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = controller;
+    final pal = context.pal;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
@@ -386,7 +394,7 @@ class _Hud extends StatelessWidget {
               children: [
                 const Icon(Icons.star_rounded, color: AppColors.gold, size: 20),
                 const SizedBox(width: 4),
-                Text('${c.score}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
+                Text('${c.score}', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: pal.text)),
               ],
             ),
           ),
@@ -397,7 +405,14 @@ class _Hud extends StatelessWidget {
             child: _Pill(
               key: ValueKey(c.multiplier),
               color: c.multiplier > 1 ? AppColors.apricot : null,
-              child: Text('x${c.multiplier}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
+              child: Text(
+                'x${c.multiplier}',
+                style: TextStyle(
+                  fontWeight: FontWeight.w900,
+                  fontSize: 16,
+                  color: c.multiplier > 1 ? AppColors.ink : pal.text,
+                ),
+              ),
             ),
           ),
           const SizedBox(width: 10),
@@ -405,8 +420,10 @@ class _Hud extends StatelessWidget {
           const SizedBox(width: 6),
           IconButton(
             onPressed: c.isPlaying ? onPause : null,
-            icon: const Icon(Icons.pause_circle_filled_rounded, size: 30),
-            color: AppColors.cream,
+            tooltip: tr('Пауза', 'Pause'),
+            icon: const Icon(Icons.pause_rounded, size: 24),
+            color: pal.text,
+            style: IconButton.styleFrom(backgroundColor: pal.glassStrong, side: BorderSide(color: pal.outline)),
             visualDensity: VisualDensity.compact,
           ),
         ],
@@ -423,12 +440,13 @@ class _Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: color ?? Colors.black.withValues(alpha: .4),
+        color: color ?? pal.glassStrong,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white24),
+        border: Border.all(color: pal.outline),
       ),
       child: child,
     );
@@ -442,19 +460,17 @@ class _TimerBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     if (controller.untimed) {
       return Container(
-        height: 22,
+        height: 24,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: .35),
+          color: pal.glassStrong,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.white24),
+          border: Border.all(color: pal.outline),
         ),
-        child: const Text(
-          '∞  без спешки',
-          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: AppColors.mint, shadows: kTextShadow),
-        ),
+        child: Text(tr('∞  без спешки', '∞  no rush'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: pal.success)),
       );
     }
     return ValueListenableBuilder<double>(
@@ -477,11 +493,11 @@ class _TimerBar extends StatelessWidget {
                 alignment: Alignment.center,
                 children: [
                   Container(
-                    height: 22,
+                    height: 24,
                     decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: .45),
+                      color: pal.glassStrong,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Colors.white24),
+                      border: Border.all(color: pal.outline),
                     ),
                     child: Align(
                       alignment: Alignment.centerLeft,
@@ -500,7 +516,12 @@ class _TimerBar extends StatelessWidget {
                   ),
                   Text(
                     frozen ? '❄ ${t.toStringAsFixed(1)}' : t.toStringAsFixed(1),
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900, shadows: kTextShadow),
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w900,
+                      color: pal.text,
+                      shadows: pal.textShadow,
+                    ),
                   ),
                 ],
               );
@@ -580,13 +601,17 @@ class _Blur extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: ClipRect(
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
-          child: ColoredBox(color: Colors.black.withValues(alpha: .45), child: SafeArea(child: Center(child: child))),
+          filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+          child: ColoredBox(
+            color: pal.scrim.withValues(alpha: pal.isDark ? .62 : .74),
+            child: SafeArea(child: Center(child: child)),
+          ),
         ),
       ),
     ).animate().fadeIn(duration: 200.ms);
@@ -603,6 +628,7 @@ class _IntroOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.pal;
     return _Blur(
       onTap: completed ? null : onStart,
       child: Padding(
@@ -628,17 +654,17 @@ class _IntroOverlay extends StatelessWidget {
               ),
             ).animate().scaleXY(begin: .6, end: 1, duration: 400.ms, curve: Curves.easeOutBack),
             const SizedBox(height: 16),
-            Text(level.topic, style: const TextStyle(color: AppColors.apricotLight, fontWeight: FontWeight.w700)),
+            Text(level.topic, style: TextStyle(color: pal.accentWarm, fontWeight: FontWeight.w800)),
             Text(
               level.title,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w900, color: AppColors.cream),
+              style: TextStyle(fontSize: 34, fontWeight: FontWeight.w900, color: pal.text),
             ),
             const SizedBox(height: 12),
             Text(
               level.howTo,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 17, color: AppColors.tuffLight, height: 1.35),
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w500, color: pal.textMuted, height: 1.35),
             ),
             const SizedBox(height: 10),
             Wrap(
@@ -647,34 +673,31 @@ class _IntroOverlay extends StatelessWidget {
               children: [
                 IconLabel(
                   controller.untimed ? 'ico_calm' : 'ico_timer',
-                  controller.untimed ? 'Без таймера' : '${controller.timeLimit.toStringAsFixed(0)} сек',
+                  controller.untimed ? tr('Без таймера', 'No timer') : tr('${controller.timeLimit.toStringAsFixed(0)} сек', '${controller.timeLimit.toStringAsFixed(0)} sec'),
                   size: 24,
-                  style: const TextStyle(color: Colors.white70, fontWeight: FontWeight.w700),
+                  style: TextStyle(color: pal.textMuted, fontWeight: FontWeight.w700),
                 ),
-                const Text('   ·   ', style: TextStyle(color: Colors.white38)),
+                Text('   ·   ', style: TextStyle(color: pal.textFaint)),
                 const CoinIcon(size: 20),
-                Text(' ${level.reward}+', style: const TextStyle(color: Colors.white70, fontWeight: FontWeight.w700)),
+                Text(' ${level.reward}+', style: TextStyle(color: pal.textMuted, fontWeight: FontWeight.w700)),
               ],
             ),
             const SizedBox(height: 8),
             _DifficultyChip(difficulty: controller.difficulty),
             const SizedBox(height: 28),
             if (completed) ...[
-              const Text(
-                '✓ Пройдено',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.mint),
-              ),
+              Text(tr('✓ Пройдено', '✓ Completed'), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: pal.success)),
               const SizedBox(height: 14),
-              JuicyButton(label: 'Сыграть ещё (тренировка)', icon: Icons.replay_rounded, onTap: onStart, fontSize: 17),
+              JuicyButton(label: tr('Сыграть ещё (тренировка)', 'Play again (practice)'), icon: Icons.replay_rounded, onTap: onStart, fontSize: 17),
               const SizedBox(height: 18),
-              const Text(
-                'Свайпни вверх ↑',
-                style: TextStyle(color: Colors.white70, fontSize: 16),
+              Text(
+                tr('Свайпни вверх ↑', 'Swipe up ↑'),
+                style: TextStyle(color: pal.textMuted, fontSize: 16, fontWeight: FontWeight.w600),
               ).animate(onPlay: (c) => c.repeat(reverse: true)).moveY(begin: 0, end: -8, duration: 600.ms),
             ] else
-              const Text(
-                'Тапни, чтобы начать',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.gold),
+              Text(
+                tr('Тапни, чтобы начать', 'Tap to start'),
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: pal.accent),
               ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(end: 1.08, duration: 700.ms),
           ],
         ),
@@ -690,15 +713,15 @@ class _DifficultyChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = difficulty.assisted ? '🤝 Облегчённо: больше времени' : 'Уровень сложности: ${difficulty.label}';
+    final text = difficulty.assisted ? tr('🤝 Облегчённо: больше времени', '🤝 Assisted: extra time') : tr('Уровень сложности: ${difficulty.label}', 'Difficulty: ${difficulty.label}');
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
       decoration: BoxDecoration(
-        color: (difficulty.assisted ? AppColors.mint : AppColors.dusk).withValues(alpha: .55),
+        color: (difficulty.assisted ? AppColors.mintDeep : AppColors.dusk).withValues(alpha: .9),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Colors.white24),
       ),
-      child: Text(text, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800)),
+      child: Text(text, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Colors.white)),
     );
   }
 }
@@ -715,9 +738,9 @@ class _PauseOverlay extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('Пауза', style: TextStyle(fontSize: 40, fontWeight: FontWeight.w900)),
+          Text(tr('Пауза', 'Paused'), style: TextStyle(fontSize: 40, fontWeight: FontWeight.w900, color: context.pal.text)),
           const SizedBox(height: 20),
-          JuicyButton(label: 'Продолжить', icon: Icons.play_arrow_rounded, onTap: onResume),
+          JuicyButton(label: tr('Продолжить', 'Resume'), icon: Icons.play_arrow_rounded, onTap: onResume),
         ],
       ),
     );
@@ -750,6 +773,7 @@ class _ResultOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final won = result.won;
+    final pal = context.pal;
     return _Blur(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -764,7 +788,7 @@ class _ResultOverlay extends StatelessWidget {
                     Icon(
                       Icons.star_rounded,
                       size: i == 1 ? 76 : 60,
-                      color: i < result.stars ? AppColors.gold : Colors.white24,
+                      color: i < result.stars ? AppColors.gold : pal.track,
                     ).animate().scaleXY(
                       begin: 0,
                       end: 1,
@@ -775,19 +799,14 @@ class _ResultOverlay extends StatelessWidget {
                 ],
               ),
             Text(
-              won ? (result.stars == 3 ? 'Идеально! Ապրե՛ս!' : 'Победа!') : (result.reason ?? 'Не вышло'),
+              won ? (result.stars == 3 ? tr('Идеально! Ապրե՛ս!', 'Perfect! Ապրե՛ս!') : tr('Победа!', 'You win!')) : (result.reason ?? tr('Не вышло', 'Not this time')),
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 32,
-                fontWeight: FontWeight.w900,
-                color: won ? AppColors.gold : AppColors.apricotLight,
-                shadows: kTextShadow,
-              ),
+              style: TextStyle(fontSize: 32, fontWeight: FontWeight.w900, color: won ? pal.accent : pal.accentWarm),
             ).animate().fadeIn().scaleXY(begin: .8, end: 1),
             const SizedBox(height: 10),
             Text(
-              'Очки: ${result.score}   ·   Лучшее комбо: x${result.bestCombo}',
-              style: const TextStyle(color: AppColors.tuffLight, fontWeight: FontWeight.w700),
+              tr('Очки: ${result.score}   ·   Лучшее комбо: x${result.bestCombo}', 'Score: ${result.score}   ·   Best combo: x${result.bestCombo}'),
+              style: TextStyle(color: pal.textMuted, fontWeight: FontWeight.w700),
             ),
             if (won && reward.coins > 0) ...[
               const SizedBox(height: 14),
@@ -798,7 +817,7 @@ class _ResultOverlay extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text(
                     '+${reward.coins}',
-                    style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: AppColors.gold),
+                    style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: pal.accent),
                   ),
                 ],
               ).animate().fadeIn(delay: 500.ms).moveY(begin: 20, end: 0).then().shake(hz: 4, duration: 400.ms),
@@ -807,14 +826,18 @@ class _ResultOverlay extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
-                  '+${reward.xp} XP${reward.coins == 0 ? '  ·  тренировка' : ''}',
-                  style: const TextStyle(color: AppColors.ice, fontWeight: FontWeight.w900, fontSize: 18),
+                  tr('+${reward.xp} XP${reward.coins == 0 ? '  ·  тренировка' : ''}', '+${reward.xp} XP${reward.coins == 0 ? '  ·  practice' : ''}'),
+                  style: TextStyle(
+                    color: pal.isDark ? AppColors.ice : const Color(0xFF2A70A8),
+                    fontWeight: FontWeight.w900,
+                    fontSize: 18,
+                  ),
                 ),
               ).animate().fadeIn(delay: 650.ms),
             if (won && replay && reward.xp == 0)
-              const Padding(
-                padding: EdgeInsets.only(top: 8),
-                child: Text('Тренировка — без награды', style: TextStyle(color: Colors.white60)),
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(tr('Тренировка — без награды', 'Practice run, no reward'), style: TextStyle(color: pal.textMuted)),
               ),
             if (reward.newMeme != null) ...[
               const SizedBox(height: 16),
@@ -822,12 +845,12 @@ class _ResultOverlay extends StatelessWidget {
             ],
             if (reward.dailyCompleted) ...[
               const SizedBox(height: 10),
-              const IconLabel(
+              IconLabel(
                 'ico_gift',
-                'Daily Challenge выполнен! Забери сундук в меню',
+                tr('Daily Challenge выполнен! Забери сундук в меню', 'Daily Challenge done! Grab your chest in the menu'),
                 size: 26,
                 maxLines: 2,
-                style: TextStyle(color: AppColors.mint, fontWeight: FontWeight.w800),
+                style: TextStyle(color: pal.success, fontWeight: FontWeight.w800),
               ),
             ],
             if (won && level.funFact != null) ...[
@@ -835,27 +858,29 @@ class _ResultOverlay extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: AppColors.cream.withValues(alpha: .12),
+                  color: pal.glassStrong,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.gold.withValues(alpha: .4)),
+                  border: Border.all(color: AppColors.goldDeep.withValues(alpha: .5)),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const ArtIcon('ico_bulb', size: 30, fallback: '💡'),
                     const SizedBox(width: 8),
-                    Expanded(child: Text(level.funFact!, style: const TextStyle(fontSize: 15, height: 1.35))),
+                    Expanded(
+                      child: Text(level.funFact!, style: TextStyle(fontSize: 15, height: 1.35, color: pal.text)),
+                    ),
                   ],
                 ),
               ).animate().fadeIn(delay: 700.ms),
             ],
             if (!won)
-              const Padding(
-                padding: EdgeInsets.only(top: 12),
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
                 child: Text(
-                  '🤝 Следующая попытка будет спокойнее — больше времени',
+                  tr('🤝 Следующая попытка будет спокойнее — больше времени', '🤝 The next try will be calmer, with more time'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: AppColors.mint, fontWeight: FontWeight.w700),
+                  style: TextStyle(color: pal.success, fontWeight: FontWeight.w700),
                 ),
               ),
             const SizedBox(height: 26),
@@ -865,7 +890,7 @@ class _ResultOverlay extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  JuicyButton(label: 'Ещё раз', icon: Icons.replay_rounded, onTap: onRetry),
+                  JuicyButton(label: tr('Ещё раз', 'Try again'), icon: Icons.replay_rounded, onTap: onRetry),
                   const SizedBox(width: 12),
                   JuicyButton(
                     label: skipLabel,
@@ -907,8 +932,8 @@ class _NewMemeChip extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Новый мемасик!',
+              Text(
+                tr('Новый мемасик!', 'New meme!'),
                 style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Colors.white),
               ),
               Text(text, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.plum)),
@@ -932,7 +957,7 @@ class _NextButton extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         JuicyButton(
-          label: 'Дальше',
+          label: tr('Дальше', 'Next'),
           icon: Icons.keyboard_double_arrow_up_rounded,
           onTap: onTap,
           gradient: AppGradients.mint,
@@ -949,7 +974,7 @@ class _NextButton extends StatelessWidget {
                   value: autoNext.value,
                   strokeWidth: 4,
                   color: AppColors.mint,
-                  backgroundColor: Colors.white24,
+                  backgroundColor: context.pal.track,
                 ),
           ),
         ),

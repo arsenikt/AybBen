@@ -273,7 +273,7 @@ void main() {
           expect(s.queue.length, deck.items.length, reason: deck.id);
           for (final e in s.queue) {
             switch (e.kind) {
-              case ExerciseKind.choice || ExerciseKind.reverse || ExerciseKind.picture:
+              case ExerciseKind.choice || ExerciseKind.reverse || ExerciseKind.picture || ExerciseKind.listen:
                 expect(e.options.length, 4, reason: '${deck.id} ${e.item.hy}');
                 expect(e.options.where((o) => o.hy == e.item.hy).length, 1);
                 expect(e.options.map((o) => o.ru).toSet().length, 4, reason: '${deck.id} ${e.item.hy}');
@@ -355,8 +355,8 @@ void main() {
             final cards = find.byWidgetPredicate((w) => w.runtimeType.toString() == '_PictureOption');
             await tester.tap(cards.at(i));
             await tester.pump(const Duration(milliseconds: 800));
-          case ExerciseKind.build:
-            fail('no build tasks for new words');
+          case ExerciseKind.build || ExerciseKind.listen:
+            fail('no build or listening tasks for new words');
         }
         // Let the page switcher finish its cross-fade and drop the old page.
         for (var i = 0; i < 3; i++) {
