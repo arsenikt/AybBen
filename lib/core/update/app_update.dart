@@ -8,8 +8,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/l10n.dart';
 
-const kGitHubOwner = 'arsenikt';
-const kGitHubRepo = 'AybBen';
+// Выпуски берутся из публичного репозитория сайта: исходники закрыты, их релизы без входа не видны.
+const kGitHubOwner = 'doepicai';
+const kGitHubRepo = 'aybben-site';
 const kFallbackAppVersion = String.fromEnvironment('APP_VERSION', defaultValue: '1.0.0');
 
 /// Semantic version (`major.minor.patch` with optional `+build` and `-prerelease`).

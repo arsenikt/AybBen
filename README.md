@@ -39,9 +39,17 @@ flutter run
 | Windows 10/11 | `.\build_windows.ps1` | `dist\AybBen-windows-x64.zip` |
 | iOS 13+ | GitHub Actions «iOS» (`.github/workflows/ios.yml`) | неподписанный IPA для AltStore / Sideloadly |
 
+## Выпуск новой версии
+
+```powershell
+.\tools\release.ps1 -Version 1.0.1 -Notes "Что нового"
+```
+
+Одна команда поднимает версию, гоняет тесты, собирает Android и Windows, ставит тег (по нему GitHub Actions собирает IPA), создаёт выпуск здесь и в публичном `doepicai/aybben-site`, обновляет сайт. Кнопки «Скачать» на сайте и обновление внутри приложения берут последний выпуск из `doepicai/aybben-site`, поэтому выпуск, созданный вручную только в этом закрытом репозитории, игроки не увидят. Нужны чистый `main` и вход `gh` под `arsenikt` (активный) и `doepicai`. Если скрипт прервался, запустите его с той же версией ещё раз.
+
 ## Сайт aybben.doepic.ai
 
-Статический сайт в `site/`. Картинки Gemini принимает `py tools/site/receiver.py` (порт 8793) в `art_src/site/`, снимки экранов делает `tools/shots/shots_main.dart`, всё вместе собирает `py tools/site/build_assets.py`. Публикация сайта, субдоменов `armenian` / `am` / `arm` и выпусков — `tools/site/publish.ps1`. В DNS каждому из четырёх имён нужна запись CNAME на `doepicai.github.io`.
+Статический сайт в `site/`. Картинки Gemini принимает `py tools/site/receiver.py` (порт 8793) в `art_src/site/`, снимки экранов делает `tools/shots/shots_main.dart`, всё вместе собирает `py tools/site/build_assets.py`. Публикация сайта и субдоменов `armenian` / `am` / `arm` — `tools/site/publish.ps1`. В DNS каждому из четырёх имён нужна запись CNAME на `doepicai.github.io`.
 
 ## Курс: «Путь изучения»
 

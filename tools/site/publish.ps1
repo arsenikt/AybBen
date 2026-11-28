@@ -1,15 +1,13 @@
-﻿# Публикация AybBen: сайт, три субдомена-перенаправления и файлы выпуска.
+﻿# Публикация AybBen: сайт и три субдомена-перенаправления. Выпуски версий: tools\release.ps1.
 #
 #   powershell -ExecutionPolicy Bypass -File tools\site\publish.ps1 -Site
 #   powershell -ExecutionPolicy Bypass -File tools\site\publish.ps1 -Redirects
-#   powershell -ExecutionPolicy Bypass -File tools\site\publish.ps1 -Release v1.0.0
 #
-# Всё создаётся ПУБЛИЧНЫМ в организации doepicai (нужен вход gh под этим аккаунтом).
-# Исходники игры не выкладываются: только папка site\ и готовые сборки из dist\.
+# Всё создаётся ПУБЛИЧНЫМ в аккаунте doepicai (нужен вход gh под ним, активным быть не обязан).
+# Исходники игры не выкладываются: только папка site\.
 param(
     [switch]$Site,
-    [switch]$Redirects,
-    [string]$Release
+    [switch]$Redirects
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path (Split-Path $PSScriptRoot)
@@ -18,6 +16,14 @@ $main = "$owner/aybben-site"
 $target = 'aybben.doepic.ai'
 
 function Assert-Ok($what) { if ($LASTEXITCODE -ne 0) { throw "Не вышло: $what" } }
+
+# Репозиторий сайта принадлежит doepicai: берём его вход только на время скрипта, активный вход gh не меняется.
+$previousToken = $env:GH_TOKEN
+$ownerToken = gh auth token --user $owner
+Assert-Ok "получить вход gh для $owner (gh auth login)"
+$auth = '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential'
+try {
+$env:GH_TOKEN = $ownerToken
 
 # «Нет такого» — обычный ответ: в Windows PowerShell 5.1 перенаправленный stderr при Stop роняет скрипт,
 # поэтому проверку выполняет cmd.
@@ -37,7 +43,7 @@ function Publish-Pages($repo, $domain, $folder, $about) {
     git -C $work diff --cached --quiet
     if ($LASTEXITCODE -ne 0) {
         git -C $work commit --quiet -m "Publish $domain"; Assert-Ok 'git commit'
-        git -C $work push --quiet origin HEAD:main; Assert-Ok 'git push'
+        git @auth -C $work push --quiet origin HEAD:main; Assert-Ok 'git push'
     }
     if (-not (Test-Gh "api repos/$repo/pages")) {
         gh api -X POST "repos/$repo/pages" -f 'source[branch]=main' -f 'source[path]=/' | Out-Null; Assert-Ok 'включить Pages'
@@ -70,15 +76,4 @@ if ($Redirects) {
         Remove-Item $folder -Recurse -Force
     }
 }
-
-if ($Release) {
-    $dist = Join-Path $root 'dist'
-    $apk = Join-Path $root 'build\app\outputs\flutter-apk\app-release.apk'
-    if (Test-Path $apk) { Copy-Item $apk (Join-Path $dist 'AybBen-android.apk') -Force }
-    $files = @('AybBen-android.apk', 'AybBen-windows-x64.zip', 'AybBen-ios-unsigned.ipa') |
-        ForEach-Object { Join-Path $dist $_ } | Where-Object { Test-Path $_ }
-    if (-not $files) { throw 'В dist\ нет ни одной сборки' }
-    gh release create $Release @files --repo $main --title "AybBen $($Release.TrimStart('v'))" --notes 'Learn Armenian through mini-games. English and Russian.'
-    Assert-Ok 'создать выпуск'
-    Write-Host "Выпуск $Release опубликован: $($files.Count) файл(ов)" -ForegroundColor Green
-}
+} finally { $env:GH_TOKEN = $previousToken }
