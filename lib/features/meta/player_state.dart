@@ -45,6 +45,7 @@ class PlayerState {
     this.autoSpeak = true,
     this.themeMode = ThemeMode.system,
     this.language = LanguagePref.system,
+    this.skippedUpdateVersion = '',
   });
 
   final int coins;
@@ -95,6 +96,9 @@ class PlayerState {
 
   /// Interface and translation language, or follow the device.
   final LanguagePref language;
+
+  /// GitHub release tag the player chose to skip.
+  final String skippedUpdateVersion;
 
   int get completedLessons => lessonStars.length;
   int get totalStars => lessonStars.values.fold(0, (a, b) => a + b);
@@ -156,6 +160,7 @@ class PlayerState {
     bool? autoSpeak,
     ThemeMode? themeMode,
     LanguagePref? language,
+    String? skippedUpdateVersion,
   }) => PlayerState(
     coins: coins ?? this.coins,
     wins: wins ?? this.wins,
@@ -181,6 +186,7 @@ class PlayerState {
     autoSpeak: autoSpeak ?? this.autoSpeak,
     themeMode: themeMode ?? this.themeMode,
     language: language ?? this.language,
+    skippedUpdateVersion: skippedUpdateVersion ?? this.skippedUpdateVersion,
   );
 
   Map<String, dynamic> toMap() => {
@@ -208,6 +214,7 @@ class PlayerState {
     'autoSpeak': autoSpeak,
     'themeMode': themeMode.name,
     'language': language.name,
+    'skippedUpdateVersion': skippedUpdateVersion,
   };
 
   static Map<String, int> _intMap(Object? m) =>
@@ -240,6 +247,7 @@ class PlayerState {
       autoSpeak: m['autoSpeak'] as bool? ?? true,
       themeMode: ThemeMode.values.asNameMap()[m['themeMode']] ?? ThemeMode.system,
       language: LanguagePref.values.asNameMap()[m['language']] ?? LanguagePref.system,
+      skippedUpdateVersion: m['skippedUpdateVersion'] as String? ?? '',
     );
   }
 }
@@ -414,6 +422,8 @@ class PlayerNotifier extends Notifier<PlayerState> {
 
   void setLanguage(LanguagePref l) => _save(state.copyWith(language: l));
 
+  void setSkippedUpdateVersion(String tag) => _save(state.copyWith(skippedUpdateVersion: tag));
+
   void resetProgress() {
     final s = PlayerState(
       sound: state.sound,
@@ -423,6 +433,7 @@ class PlayerNotifier extends Notifier<PlayerState> {
       autoSpeak: state.autoSpeak,
       themeMode: state.themeMode,
       language: state.language,
+      skippedUpdateVersion: state.skippedUpdateVersion,
     );
     _save(_rollDaily(s));
   }

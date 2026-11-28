@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/assets/app_assets.dart';
 import '../../core/assets/asset_registry.dart';
 import '../../core/audio/voice.dart';
+import '../../core/update/app_update.dart';
+import '../../core/update/update_dialog.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/art_icon.dart';
 import '../../core/widgets/game_image.dart';
@@ -26,11 +28,41 @@ import '../vocab/vocab_hub_screen.dart';
 import '../vocab/vocab_state.dart';
 import '../../core/l10n/l10n.dart';
 
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  Timer? _updateTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _updateTimer = Timer(const Duration(seconds: 2), _checkForUpdates);
+  }
+
+  @override
+  void dispose() {
+    _updateTimer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _checkForUpdates() async {
+    final notifier = ref.read(updateProvider.notifier);
+    await notifier.initVersion();
+    final skipped = ref.read(playerProvider).skippedUpdateVersion;
+    final release = await notifier.checkAutomatically(skippedVersion: skipped);
+    if (!mounted || release == null) return;
+    final current = ref.read(updateProvider).currentVersion;
+    if (current == null) return;
+    await showUpdateDialog(context, release: release, currentVersion: current);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final player = ref.watch(playerProvider);
     final course = ref.watch(courseProvider).valueOrNull;
     final unit = course == null ? null : player.currentUnitIn(course);
@@ -275,6 +307,7 @@ class HomeScreen extends ConsumerWidget {
                       title: Text(tr('Спокойный режим', 'Calm mode')),
                       subtitle: Text(tr('Без таймеров — учись в своём темпе', 'No timers, learn at your own pace')),
                     ),
+                    _SettingsUpdateTile(parentContext: context),
                     ListTile(
                       leading: Icon(Icons.restart_alt_rounded, color: pal.danger),
                       title: Text(tr('Сбросить прогресс', 'Reset progress')),
@@ -640,6 +673,78 @@ class _VocabButton extends ConsumerWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+class _SettingsUpdateTile extends ConsumerWidget {
+  const _SettingsUpdateTile({required this.parentContext});
+
+  final BuildContext parentContext;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final pal = context.pal;
+    final st = ref.watch(updateProvider);
+    final available = st.availableRelease;
+    final ver = st.currentVersion?.display ?? kFallbackAppVersion;
+
+    if (st.currentVersion == null) {
+      Future.microtask(() => ref.read(updateProvider.notifier).initVersion());
+    }
+
+    return ListTile(
+      leading: Icon(
+        available != null ? Icons.system_update_rounded : Icons.update_rounded,
+        color: available != null ? AppColors.apricot : pal.accent,
+      ),
+      title: Text(
+        available != null
+            ? tr('Доступно обновление ${available.tagName}', 'Update ${available.tagName} available')
+            : tr('Проверить обновления', 'Check for updates'),
+      ),
+      subtitle: Text(
+        tr('Текущая версия: $ver', 'Current version: $ver'),
+      ),
+      trailing:
+          st.isChecking
+              ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.5))
+              : (available != null
+                  ? Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: AppColors.apricot,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Text(
+                        'NEW',
+                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: Colors.white),
+                      ),
+                    )
+                  : null),
+      onTap:
+          st.isChecking
+              ? null
+              : () async {
+                final res = await ref.read(updateProvider.notifier).checkNow();
+                if (!context.mounted) return;
+                if (res.status == UpdateStatus.updateAvailable && res.release != null) {
+                  Navigator.of(context).pop();
+                  if (parentContext.mounted) {
+                    await showUpdateDialog(
+                      parentContext,
+                      release: res.release!,
+                      currentVersion: res.currentVersion,
+                    );
+                  }
+                } else {
+                  final msg =
+                      res.status == UpdateStatus.upToDate
+                          ? tr('У вас последняя версия ($ver)', 'You have the latest version ($ver)')
+                          : (res.errorMessage ?? tr('Ошибка проверки обновлений', 'Update check failed'));
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+                }
+              },
     );
   }
 }

@@ -1,7 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
-flutter build windows --release
+$pubspecVersion = (Select-String -Path 'pubspec.yaml' -Pattern '^version:\s*([^\s+]+)').Matches[0].Groups[1].Value
+flutter build windows --release --dart-define=APP_VERSION=$pubspecVersion
 if ($LASTEXITCODE -ne 0) { Write-Error 'Сборка не удалась'; exit $LASTEXITCODE }
 
 $release = Join-Path $PSScriptRoot 'build\windows\x64\runner\Release'
