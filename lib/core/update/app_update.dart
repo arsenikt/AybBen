@@ -11,7 +11,7 @@ import '../l10n/l10n.dart';
 // Выпуски берутся из публичного репозитория сайта: на него же смотрят кнопки сайта.
 const kGitHubOwner = 'doepicai';
 const kGitHubRepo = 'aybben-site';
-const kFallbackAppVersion = String.fromEnvironment('APP_VERSION', defaultValue: '1.0.3');
+const kFallbackAppVersion = String.fromEnvironment('APP_VERSION', defaultValue: '1.1.0');
 
 /// Semantic version (`major.minor.patch` with optional `+build` and `-prerelease`).
 class AppVersion implements Comparable<AppVersion> {
