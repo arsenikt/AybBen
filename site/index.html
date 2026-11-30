@@ -111,12 +111,33 @@ h2{font-size:clamp(25px,3.4vw,38px);font-weight:900;line-height:1.2;margin:6px 0
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:800;padding:15px 0}
 details p{color:var(--mute);padding-bottom:16px}
+.oss-pill{display:inline-flex;align-items:center;gap:6px;color:var(--mute);opacity:.78;font-size:12px;font-weight:500;transition:opacity .15s,color .15s}
+.oss-pill:hover{opacity:1;color:var(--text)}
+.oss-pill em{font-style:normal;color:var(--mute);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,203,82,.4)}
+.oss-pill:hover em{color:var(--gold);text-decoration-color:var(--gold)}
+.wallets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.wallet{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px;transition:border-color .15s}
+.wallet:hover{border-color:rgba(255,203,82,.5)}
+.w-head{display:flex;align-items:center;gap:11px}
+.coin-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,rgba(255,203,82,.18),rgba(224,154,43,.08));border:1px solid rgba(255,203,82,.32);color:var(--gold)}
+.coin-ic.sol{color:#8fb8ff;background:linear-gradient(135deg,rgba(91,146,214,.22),rgba(51,27,60,.2));border-color:rgba(143,184,255,.35)}
+.coin-ic.trx{color:#ff7a96;background:linear-gradient(135deg,rgba(217,53,92,.22),rgba(255,154,85,.08));border-color:rgba(217,53,92,.38)}
+.coin-ic svg{width:21px;height:21px;display:block}
+.w-head b{display:block;color:var(--gold);font-size:15px;line-height:1.25}
+.w-addr{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:12px;background:rgba(28,15,36,.72);border:1px solid var(--line)}
+.w-addr code{flex:1;min-width:0;font:12.5px/1.45 Consolas,monospace;color:var(--text);overflow-wrap:anywhere}
+.copy-wrap{position:relative;flex:none}
+.copy-btn{min-inline-size:28px;min-block-size:28px;display:grid;place-items:center;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:rgba(255,244,230,.06);color:var(--mute);font:700 12px/1 inherit;transition:border-color .15s,color .15s}
+.copy-btn:hover{border-color:var(--gold);color:var(--text)}
+.copy-btn[data-copied]{border-color:var(--mint);color:var(--mint)}
+.tip{position:absolute;inset-block-end:calc(100% + 6px);inset-inline-end:0;padding:3px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--gold);color:var(--gold);font-size:11.5px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.copy-btn[data-copied]+.tip,.copy-btn[data-failed]+.tip{opacity:1}
 footer{border-top:1px solid var(--line);padding:30px 0 44px;text-align:center;color:var(--mute);font-size:14px}
 footer a{display:inline-block;margin:0 9px}
 @media (max-width:900px){
  .menu{display:none}.soc{margin-left:auto}
  .stats,.feats,.words,.secs{grid-template-columns:repeat(2,1fr)}
- .split,.dl,.steps{grid-template-columns:1fr}
+ .split,.dl,.steps,.wallets{grid-template-columns:1fr}
  .letters{grid-template-columns:repeat(6,1fr)}
 }
 @media (max-width:520px){nav .wrap{gap:10px}.soc{gap:0;padding-right:6px}.soc a{width:32px}.secs{grid-template-columns:1fr}.feat{padding:14px}.feat img{height:120px}header .bg{background-position:30% center}}
@@ -136,6 +157,7 @@ footer a{display:inline-block;margin:0 9px}
 </div></nav>
 
 <header id="top"><div class="bg"></div><div class="wrap hero">
+  <a class="oss-pill" href="#donate"><span data-t="oss_top"></span> · <em data-t="oss_go"></em></a>
   <img class="logo" src="img/logo.webp" alt="AybBen" width="720" height="313">
   <h1 data-h="h1"></h1>
   <p class="lead" data-t="lead"></p>
@@ -184,6 +206,24 @@ footer a{display:inline-block;margin:0 9px}
   <p class="kicker" data-t="k_faq"></p><h2 data-t="faq_h"></h2>
   <div id="qa"></div>
 </div></section>
+
+<section class="band" id="donate"><div class="wrap">
+  <p class="kicker" data-t="k_don"></p><h2 data-t="don_h"></h2><p class="sub" data-t="don_p"></p>
+  <div class="wallets">
+    <div class="wallet">
+      <div class="w-head"><span class="coin-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L5.5 12.2 12 16l6.5-3.8L12 2z"/><path opacity=".65" d="M12 17.3L5.5 13.5 12 22l6.5-8.5-6.5 3.8z"/></svg></span><b>EVM (ETH · BSC · Base · Polygon)</b></div>
+      <div class="w-addr"><code id="w-evm">0x0aA2d41976f087763a354d598D32c21E1983CbFD</code><span class="copy-wrap"><button type="button" class="copy-btn" command="--copy" commandfor="w-evm" aria-label="Copy EVM address" data-t="copy"></button><span class="tip" role="status"></span></span></div>
+    </div>
+    <div class="wallet">
+      <div class="w-head"><span class="coin-ic sol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 7.2L6.8 4.8h12.7l-2.3 2.4H4.5zm0 6l2.3-2.4h12.7l-2.3 2.4H4.5zm15 3.6l-2.3 2.4H4.5l2.3-2.4h12.7z"/></svg></span><b>Solana</b></div>
+      <div class="w-addr"><code id="w-sol">E1M7Ztc1MGnc587mmhk2dqBn2rWc4dXyx8huQ2HHpQjt</code><span class="copy-wrap"><button type="button" class="copy-btn" command="--copy" commandfor="w-sol" aria-label="Copy Solana address" data-t="copy"></button><span class="tip" role="status"></span></span></div>
+    </div>
+    <div class="wallet">
+      <div class="w-head"><span class="coin-ic trx" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 4.5l16.8 3.2-7.8 12.8L3.5 4.5z"/><path d="M3.5 4.5l8.7 6.2 8.1-3M12.2 10.7l.3 9.8"/></svg></span><b>TRON (USDT TRC-20)</b></div>
+      <div class="w-addr"><code id="w-trx">TXTrfbxAuy63ngzfWNiqubb2y2DHVqWbg9</code><span class="copy-wrap"><button type="button" class="copy-btn" command="--copy" commandfor="w-trx" aria-label="Copy TRON address" data-t="copy"></button><span class="tip" role="status"></span></span></div>
+    </div>
+  </div>
+</div></section>
 </main>
 
 <footer><div class="wrap">AybBen · <span data-t="foot"></span><br><span style="display:inline-block;margin-top:8px"><a href="https://doepic.ai">doepic.ai</a><a href="https://www.instagram.com/doepic.ai" target="_blank" rel="me noopener">Instagram</a><a href="https://github.com/doepicai" target="_blank" rel="me noopener">GitHub</a><a href="https://github.com/arsenikt" target="_blank" rel="me noopener">GitHub · arsenikt</a><a href="https://www.linkedin.com/in/arsenik/" target="_blank" rel="me noopener">LinkedIn</a><a href="#download" data-t="n_dl"></a><a href="#top" data-t="up"></a></span></div></footer>
@@ -219,6 +259,7 @@ ru:{n_try:"Попробовать",n_screens:"Экраны",n_course:"Курс",
   ios:[["Поставьте AltStore или Sideloadly","Эти программы устанавливают приложения с вашим Apple ID."],["Установите IPA","Скачайте файл и откройте его в выбранной программе."],["Доверьте разработчику","Настройки → Основные → VPN и управление устройством. С бесплатным Apple ID подпись обновляют раз в 7 дней."]]},
  k_faq:"Вопросы",faq_h:"Коротко о главном",
  faq:[["Это бесплатно?","Да. В игре нет рекламы, покупок и регистрации."],["Какой армянский здесь учат?","Восточный армянский, на котором говорят в Армении, вместе с разговорными формами Еревана."],["Можно учить на английском?","Да. Язык выбирается по языку системы, а в настройках его можно поменять на русский или английский."],["Нужен ли интернет?","Нет. Картинки, озвучка и курс уже внутри приложения."],["Почему на iPhone нужна отдельная программа?","AybBen пока не опубликован в App Store, поэтому ставится через AltStore или Sideloadly."]],
+ oss_top:"Бесплатно · Open-source",oss_go:"Поддержать →",k_don:"Поддержка",don_h:"Поддержать проект",don_p:"AybBen бесплатный, с открытым кодом и без рекламы. Если игра помогла с армянским, можно поддержать автора.",copy:"Копировать",copied:"Готово",copy_err:"Ошибка",
  foot:"армянский в мини-играх",up:"Наверх ↑"},
 en:{n_try:"Try it",n_screens:"Screens",n_course:"Course",n_dl:"Download",n_faq:"FAQ",
  h1:"Armenian you will actually <em>want</em> to learn",
@@ -240,6 +281,7 @@ en:{n_try:"Try it",n_screens:"Screens",n_course:"Course",n_dl:"Download",n_faq:"
   ios:[["Get AltStore or Sideloadly","These tools install apps using your own Apple ID."],["Install the IPA","Download the file and open it in the tool you chose."],["Trust the developer","Settings → General → VPN & Device Management. With a free Apple ID, refresh the signature every 7 days."]]},
  k_faq:"FAQ",faq_h:"Good to know",
  faq:[["Is it free?","Yes. There are no ads, purchases or sign-ups."],["Which Armenian is this?","Eastern Armenian, spoken in Armenia, including the everyday forms you hear in Yerevan."],["Can I learn in English?","Yes. The app follows your system language, and you can switch between English and Russian in the settings."],["Do I need the internet?","No. The art, audio and course are all inside the app."],["Why does the iPhone need an extra tool?","AybBen is not on the App Store yet, so it is installed with AltStore or Sideloadly."]],
+ oss_top:"Free · Open-source",oss_go:"Donate →",k_don:"Support",don_h:"Support the project",don_p:"AybBen is free, open-source, and ad-free. If it helped you learn Armenian, you can support the author.",copy:"Copy",copied:"Copied",copy_err:"Failed",
  foot:"learn Armenian through mini-games",up:"Back to top ↑"}};
 
 /* Как в игре: русский для русскоязычных систем, английский для остальных. */
@@ -302,6 +344,34 @@ document.addEventListener("click",e=>{
   const os=e.target.closest("[data-os]");
   if(os){tab=os.dataset.os;renderSteps();$(`[data-os="${tab}"]`).focus()}
 });
+const copyTimers=new WeakMap();let lastCopyMsg="";
+function reportCopy(btn,ok){
+  const tip=btn.nextElementSibling;
+  clearTimeout(copyTimers.get(btn));
+  btn.removeAttribute("data-copied");btn.removeAttribute("data-failed");
+  let msg=I[L][ok?"copied":"copy_err"];
+  if(msg===lastCopyMsg) msg+="\u00A0";
+  lastCopyMsg=msg;
+  tip.textContent="";void btn.offsetWidth;
+  btn.setAttribute(ok?"data-copied":"data-failed","");
+  requestAnimationFrame(()=>tip.textContent=msg);
+  copyTimers.set(btn,setTimeout(()=>{btn.removeAttribute("data-copied");btn.removeAttribute("data-failed");tip.textContent=""},1800));
+}
+async function copyEl(btn,target){
+  const text=target.innerText.trim();if(!text)return;
+  try{await navigator.clipboard.writeText(text);reportCopy(btn,true)}
+  catch{reportCopy(btn,false)}
+}
+document.addEventListener("command",e=>{if(e.command==="--copy")copyEl(e.source,e.target)},true);
+if(!("CommandEvent" in window)){
+  document.addEventListener("click",e=>{
+    if(e.defaultPrevented)return;
+    const btn=e.target.closest('button[command="--copy"]');
+    if(!btn)return;
+    const target=document.getElementById(btn.getAttribute("commandfor"));
+    if(target)copyEl(btn,target);
+  });
+}
 $("#lang").onclick=()=>{L=L==="ru"?"en":"ru";store.set(L);render()};
 render();
 fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r=>r.ok?r.json():null).then(r=>{if(r&&r.assets){release=r;renderDownload()}}).catch(()=>{});
