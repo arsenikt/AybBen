@@ -5,7 +5,9 @@
 # Повторный запуск с той же версией продолжает прерванный выпуск.
 param(
     [Parameter(Mandatory)][ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version,
-    [Parameter(Mandatory)][string]$Notes
+    [Parameter(Mandatory)][string]$Notes,
+    # Только для переходной 1.0.3: старая подпись, чтобы встать поверх 1.0.2.
+    [switch]$LegacySignature
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
@@ -22,6 +24,11 @@ function Read-Text($path) { [IO.File]::ReadAllText((Join-Path $root $path)) }
 # Проверки до любых изменений.
 if ((git branch --show-current) -ne 'main') { throw 'Выпуск делается из ветки main' }
 if (git status --porcelain --untracked-files=no) { throw 'Сначала закоммитьте изменения' }
+$manager = if ($env:AYBBEN_MANAGER) { $env:AYBBEN_MANAGER } else { Join-Path (Split-Path $root) 'AybBenManager' }
+if ($LegacySignature -and $Version -ne '1.0.3') { throw 'Старая подпись разрешена только для 1.0.3' }
+if (-not $LegacySignature -and (-not (Test-Path (Join-Path $manager 'keys\key.properties')) -or -not (Test-Path 'android\signing-cert.sha256'))) {
+    throw 'Нет ключа подписи: запустите tools\signing\create_key.ps1 (или восстановите его из копии)'
+}
 $publicToken = gh auth token --user doepicai
 Assert-Ok 'получить вход gh для doepicai (gh auth login)'
 
@@ -49,7 +56,9 @@ try {
 
     # 2. Тесты и локальные сборки. Android подписывается ключом этой машины, поэтому собирается здесь.
     flutter test; Assert-Ok 'тесты'
-    & (Join-Path $root 'build_apk.ps1')
+    if ($LegacySignature) { $env:AYBBEN_LEGACY_SIGNING = '1' }
+    try { & (Join-Path $root 'build_apk.ps1') }
+    finally { Remove-Item Env:\AYBBEN_LEGACY_SIGNING -ErrorAction SilentlyContinue }
     & (Join-Path $root 'build_windows.ps1')
     $dist = Join-Path $root 'dist'
     New-Item -ItemType Directory -Force $dist | Out-Null
@@ -57,6 +66,7 @@ try {
     $zip = Join-Path $dist 'AybBen-windows-x64.zip'
     $ipa = Join-Path $dist 'AybBen-ios-unsigned.ipa'
     Copy-Item (Join-Path $root 'build\app\outputs\flutter-apk\app-release.apk') $apk -Force
+    & (Join-Path $PSScriptRoot 'signing\check_apk.ps1') -Apk $apk -Legacy:$LegacySignature
 } catch {
     git checkout --quiet -- pubspec.yaml lib/core/update/app_update.dart
     throw

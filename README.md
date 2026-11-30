@@ -35,9 +35,28 @@ flutter run
 
 | Платформа | Команда | Результат |
 |---|---|---|
-| Android | `.\build_apk.ps1` | `build\app\outputs\flutter-apk\app-release.apk` (пока подписан отладочным ключом) |
+| Android | `.\build_apk.ps1` | `build\app\outputs\flutter-apk\app-release.apk` (подписан постоянным ключом, см. «Подпись Android») |
 | Windows 10/11 | `.\build_windows.ps1` | `dist\AybBen-windows-x64.zip` |
 | iOS 13+ | GitHub Actions «iOS» (`.github/workflows/ios.yml`) | неподписанный IPA для AltStore / Sideloadly |
+
+## Подпись Android
+
+Один раз запустите `.\tools\signing\create_key.ps1` и придумайте пароль. Ключ (`aybben-release.jks`) и настройки с паролем (`key.properties`) сохранятся в `keys\` закрытой папки `AybBenManager` рядом с репозиторием (другой путь задаёт переменная `AYBBEN_MANAGER`); эту папку нигде не публикуют, открытый отпечаток — в `android\signing-cert.sha256` (его нужно закоммитить). Храните копию ключа и пароля в двух надёжных местах: без них обновление выпустить нельзя. Без ключа релизная сборка Android не запускается, а `release.ps1` сверяет отпечаток готового APK.
+
+На новом компьютере верните копию папки `AybBenManager` и проверьте путь `storeFile` в `keys\key.properties`.
+
+### Переход со старой подписи
+
+Версии до 1.0.3 включительно подписаны отладочным ключом этой машины (копия — `AybBenManager\keys\legacy-debug.keystore`).
+
+1. Переходная 1.0.3 со старой подписью, ставится поверх 1.0.2 и добавляет резервную копию: `.\tools\release.ps1 -Version 1.0.3 -LegacySignature -Notes "..."`.
+2. Через 1–2 недели 1.0.4 с постоянным ключом. 1.0.3 вместо обновления в один тап проводит игрока по шагам: копия, скачивание, удаление, установка, восстановление.
+
+Кто пропустит 1.0.3, потеряет прогресс при переустановке.
+
+## Резервная копия
+
+«Настройки → Резервная копия» сохраняет прогресс, настройки и словари в файл `.aybben` и восстанавливает их (`lib/core/backup/`). Формат версионирован (`kBackupVersion`): новые поля добавляйте с значениями по умолчанию в `fromMap`. На Android прогресс также входит в Auto Backup (`res/xml/backup_rules.xml`, `data_extraction_rules.xml`).
 
 ## Выпуск новой версии
 

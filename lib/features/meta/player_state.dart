@@ -424,6 +424,13 @@ class PlayerNotifier extends Notifier<PlayerState> {
 
   void setSkippedUpdateVersion(String tag) => _save(state.copyWith(skippedUpdateVersion: tag));
 
+  /// Replaces everything with a backed-up state.
+  void restore(PlayerState saved) {
+    final s = saved.copyWith(skippedUpdateVersion: state.skippedUpdateVersion);
+    _applySettings(s);
+    _save(_rollDaily(s));
+  }
+
   void resetProgress() {
     final s = PlayerState(
       sound: state.sound,

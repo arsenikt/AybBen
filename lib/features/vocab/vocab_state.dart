@@ -237,6 +237,9 @@ class VocabNotifier extends Notifier<VocabState> {
 
   void setDirection(CardDirection d) => _save(state.copyWith(direction: d));
 
+  /// Replaces everything with a backed-up state.
+  void restore(VocabState saved) => _save(saved);
+
   /// Forgets all review history; user dictionaries and settings stay.
   void resetProgress() => _save(
     VocabState(

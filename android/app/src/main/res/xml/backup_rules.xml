@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 и старше: в копию идут только прогресс и словари. -->
+<full-backup-content>
+    <include domain="root" path="app_flutter/player.hive" />
+    <include domain="root" path="app_flutter/vocab.hive" />
+</full-backup-content>

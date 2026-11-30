@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/assets/app_assets.dart';
 import '../../core/assets/asset_registry.dart';
 import '../../core/audio/voice.dart';
+import '../../core/backup/backup.dart';
+import '../../core/backup/backup_screen.dart';
 import '../../core/update/app_update.dart';
 import '../../core/update/update_dialog.dart';
 import '../../core/theme/app_theme.dart';
@@ -41,7 +43,46 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _updateTimer = Timer(const Duration(seconds: 2), _checkForUpdates);
+    _updateTimer = Timer(const Duration(seconds: 2), _onStart);
+  }
+
+  /// One prompt per launch at most: a restore offer, an update, or a backup reminder.
+  Future<void> _onStart() async {
+    final backup = ref.read(backupProvider);
+    if (await backup.takeWelcome()) {
+      if (mounted) {
+        await _offerBackup(
+          title: tr('Уже играли в AybBen?', 'Played AybBen before?'),
+          text: tr('Если у вас есть файл резервной копии, восстановите прогресс.', 'If you have a backup file, restore your progress.'),
+          action: tr('Восстановить', 'Restore'),
+        );
+      }
+      return;
+    }
+    if (await _checkForUpdates() || !mounted || !backup.reminderDue()) return;
+    await backup.snooze();
+    if (!mounted) return;
+    await _offerBackup(
+      title: tr('Сохраните прогресс', 'Save your progress'),
+      text: tr('Сделайте резервную копию, чтобы не потерять уроки и словари.', 'Make a backup so your lessons and dictionaries are safe.'),
+      action: tr('К копии', 'Back up'),
+    );
+  }
+
+  Future<void> _offerBackup({required String title, required String text, required String action}) async {
+    final open = await showDialog<bool>(
+      context: context,
+      builder:
+          (context) => AlertDialog(
+            title: Text(title),
+            content: Text(text),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tr('Позже', 'Later'))),
+              FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(action)),
+            ],
+          ),
+    );
+    if (open == true && mounted) await openBackupScreen(Navigator.of(context));
   }
 
   @override
@@ -50,15 +91,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     super.dispose();
   }
 
-  Future<void> _checkForUpdates() async {
+  /// True when the update dialog was shown.
+  Future<bool> _checkForUpdates() async {
     final notifier = ref.read(updateProvider.notifier);
     await notifier.initVersion();
     final skipped = ref.read(playerProvider).skippedUpdateVersion;
     final release = await notifier.checkAutomatically(skippedVersion: skipped);
-    if (!mounted || release == null) return;
+    if (!mounted || release == null) return false;
     final current = ref.read(updateProvider).currentVersion;
-    if (current == null) return;
+    if (current == null) return false;
     await showUpdateDialog(context, release: release, currentVersion: current);
+    return true;
   }
 
   @override
@@ -306,6 +349,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       onChanged: (_) => n.toggleCalmMode(),
                       title: Text(tr('Спокойный режим', 'Calm mode')),
                       subtitle: Text(tr('Без таймеров — учись в своём темпе', 'No timers, learn at your own pace')),
+                    ),
+                    ListTile(
+                      leading: Icon(Icons.save_rounded, color: pal.accent),
+                      title: Text(tr('Резервная копия', 'Backup')),
+                      subtitle: Text(tr('Сохранить прогресс в файл и восстановить', 'Save your progress to a file and restore it')),
+                      onTap: () {
+                        openBackupScreen(Navigator.of(context)..pop());
+                      },
                     ),
                     _SettingsUpdateTile(parentContext: context),
                     ListTile(

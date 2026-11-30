@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/meta/player_state.dart';
+import '../backup/backup_screen.dart';
 import '../l10n/l10n.dart';
 import '../theme/app_theme.dart';
 import '../widgets/juice.dart';
@@ -37,6 +38,11 @@ class _UpdateDialogState extends ConsumerState<_UpdateDialog> {
   String? _error;
 
   Future<void> _startUpdate() async {
+    // Installing over this version would fail: walk the player through the move instead.
+    if (needsReinstall(widget.currentVersion, widget.release.version, defaultTargetPlatform)) {
+      await openBackupScreen(Navigator.of(context)..pop(), reinstall: widget.release);
+      return;
+    }
     setState(() {
       _busy = true;
       _progress = null;
