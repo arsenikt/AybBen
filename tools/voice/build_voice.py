@@ -37,6 +37,7 @@ VOICES = {
     'f': 'de-DE-SeraphinaMultilingualNeural',
     'm': 'en-US-BrianMultilingualNeural',
 }
+FALLBACK = {'f': 'fr-FR-VivienneMultilingualNeural'}
 RATE = '-8%'  # a touch slower than natural: this is for learners
 
 # Eastern Armenian letter names, written the way they are pronounced.
@@ -128,6 +129,11 @@ def collect():
                 add(o['text'])
             add(b.get('word'))
 
+    theater = json.load(open(os.path.join(ROOT, 'assets', 'data', 'theater', 'plays.json'), encoding='utf-8'))
+    for p in theater['plays']:
+        for w in p['words']:
+            add(w['hy'])
+
     memes = open(os.path.join(ROOT, 'lib', 'data', 'memes.dart'), encoding='utf-8').read()
     for a in re.findall(r"armenian: '([^']+)'", memes):
         add(a)
@@ -161,7 +167,8 @@ async def render(items, force):
         async with sem:
             for attempt in range(4):
                 try:
-                    await edge_tts.Communicate(text, voice, rate=RATE).save(raw)
+                    # Отдельные короткие слова голос иногда не озвучивает — последние попытки берут запасной.
+                    await edge_tts.Communicate(text, voice if attempt < 2 else FALLBACK.get(folder, voice), rate=RATE).save(raw)
                     break
                 except Exception as e:  # network hiccups: retry
                     if attempt == 3:

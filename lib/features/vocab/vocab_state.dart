@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import '../../course/course.dart';
+import '../../theater/play.dart';
 import '../meta/daily_challenge.dart';
 import 'srs.dart';
 import '../../core/l10n/l10n.dart';
@@ -344,7 +345,7 @@ class VocabLibrary {
 
   late final Map<String, List<VocabItem>> _courseWords = () {
     final out = <String, List<VocabItem>>{};
-    for (final w in [...course.allWords, ...course.allPhrases]) {
+    for (final w in [...course.allWords, ...course.allPhrases, ...theaterWords]) {
       (out[w.hy] ??= []).add(w);
     }
     return out;
@@ -360,10 +361,14 @@ class VocabLibrary {
     return saved;
   }
 
-  /// Every known word by its Armenian spelling (course first, then the player's own words).
+  /// Words met in the Language Theatre: they are reviewed like course words.
+  late final List<VocabItem> theaterWords = TheaterData.instance?.vocab ?? const [];
+
+  /// Every known word by its Armenian spelling (course first, then the theatre, then the player's own words).
   late final Map<String, VocabItem> index = {
     for (final d in userDecks.reversed)
       for (final w in d.items) w.hy: w,
+    for (final w in theaterWords) w.hy: w,
     for (final w in course.allWords) w.hy: w,
     for (final w in course.allPhrases) w.hy: w,
   };
@@ -372,6 +377,7 @@ class VocabLibrary {
   late final List<VocabItem> allItems = _unique([
     ...course.allWords,
     ...course.allPhrases,
+    ...theaterWords,
     for (final d in userDecks) ...d.items,
   ]);
 

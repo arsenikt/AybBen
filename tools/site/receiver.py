@@ -1,6 +1,6 @@
 """Receiver server: accepts images from a browser page (e.g. Gemini) into art_src/site/ (copied from the doepic.ai pipeline).
 
-Usage:  python tools/site/receiver.py [port]
+Usage:  python tools/site/receiver.py [port] [folder in art_src, default "site"]
 Binds to 127.0.0.1 only, checks the Host header, and requires a one-time token.
 
 How a locked-down page (Gemini's CSP blocks fetch/iframe to other hosts and the
@@ -23,11 +23,11 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT.parent / "art_src" / "site"
+RAW = ROOT.parent / "art_src" / (sys.argv[2] if len(sys.argv) > 2 else "site")
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8793
 TOKEN = secrets.token_urlsafe(12)
 MAX = 40 * 1024 * 1024
-NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
+NAME_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,39}$")
 EXTS = {"png", "jpg", "jpeg", "webp"}
 MAGIC = (b"\x89PNG", b"\xff\xd8\xff", b"RIFF")
 ALLOWED_ORIGINS = ["https://gemini.google.com"]
@@ -77,7 +77,7 @@ class H(BaseHTTPRequestHandler):
             page = RECV.replace("%TOKEN%", json.dumps(TOKEN))
             return self._reply(200, page, "text/html; charset=utf-8")
         if u.path == "/ping" and self._auth(q):
-            RAW.mkdir(exist_ok=True)
+            RAW.mkdir(parents=True, exist_ok=True)
             return self._reply(200, "ok\n" + "\n".join(f"{p.name} {p.stat().st_size}" for p in sorted(RAW.iterdir())))
         self._reply(403, "forbidden")
 
@@ -98,7 +98,7 @@ class H(BaseHTTPRequestHandler):
         data = self.rfile.read(n)
         if not data.startswith(MAGIC):
             return self._reply(415, "not an image")
-        RAW.mkdir(exist_ok=True)
+        RAW.mkdir(parents=True, exist_ok=True)
         for old in RAW.glob(name + ".*"):
             old.unlink()
         path = RAW / f"{name}.{ext}"

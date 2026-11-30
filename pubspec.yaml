@@ -69,6 +69,8 @@ flutter:
   assets:
     - assets/data/
     - assets/data/course/
+    - assets/data/theater/
+    - assets/theater/
     - assets/backgrounds/
     - assets/characters/
     - assets/ui/

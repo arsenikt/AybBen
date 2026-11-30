@@ -17,6 +17,9 @@ import 'daily_challenge.dart';
 
 const kPlayerBox = 'player';
 
+/// Where a play's stars live among the lessons.
+String theaterLessonId(String playId) => 'theater.$playId';
+
 /// Everything persisted about the player. Stored as a plain map in Hive,
 /// so no code generation / type adapters are needed.
 class PlayerState {
@@ -303,16 +306,22 @@ class PlayerNotifier extends Notifier<PlayerState> {
   ///
   /// First completion pays coins, XP and may drop a meme; replays and review
   /// lessons still give a little XP (practice counts) and keep the streak.
-  RewardSummary recordLesson(GameResult r, {required Lesson lesson, required int baseReward, bool replay = false}) {
+  RewardSummary recordLesson(GameResult r, {required Lesson lesson, required int baseReward, bool replay = false}) =>
+      _record(r, id: lesson.id, review: lesson.kind == LessonKind.review, baseReward: baseReward, replay: replay);
+
+  /// A finished Language Theatre play: stars and rewards under `theater.<play>`.
+  RewardSummary recordTheater(String playId, GameResult r, {bool replay = false}) =>
+      _record(r, id: theaterLessonId(playId), review: false, baseReward: 40, replay: replay);
+
+  RewardSummary _record(GameResult r, {required String id, required bool review, required int baseReward, required bool replay}) {
     var s = _rollDaily(state);
-    final id = lesson.id;
     if (!r.won) {
       _save(s.copyWith(lessonFails: {...s.lessonFails, id: (s.lessonFails[id] ?? 0) + 1}));
       return const RewardSummary(coins: 0);
     }
     final daily = ref.read(dailyChallengeProvider);
     final wasDone = s.dailyProgress(daily) >= daily.target;
-    final firstTime = !replay && !s.isDone(id) && lesson.kind != LessonKind.review;
+    final firstTime = !replay && !s.isDone(id) && !review;
 
     final coins = firstTime ? baseReward + r.score ~/ 10 + r.stars * 5 : 0;
     final xp = firstTime ? 20 + r.stars * 5 : 5 + r.stars * 2;
@@ -333,8 +342,7 @@ class PlayerNotifier extends Notifier<PlayerState> {
       wins: wins,
       xp: s.xp + xp,
       bestCombo: math.max(s.bestCombo, r.bestCombo),
-      lessonStars:
-          lesson.kind == LessonKind.review ? null : {...s.lessonStars, id: math.max(s.lessonStars[id] ?? 0, r.stars)},
+      lessonStars: review ? null : {...s.lessonStars, id: math.max(s.lessonStars[id] ?? 0, r.stars)},
       lessonFails: {...s.lessonFails}..remove(id),
       streak: streak,
       bestStreak: math.max(s.bestStreak, streak),

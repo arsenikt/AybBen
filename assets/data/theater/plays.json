@@ -1,0 +1,1290 @@
+{
+ "plays": [
+  {
+   "id": "persian",
+   "n": 2,
+   "emoji": "🌹",
+   "poster": "theater/bgt_persian_court",
+   "title": "Язык, который приняли за персидский",
+   "title_en": "The language mistaken for Persian",
+   "era": "Парфянская эпоха → 1875",
+   "era_en": "Parthian age → 1875",
+   "tagline": "Что скрывалось под чужими словами?",
+   "tagline_en": "What was hiding under the borrowed words?",
+   "summary": "Века соседства с Ираном оставили в армянском так много слов, что в XIX веке учёные считали его одним из иранских языков. В 1875 году лингвист Генрих Хюбшман отделил заимствования от собственных корней и показал: армянский образует самостоятельную ветвь индоевропейской семьи.",
+   "summary_en": "Centuries next to Iran left so many words in Armenian that nineteenth-century scholars filed it among the Iranian languages. In 1875 the linguist Heinrich Hübschmann separated the loans from the native roots and showed that Armenian is an independent branch of the Indo-European family.",
+   "words": [
+    {
+     "hy": "վարդ",
+     "tr": "vard",
+     "ru": "роза",
+     "en": "rose",
+     "e": "🌹"
+    },
+    {
+     "hy": "նամակ",
+     "tr": "namak",
+     "ru": "письмо",
+     "en": "letter",
+     "e": "✉️"
+    },
+    {
+     "hy": "մայր",
+     "tr": "mayr",
+     "ru": "мать",
+     "en": "mother",
+     "e": "👩"
+    },
+    {
+     "hy": "երկու",
+     "tr": "yerku",
+     "ru": "два",
+     "en": "two",
+     "e": "✌️"
+    }
+   ],
+   "beats": [
+    {
+     "dur": 5,
+     "bg": "theater/bgt_persian_court",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "Этот язык принимали\nза **персидский**",
+     "top_en": "Scholars took this\nlanguage for **Persian**",
+     "bottom": "И долго ошибались",
+     "bottom_en": "And they were wrong for years",
+     "vo": "Этот язык учёные долго принимали за персидский.",
+     "vo_en": "For years, scholars took this language for Persian.",
+     "note": "Речь об армянском. До второй половины XIX века его часто относили к иранским языкам.",
+     "note_en": "This is Armenian. Until the later nineteenth century it was often classed as an Iranian language.",
+     "layers": [
+      {
+       "img": "theater/th_scholar",
+       "w": 0.62,
+       "at": {
+        "x": 0.5,
+        "y": 0.55
+       },
+       "loop": "float"
+      }
+     ],
+     "fx": "sparkles",
+     "big": true
+    },
+    {
+     "dur": 6,
+     "bg": "theater/bgt_persian_court",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "Века рядом с **Ираном**",
+     "top_en": "Centuries beside **Iran**",
+     "bottom": "Даже армянская роза\nпришла оттуда",
+     "bottom_en": "Even the Armenian rose\ncame from there",
+     "vo": "Армения веками жила рядом с Ираном. Даже слово роза пришло оттуда.",
+     "vo_en": "Armenia lived beside Iran for centuries. Even the word for rose came from there.",
+     "note": "Династия Аршакидов, правившая Арменией в I–V веках, была парфянского происхождения. Слово վարդ (vard) — иранское заимствование.",
+     "note_en": "The Arsacid dynasty that ruled Armenia from the 1st to the 5th century was of Parthian origin. The word վարդ (vard) is an Iranian loan.",
+     "layers": [
+      {
+       "img": "theater/th_rose",
+       "w": 0.34,
+       "at": {
+        "x": 0.76,
+        "y": 1.04,
+        "o": 0
+       },
+       "kf": [
+        {
+         "t": 0.1
+        },
+        {
+         "t": 1.0,
+         "x": 0.76,
+         "y": 0.74,
+         "o": 1,
+         "ease": "back"
+        }
+       ],
+       "loop": "sway"
+      },
+      {
+       "word": 0,
+       "w": 0.74,
+       "at": {
+        "x": 0.5,
+        "y": 0.45
+       },
+       "sayAt": 0.5,
+       "meaningAt": 1.3
+      }
+     ]
+    },
+    {
+     "dur": 6,
+     "bg": "theater/bgt_persian_court",
+     "cam": {
+      "s": 1.15
+     },
+     "camTo": {
+      "s": 1.02
+     },
+     "top": "И **письмо** тоже",
+     "top_en": "So did the **letter**",
+     "bottom": "Таких слов — **сотни**",
+     "bottom_en": "There are **hundreds** like this",
+     "vo": "И письмо тоже. Таких слов в армянском сотни.",
+     "vo_en": "So did the word for letter. Armenian has hundreds of these.",
+     "note": "նամակ (namak) пришло из среднеиранского. Иранский слой — самый крупный среди древних заимствований.",
+     "note_en": "նամակ (namak) comes from Middle Iranian. The Iranian layer is the largest among the ancient loans.",
+     "layers": [
+      {
+       "img": "theater/th_letter",
+       "w": 0.36,
+       "at": {
+        "x": -0.24,
+        "y": 0.73,
+        "o": 0
+       },
+       "kf": [
+        {
+         "t": 0.1
+        },
+        {
+         "t": 1.0,
+         "x": 0.26,
+         "y": 0.73,
+         "o": 1,
+         "ease": "back"
+        }
+       ],
+       "loop": "float"
+      },
+      {
+       "word": 1,
+       "w": 0.74,
+       "at": {
+        "x": 0.5,
+        "y": 0.45
+       },
+       "sayAt": 0.5,
+       "meaningAt": 1.3
+      }
+     ]
+    },
+    {
+     "dur": 5,
+     "bg": "theater/bgt_persian_study",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "Так что же это\nза язык?",
+     "top_en": "So what language\nis it?",
+     "vo": "Так что же такое армянский? Выберите ответ.",
+     "vo_en": "So what is Armenian? Make your guess.",
+     "note": "Родство языков определяют не по заимствованным словам, а по регулярным звуковым соответствиям в самых древних корнях и по грамматике.",
+     "note_en": "Languages are related not by borrowed words but by regular sound correspondences in their oldest roots, and by grammar.",
+     "question": "Ваша ставка?",
+     "question_en": "Your bet?",
+     "layers": [
+      {
+       "img": "theater/th_scholar",
+       "w": 0.46,
+       "at": {
+        "x": 0.5,
+        "y": 0.36
+       },
+       "loop": "bob"
+      }
+     ],
+     "choices": [
+      {
+       "label": "Диалект персидского",
+       "label_en": "A dialect of Persian",
+       "react": "Слова похожи, но грамматика и древние корни другие.",
+       "react_en": "The words look alike, but the grammar and oldest roots differ."
+      },
+      {
+       "label": "Отдельная индоевропейская ветвь",
+       "label_en": "Its own Indo-European branch",
+       "react": "Да! Отдельная ветвь, как греческий.",
+       "react_en": "Yes! A branch of its own, like Greek.",
+       "ok": true
+      },
+      {
+       "label": "Родственник арабского",
+       "label_en": "A relative of Arabic",
+       "react": "Арабский входит в другую семью — семитскую.",
+       "react_en": "Arabic belongs to another family, the Semitic one."
+      }
+     ]
+    },
+    {
+     "dur": 6,
+     "bg": "theater/bgt_persian_study",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "**1875 год**",
+     "top_en": "The year **1875**",
+     "bottom": "Генрих Хюбшман убрал\nзаимствования",
+     "bottom_en": "Heinrich Hübschmann peeled\naway the loanwords",
+     "vo": "В тысяча восемьсот семьдесят пятом году Генрих Хюбшман убрал все заимствования.",
+     "vo_en": "In 1875, Heinrich Hübschmann peeled away the borrowed words.",
+     "note": "После отделения иранских заимствований остался слой из нескольких сотен собственных корней с особыми, не иранскими звуковыми законами.",
+     "note_en": "Once the Iranian loans were removed, a few hundred native roots remained, following their own, non-Iranian sound laws.",
+     "layers": [
+      {
+       "img": "theater/th_scholar",
+       "w": 0.66,
+       "at": {
+        "x": 1.0,
+        "y": 0.55,
+        "o": 0
+       },
+       "kf": [
+        {
+         "t": 0.1
+        },
+        {
+         "t": 1.0,
+         "x": 0.5,
+         "y": 0.55,
+         "o": 1,
+         "ease": "back"
+        }
+       ],
+       "loop": "float"
+      }
+     ],
+     "fx": "dust"
+    },
+    {
+     "dur": 7,
+     "bg": "theater/bgt_persian_roots",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "А под ними —\n**свои корни**",
+     "top_en": "Underneath were\n**native roots**",
+     "vo": "А под ними оказались собственные древние корни. Армянский — отдельная ветвь.",
+     "vo_en": "Underneath were ancient roots of its own. Armenian is a separate branch.",
+     "note": "մայր (mayr) родственно русскому «мать» и английскому mother. երկու (yerku) восходит к тому же корню, что и «два»: знаменитый пример регулярного армянского изменения звуков.",
+     "note_en": "մայր (mayr) is related to English mother. երկու (yerku) goes back to the same root as two: a famous example of a regular Armenian sound change.",
+     "layers": [
+      {
+       "word": 2,
+       "w": 0.66,
+       "at": {
+        "x": 0.5,
+        "y": 0.38
+       },
+       "sayAt": 0.4,
+       "meaningAt": 1.0
+      },
+      {
+       "word": 3,
+       "w": 0.66,
+       "at": {
+        "x": 0.5,
+        "y": 0.64
+       },
+       "sayAt": 2.8,
+       "meaningAt": 1.0
+      }
+     ],
+     "fx": "sparkles"
+    },
+    {
+     "dur": 6,
+     "bg": "theater/bgt_persian_roots",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "Чужие слова\nне сделали его **чужим**",
+     "top_en": "Borrowed words did not\nmake it **foreign**",
+     "bottom": "Язык берёт новое и остаётся собой",
+     "bottom_en": "A language borrows and stays itself",
+     "note": "То же происходит и сегодня: в разговорной речи живут «мерси» и новые слова из интернета.",
+     "note_en": "The same still happens today: colloquial speech is happy with «mersi» and new words from the internet.",
+     "layers": [
+      {
+       "img": "theater/th_mashtots",
+       "w": 0.66,
+       "at": {
+        "x": 0.5,
+        "y": 0.8500000000000001,
+        "o": 0
+       },
+       "kf": [
+        {
+         "t": 0.1
+        },
+        {
+         "t": 1.0,
+         "x": 0.5,
+         "y": 0.55,
+         "o": 1,
+         "ease": "back"
+        }
+       ],
+       "loop": "float"
+      }
+     ],
+     "appOnly": true
+    }
+   ],
+   "checks": [
+    {
+     "q": "Кто в 1875 году показал, что армянский — отдельная ветвь?",
+     "q_en": "Who showed in 1875 that Armenian is its own branch?",
+     "opts": [
+      "Генрих Хюбшман",
+      "Месроп Маштоц",
+      "Плутарх"
+     ],
+     "opts_en": [
+      "Heinrich Hübschmann",
+      "Mesrop Mashtots",
+      "Plutarch"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Почему армянский путали с иранскими языками?",
+     "q_en": "Why was Armenian confused with Iranian languages?",
+     "opts": [
+      "Из-за множества заимствований",
+      "Из-за персидского алфавита",
+      "Из-за того, что на нём говорили только в Иране"
+     ],
+     "opts_en": [
+      "Because of the many loanwords",
+      "Because it used the Persian alphabet",
+      "Because it was only spoken in Iran"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  {
+   "id": "mashtots",
+   "n": 5,
+   "emoji": "🪶",
+   "poster": "theater/bgt_mashtots_cell",
+   "title": "Человек, который дал языку буквы",
+   "title_en": "The man who gave a language its letters",
+   "era": "405 год",
+   "era_en": "The year 405",
+   "tagline": "У этого алфавита есть автор",
+   "tagline_en": "This alphabet has an author",
+   "summary": "В конце IV века по-армянски говорили, а писали на чужих языках. Монах Месроп Маштоц при поддержке католикоса Саака и царя Врамшапуха создал около 405 года алфавит из 36 букв. Им армяне пишут и сегодня.",
+   "summary_en": "Late in the 4th century people spoke Armenian but wrote in other languages. With the support of Catholicos Sahak and King Vramshapuh, the monk Mesrop Mashtots created an alphabet of 36 letters around the year 405. Armenians still write with it today.",
+   "words": [
+    {
+     "hy": "գիր",
+     "tr": "gir",
+     "ru": "письмо, буква",
+     "en": "writing, a letter",
+     "e": "🪶"
+    },
+    {
+     "hy": "իմաստություն",
+     "tr": "imastutyun",
+     "ru": "мудрость",
+     "en": "wisdom",
+     "e": "🦉"
+    },
+    {
+     "hy": "այբուբեն",
+     "tr": "aybuben",
+     "ru": "алфавит",
+     "en": "alphabet",
+     "e": "🔤"
+    },
+    {
+     "hy": "գիրք",
+     "tr": "girk",
+     "ru": "книга",
+     "en": "book",
+     "e": "📖"
+    }
+   ],
+   "beats": [
+    {
+     "dur": 5,
+     "bg": "theater/bgt_mashtots_cell",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "У этих букв\nесть **автор**",
+     "top_en": "These letters have\nan **author**",
+     "bottom": "Мы знаем его имя",
+     "bottom_en": "And we know his name",
+     "vo": "У этих букв есть автор. И мы знаем его имя.",
+     "vo_en": "These letters have an author. And we know his name.",
+     "note": "Редкий случай: у алфавита есть известный создатель — Месроп Маштоц (ок. 362–440). О нём написал его ученик Корюн.",
+     "note_en": "A rare case: an alphabet with a known creator, Mesrop Mashtots (c. 362–440). His student Koryun wrote his life.",
+     "layers": [
+      {
+       "img": "theater/th_mashtots",
+       "w": 0.76,
+       "at": {
+        "x": 0.5,
+        "y": 0.55
+       },
+       "loop": "float"
+      }
+     ],
+     "fx": "sparkles",
+     "big": true
+    },
+    {
+     "dur": 6,
+     "bg": "theater/bgt_mashtots_road",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "Говорят по-армянски,\nа пишут **на чужих**",
+     "top_en": "They speak Armenian\nbut write in **other\ntongues**",
+     "bottom": "Конец IV века",
+     "bottom_en": "Late 4th century",
+     "vo": "Конец четвёртого века. Говорят по-армянски, а пишут на чужих языках.",
+     "vo_en": "Late fourth century. People speak Armenian but write in other languages.",
+     "note": "Для письма использовали греческий, сирийский и персидский. Церковную службу народ понимал с трудом. Царь Врамшапух и католикос Саак Партев поддержали поиск своей письменности.",
+     "note_en": "Greek, Syriac and Persian served for writing, and people struggled to follow church services. King Vramshapuh and Catholicos Sahak Partev backed the search for a native script.",
+     "layers": [
+      {
+       "img": "theater/th_king",
+       "w": 0.5,
+       "at": {
+        "x": -0.21999999999999997,
+        "y": 0.55,
+        "o": 0
+       },
+       "kf": [
+        {
+         "t": 0.1
+        },
+        {
+         "t": 1.0,
+         "x": 0.28,
+         "y": 0.55,
+         "o": 1,
+         "ease": "back"
+        }
+       ],
+       "loop": "bob"
+      },
+      {
+       "img": "theater/th_mashtots",
+       "w": 0.5,
+       "at": {
+        "x": 1.24,
+        "y": 0.57,
+        "o": 0
+       },
+       "kf": [
+        {
+         "t": 0.1
+        },
+        {
+         "t": 1.0,
+         "x": 0.74,
+         "y": 0.57,
+         "o": 1,
+         "ease": "back"
+        }
+       ],
+       "loop": "bob"
+      }
+     ]
+    },
+    {
+     "dur": 6,
+     "bg": "theater/bgt_mashtots_road",
+     "cam": {
+      "s": 1.05
+     },
+     "camTo": {
+      "s": 1.2
+     },
+     "top": "Маштоц отправляется\n**в путь**",
+     "top_en": "Mashtots sets out\non a **journey**",
+     "vo": "Маштоц отправляется в путь, чтобы дать языку письмо.",
+     "vo_en": "Mashtots sets out to give his language a script.",
+     "note": "Корюн рассказывает о поездке в Эдессу и Самосату. Греческий каллиграф Руфин помог придать буквам форму.",
+     "note_en": "Koryun describes the journey to Edessa and Samosata. A Greek calligrapher, Rufinus, helped shape the letters.",
+     "layers": [
+      {
+       "img": "theater/th_mashtots",
+       "w": 0.46,
+       "at": {
+        "x": 0.5,
+        "y": 0.38
+       },
+       "loop": "float"
+      },
+      {
+       "word": 0,
+       "w": 0.74,
+       "at": {
+        "x": 0.5,
+        "y": 0.66
+       },
+       "sayAt": 0.5,
+       "meaningAt": 1.3
+      }
+     ]
+    },
+    {
+     "dur": 5,
+     "bg": "theater/bgt_mashtots_cell",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "Что он написал\n**первым**?",
+     "top_en": "What did he\nwrite **first**?",
+     "vo": "Что он написал новыми буквами первым?",
+     "vo_en": "What did he write first with the new letters?",
+     "note": "По преданию, первой записанной фразой стала Притч 1:2.",
+     "note_en": "Tradition holds that the first sentence written was Proverbs 1:2.",
+     "question": "Ваша ставка?",
+     "question_en": "Your bet?",
+     "layers": [
+      {
+       "img": "theater/th_scroll",
+       "w": 0.42,
+       "at": {
+        "x": 0.5,
+        "y": 0.64,
+        "o": 0
+       },
+       "kf": [
+        {
+         "t": 0.1
+        },
+        {
+         "t": 1.0,
+         "x": 0.5,
+         "y": 0.34,
+         "o": 1,
+         "ease": "back"
+        }
+       ],
+       "loop": "float"
+      }
+     ],
+     "choices": [
+      {
+       "label": "Имя царя",
+       "label_en": "The king's name",
+       "react": "Нет, первой была не похвала власти.",
+       "react_en": "No, it was not praise for the crown."
+      },
+      {
+       "label": "Строку о мудрости",
+       "label_en": "A line about wisdom",
+       "react": "Да! Начало Книги притчей о мудрости.",
+       "react_en": "Yes! The opening of Proverbs, about wisdom.",
+       "ok": true
+      },
+      {
+       "label": "Список букв",
+       "label_en": "A list of the letters",
+       "react": "Он начал сразу с живого предложения.",
+       "react_en": "He started with a real sentence."
+      }
+     ]
+    },
+    {
+     "dur": 7,
+     "bg": "theater/bgt_mashtots_cell",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "«Познать **мудрость**\nи наставление…»",
+     "top_en": "“To know **wisdom**\nand instruction…”",
+     "bottom": "Притчи 1:2",
+     "bottom_en": "Proverbs 1:2",
+     "vo": "Познать мудрость и наставление. С этой строки начинается армянская письменность.",
+     "vo_en": "To know wisdom and instruction. Armenian writing begins with this line.",
+     "note": "Ճանաչել զիմաստութիւն եւ զխրատ — так начинается эта строка на древнеармянском (грабаре). Сегодня слово пишется իմաստություն.",
+     "note_en": "Ճանաչել զիմաստութիւն եւ զխրատ: so the line begins in Classical Armenian. Today the word is spelled իմաստություն.",
+     "layers": [
+      {
+       "img": "theater/th_scroll",
+       "w": 0.38,
+       "at": {
+        "x": 0.5,
+        "y": 0.33
+       },
+       "loop": "float"
+      },
+      {
+       "word": 1,
+       "w": 0.78,
+       "at": {
+        "x": 0.5,
+        "y": 0.57
+       },
+       "sayAt": 1.4,
+       "meaningAt": 1.3
+      }
+     ],
+     "fx": "sparkles"
+    },
+    {
+     "dur": 8,
+     "bg": "theater/bgt_mashtots_stone",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "**Айб** + **Бен** =\nалфавит",
+     "top_en": "**Ayb** + **Ben** =\nalphabet",
+     "bottom": "36 букв Маштоца\nживут и сегодня",
+     "bottom_en": "Mashtots's 36 letters\nare still alive",
+     "vo": "Первые буквы, Айб и Бен, дали название алфавиту. Теперь вы знаете, почему приложение зовут Айб Бен.",
+     "vo_en": "The first letters, Ayb and Ben, named the alphabet. Now you know why the app is called Ayb Ben.",
+     "note": "Позже добавились Օ и Ֆ, а в современном письме есть ещё знак և.",
+     "note_en": "Օ and Ֆ were added later, and modern spelling also has the sign և.",
+     "layers": [
+      {
+       "img": "theater/th_mashtots",
+       "w": 0.34,
+       "at": {
+        "x": 0.5,
+        "y": 0.63,
+        "o": 0
+       },
+       "kf": [
+        {
+         "t": 0.1
+        },
+        {
+         "t": 1.0,
+         "x": 0.5,
+         "y": 0.33,
+         "o": 1,
+         "ease": "back"
+        }
+       ],
+       "loop": "float"
+      },
+      {
+       "word": 2,
+       "w": 0.8,
+       "at": {
+        "x": 0.5,
+        "y": 0.56
+       },
+       "sayAt": 2.4,
+       "meaningAt": 1.4
+      }
+     ],
+     "fx": "sparkles"
+    },
+    {
+     "dur": 6,
+     "bg": "theater/bgt_mashtots_stone",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "Буквы открыли дорогу\n**книгам**",
+     "top_en": "Letters opened the way\nto **books**",
+     "bottom": "V век называют золотым",
+     "bottom_en": "The 5th century is called golden",
+     "note": "Сразу началась большая переводческая работа: Библию и труды античных и христианских авторов перевели на армянский.",
+     "note_en": "A great translation effort began at once: the Bible and works of classical and Christian authors.",
+     "layers": [
+      {
+       "word": 3,
+       "w": 0.74,
+       "at": {
+        "x": 0.5,
+        "y": 0.55
+       },
+       "sayAt": 0.5,
+       "meaningAt": 1.3
+      }
+     ],
+     "appOnly": true
+    }
+   ],
+   "checks": [
+    {
+     "q": "Около какого года создан армянский алфавит?",
+     "q_en": "Around what year was the Armenian alphabet created?",
+     "opts": [
+      "405",
+      "782 до н. э.",
+      "1512"
+     ],
+     "opts_en": [
+      "405",
+      "782 BC",
+      "1512"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Сколько букв было у Маштоца?",
+     "q_en": "How many letters did Mashtots create?",
+     "opts": [
+      "36",
+      "26",
+      "50"
+     ],
+     "opts_en": [
+      "36",
+      "26",
+      "50"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  {
+   "id": "msho",
+   "n": 8,
+   "emoji": "📖",
+   "poster": "theater/bgt_msho_monastery",
+   "title": "Книга, разделённая пополам",
+   "title_en": "The book split in two",
+   "era": "1202 → 1915 → сегодня",
+   "era_en": "1202 → 1915 → today",
+   "tagline": "Огромную рукопись спасали по частям",
+   "tagline_en": "A giant manuscript saved in halves",
+   "summary": "Мшо Чарынтир — огромный сборник проповедей, переписанный и украшенный в 1200–1202 годах. По самому известному преданию, в 1915 году две женщины спасли его, разделив пополам: целиком унести было не по силам. Сегодня книга хранится в ереванском Матенадаране.",
+   "summary_en": "The Homiliary of Mush is a giant collection of sermons, copied and illuminated in 1200–1202. In the best known account, two women saved it in 1915 by splitting it in two, as it was too heavy to carry whole. Today it is kept in the Matenadaran in Yerevan.",
+   "words": [
+    {
+     "hy": "ձեռագիր",
+     "tr": "dzeragir",
+     "ru": "рукопись",
+     "en": "manuscript",
+     "e": "📜"
+    },
+    {
+     "hy": "կին",
+     "tr": "kin",
+     "ru": "женщина",
+     "en": "woman",
+     "e": "👩"
+    },
+    {
+     "hy": "տուն",
+     "tr": "tun",
+     "ru": "дом",
+     "en": "home",
+     "e": "🏠"
+    },
+    {
+     "hy": "գիրք",
+     "tr": "girk",
+     "ru": "книга",
+     "en": "book",
+     "e": "📖"
+    }
+   ],
+   "beats": [
+    {
+     "dur": 5,
+     "bg": "theater/bgt_msho_monastery",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "Эту книгу **разделили**,\nчтобы спасти",
+     "top_en": "This book was **split**\nto save it",
+     "bottom": "Целиком её было не унести",
+     "bottom_en": "It was too heavy to carry whole",
+     "vo": "Эту книгу разделили пополам, чтобы спасти.",
+     "vo_en": "This book was split in two to save it.",
+     "note": "Речь о Мшо Чарынтире, крупнейшей из сохранившихся армянских рукописей.",
+     "note_en": "This is the Homiliary of Mush, the largest surviving Armenian manuscript.",
+     "layers": [
+      {
+       "img": "theater/th_book",
+       "w": 0.76,
+       "at": {
+        "x": 0.5,
+        "y": 0.55
+       },
+       "loop": "float"
+      }
+     ],
+     "fx": "dust",
+     "big": true
+    },
+    {
+     "dur": 7,
+     "bg": "theater/bgt_msho_monastery",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "**1202 год**",
+     "top_en": "The year **1202**",
+     "bottom": "Около 30 кг пергамента,\nисписанного от руки",
+     "bottom_en": "About 30 kg of parchment,\ncopied by hand",
+     "vo": "Тысяча двести второй год. Около тридцати килограммов пергамента, и всё написано от руки.",
+     "vo_en": "The year 1202. About thirty kilograms of parchment, all written by hand.",
+     "note": "ձեռագիր (dzeragir) складывается из ձեռք «рука» и գիր «письмо»: буквально «рукопись», как по-русски.",
+     "note_en": "ձեռագիր (dzeragir) joins ձեռք «hand» and գիր «writing»: literally a manuscript.",
+     "layers": [
+      {
+       "img": "theater/th_book",
+       "w": 0.44,
+       "at": {
+        "x": 0.5,
+        "y": 0.36
+       },
+       "loop": "float"
+      },
+      {
+       "word": 0,
+       "w": 0.76,
+       "at": {
+        "x": 0.5,
+        "y": 0.57
+       },
+       "sayAt": 1.0,
+       "meaningAt": 1.3
+      }
+     ]
+    },
+    {
+     "dur": 7,
+     "bg": "theater/bgt_msho_road",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "**1915 год.** Книгу находят\nдве женщины",
+     "top_en": "**1915.** Two women\nfind the book",
+     "bottom": "Так говорит известное предание",
+     "bottom_en": "So the best known story goes",
+     "vo": "Тысяча девятьсот пятнадцатый год. Посреди беды книгу находят две женщины.",
+     "vo_en": "1915. In the middle of catastrophe, two women find the book.",
+     "note": "1915 год — время геноцида армян. Люди, спасаясь, уносили с собой и рукописи. Подробности этой истории в разных рассказах различаются.",
+     "note_en": "1915 was the time of the Armenian genocide. People fleeing carried manuscripts with them. Accounts of this story differ in their details.",
+     "layers": [
+      {
+       "img": "theater/th_women",
+       "w": 0.5,
+       "at": {
+        "x": 0.0,
+        "y": 0.38,
+        "o": 0
+       },
+       "kf": [
+        {
+         "t": 0.1
+        },
+        {
+         "t": 1.0,
+         "x": 0.5,
+         "y": 0.38,
+         "o": 1,
+         "ease": "back"
+        }
+       ],
+       "loop": "bob"
+      },
+      {
+       "word": 1,
+       "w": 0.56,
+       "at": {
+        "x": 0.5,
+        "y": 0.62
+       },
+       "sayAt": 1.6,
+       "meaningAt": 1.3
+      }
+     ]
+    },
+    {
+     "dur": 5,
+     "bg": "theater/bgt_msho_road",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "Она слишком\n**тяжёлая**",
+     "top_en": "It is too\n**heavy**",
+     "vo": "Книга слишком тяжёлая. Что бы сделали вы?",
+     "vo_en": "The book is too heavy. What would you do?",
+     "note": "Разделённую книгу можно было нести вдвоём.",
+     "note_en": "Split in two, the book could be carried.",
+     "question": "Как поступить?",
+     "question_en": "What now?",
+     "layers": [
+      {
+       "img": "theater/th_book",
+       "w": 0.5,
+       "at": {
+        "x": 0.5,
+        "y": 0.37
+       }
+      }
+     ],
+     "choices": [
+      {
+       "label": "Спрятать целиком",
+       "label_en": "Hide it whole",
+       "react": "Прятали многое, но эту книгу, по преданию, понесли с собой.",
+       "react_en": "Much was hidden, but this book, the story says, was carried away."
+      },
+      {
+       "label": "Разделить пополам",
+       "label_en": "Split it in two",
+       "react": "Да. По преданию, женщины поступили именно так.",
+       "react_en": "Yes. In the story, that is what the women did.",
+       "ok": true
+      },
+      {
+       "label": "Взять несколько страниц",
+       "label_en": "Take a few pages",
+       "react": "Они не бросили ни одну из половин.",
+       "react_en": "They did not give up on either half."
+      }
+     ]
+    },
+    {
+     "dur": 6,
+     "bg": "theater/bgt_msho_road",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "Две половины —\n**два пути**",
+     "top_en": "Two halves,\n**two roads**",
+     "bottom": "Каждую спасали отдельно",
+     "bottom_en": "Each was saved separately",
+     "vo": "Две половины, два пути. Каждую спасали отдельно.",
+     "vo_en": "Two halves, two roads. Each was saved separately.",
+     "note": "Части попали в безопасное место разными дорогами.",
+     "note_en": "The parts reached safety by different roads.",
+     "layers": [
+      {
+       "img": "theater/th_book_half",
+       "w": 0.44,
+       "at": {
+        "x": 0.5,
+        "y": 0.52
+       },
+       "kf": [
+        {
+         "t": 0.6
+        },
+        {
+         "t": 2.2,
+         "x": 0.24,
+         "r": -8
+        }
+       ]
+      },
+      {
+       "img": "theater/th_book_half",
+       "w": 0.44,
+       "flip": true,
+       "at": {
+        "x": 0.5,
+        "y": 0.52
+       },
+       "kf": [
+        {
+         "t": 0.6
+        },
+        {
+         "t": 2.2,
+         "x": 0.76,
+         "r": 8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "dur": 7,
+     "bg": "theater/bgt_msho_museum",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "И они **встретились**",
+     "top_en": "And they **met** again",
+     "bottom": "Матенадаран, Ереван",
+     "bottom_en": "The Matenadaran, Yerevan",
+     "vo": "Позже половины встретились снова. Сегодня книга дома, в Ереване.",
+     "vo_en": "Later the halves met again. Today the book is home, in Yerevan.",
+     "note": "Матенадаран — институт и музей древних рукописей имени Месропа Маштоца.",
+     "note_en": "The Matenadaran is the Mesrop Mashtots Institute and Museum of Ancient Manuscripts.",
+     "layers": [
+      {
+       "img": "theater/th_book_half",
+       "w": 0.44,
+       "at": {
+        "x": 0.16,
+        "y": 0.37,
+        "o": 0
+       },
+       "kf": [
+        {
+         "t": 0.2
+        },
+        {
+         "t": 1.7,
+         "x": 0.36,
+         "o": 1
+        },
+        {
+         "t": 2.2,
+         "o": 0
+        }
+       ]
+      },
+      {
+       "img": "theater/th_book_half",
+       "w": 0.44,
+       "flip": true,
+       "at": {
+        "x": 0.84,
+        "y": 0.37,
+        "o": 0
+       },
+       "kf": [
+        {
+         "t": 0.2
+        },
+        {
+         "t": 1.7,
+         "x": 0.64,
+         "o": 1
+        },
+        {
+         "t": 2.2,
+         "o": 0
+        }
+       ]
+      },
+      {
+       "img": "theater/th_book",
+       "w": 0.64,
+       "at": {
+        "x": 0.5,
+        "y": 0.37,
+        "o": 0
+       },
+       "kf": [
+        {
+         "t": 1.7
+        },
+        {
+         "t": 2.2,
+         "o": 1
+        }
+       ]
+      },
+      {
+       "word": 2,
+       "w": 0.56,
+       "at": {
+        "x": 0.5,
+        "y": 0.62
+       },
+       "sayAt": 3.2,
+       "meaningAt": 1.0
+      }
+     ],
+     "fx": "sparkles"
+    },
+    {
+     "dur": 6,
+     "bg": "theater/bgt_msho_museum",
+     "cam": {
+      "s": 1.0
+     },
+     "camTo": {
+      "s": 1.12
+     },
+     "top": "Одна **книга** —\nпамять многих людей",
+     "top_en": "One **book**,\nthe memory of many",
+     "bottom": "Берегут то, что читают",
+     "bottom_en": "People save what they read",
+     "note": "Матенадаран хранит тысячи армянских рукописей.",
+     "note_en": "The Matenadaran keeps thousands of Armenian manuscripts.",
+     "layers": [
+      {
+       "word": 3,
+       "w": 0.74,
+       "at": {
+        "x": 0.5,
+        "y": 0.55
+       },
+       "sayAt": 0.5,
+       "meaningAt": 1.3
+      }
+     ],
+     "appOnly": true
+    }
+   ],
+   "checks": [
+    {
+     "q": "Где сегодня хранится Мшо Чарынтир?",
+     "q_en": "Where is the Homiliary of Mush kept today?",
+     "opts": [
+      "В Матенадаране",
+      "В крепости Эребуни",
+      "В Британском музее"
+     ],
+     "opts_en": [
+      "In the Matenadaran",
+      "At the Erebuni fortress",
+      "In the British Museum"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Почему, по преданию, книгу разделили?",
+     "q_en": "Why, in the story, was the book split?",
+     "opts": [
+      "Целиком она была слишком тяжёлой",
+      "Чтобы продать по частям",
+      "Чтобы переписать быстрее"
+     ],
+     "opts_en": [
+      "It was too heavy to carry whole",
+      "To sell it in parts",
+      "To copy it faster"
+     ],
+     "a": 0
+    }
+   ]
+  }
+ ],
+ "upcoming": [
+  {
+   "n": 1,
+   "emoji": "🏺",
+   "title": "Город старше Рима",
+   "title_en": "A city older than Rome",
+   "era": "782 до н. э.",
+   "era_en": "782 BC"
+  },
+  {
+   "n": 3,
+   "emoji": "👑",
+   "title": "Тигран: от моря до моря",
+   "title_en": "Tigran: from sea to sea",
+   "era": "I век до н. э.",
+   "era_en": "1st century BC"
+  },
+  {
+   "n": 4,
+   "emoji": "⛪",
+   "title": "Вера и новые слова",
+   "title_en": "Faith and new words",
+   "era": "301 год",
+   "era_en": "The year 301"
+  },
+  {
+   "n": 6,
+   "emoji": "📚",
+   "title": "Королева переводов",
+   "title_en": "The queen of translations",
+   "era": "V век",
+   "era_en": "5th century"
+  },
+  {
+   "n": 7,
+   "emoji": "🛡️",
+   "title": "Аварайр",
+   "title_en": "Avarayr",
+   "era": "451 год",
+   "era_en": "The year 451"
+  },
+  {
+   "n": 9,
+   "emoji": "🖨️",
+   "title": "Первая печатная книга",
+   "title_en": "The first printed book",
+   "era": "1512 год",
+   "era_en": "The year 1512"
+  },
+  {
+   "n": 10,
+   "emoji": "🌍",
+   "title": "Два армянских",
+   "title_en": "Two Armenians",
+   "era": "XIX–XX века",
+   "era_en": "19th–20th century"
+  },
+  {
+   "n": 11,
+   "emoji": "✍️",
+   "title": "Реформа письма",
+   "title_en": "The spelling reform",
+   "era": "1922 год",
+   "era_en": "The year 1922"
+  },
+  {
+   "n": 12,
+   "emoji": "📱",
+   "title": "Мерси, джан!",
+   "title_en": "Mersi, jan!",
+   "era": "Сегодня",
+   "era_en": "Today"
+  }
+ ]
+}

@@ -35,6 +35,7 @@ class MiniGameHost extends StatefulWidget {
     this.difficulty = Difficulty.standard,
     this.skipLabel,
     this.topInset = 64,
+    this.swipeHint = true,
   });
 
   final MiniGameLevel level;
@@ -58,6 +59,9 @@ class MiniGameHost extends StatefulWidget {
 
   /// Space reserved for the feed's top bar.
   final double topInset;
+
+  /// Whether a completed page invites to swipe on (only the feed can be swiped).
+  final bool swipeHint;
 
   @override
   State<MiniGameHost> createState() => _MiniGameHostState();
@@ -278,6 +282,7 @@ class _MiniGameHostState extends State<MiniGameHost> with TickerProviderStateMix
         ),
         if (status == GameStatus.ready)
           _IntroOverlay(
+            swipeHint: widget.swipeHint,
             level: level,
             controller: _controller,
             completed: widget.completed,
@@ -619,8 +624,9 @@ class _Blur extends StatelessWidget {
 }
 
 class _IntroOverlay extends StatelessWidget {
-  const _IntroOverlay({required this.level, required this.controller, required this.completed, required this.onStart});
+  const _IntroOverlay({required this.level, required this.controller, required this.completed, required this.onStart, required this.swipeHint});
 
+  final bool swipeHint;
   final MiniGameLevel level;
   final MiniGameController controller;
   final bool completed;
@@ -689,8 +695,8 @@ class _IntroOverlay extends StatelessWidget {
               Text(tr('✓ Пройдено', '✓ Completed'), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: pal.success)),
               const SizedBox(height: 14),
               JuicyButton(label: tr('Сыграть ещё (тренировка)', 'Play again (practice)'), icon: Icons.replay_rounded, onTap: onStart, fontSize: 17),
-              const SizedBox(height: 18),
-              Text(
+              if (swipeHint) const SizedBox(height: 18),
+              if (swipeHint) Text(
                 tr('Свайпни вверх ↑', 'Swipe up ↑'),
                 style: TextStyle(color: pal.textMuted, fontSize: 16, fontWeight: FontWeight.w600),
               ).animate(onPlay: (c) => c.repeat(reverse: true)).moveY(begin: 0, end: -8, duration: 600.ms),

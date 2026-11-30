@@ -23,11 +23,13 @@ DST = os.path.join(ROOT, "assets")
 CHROMA = {"ui_logo", "ui_coin", "ui_chest", "ui_freeze", "ui_fortress", "ui_qte_button", "ui_panel"}
 
 # Доля полей, срезаемых с каждой стороны (объект нарисован с отступом, а в игре должен заполнять рамку).
-INSET = {"ui_stone_tile": 0.085}
+INSET = {"ui_stone_tile": 0.085, "bgt_mashtots_road": 0.065, "bgt_msho_road": 0.06}  # у двух миниатюр срезается рамка
 
 # (пропорции w:h или None — как есть, максимальная сторона в px, качество webp)
 SPECS = {
     "bg_": ((9, 16), 1920, 82),
+    "bgt_": ((9, 16), 1600, 80),  # фоны Театра языка
+    "th_": (None, 768, 86),       # спрайты Театра языка (хромакей)
     "char_": ((1, 1), 768, 85),
     "meme_": ((1, 1), 768, 84),
     "pop_": ((1, 1), 256, 88),
@@ -85,7 +87,7 @@ def process(key, path):
     ratio, max_side, quality = spec_for(key)
     img = Image.open(path)
     img.load()
-    if key in CHROMA:
+    if key in CHROMA or key.startswith("th_"):
         img = chroma_key(img)
     else:
         img = img.convert("RGB")
@@ -107,7 +109,7 @@ def process(key, path):
     out = os.path.join(out_dir, key + ".webp")
     img.save(out, "WEBP", quality=quality, method=6)
     print("%-24s %4dx%-4d %4d КБ%s" % (key, img.width, img.height, os.path.getsize(out) // 1024,
-                                       "  (альфа)" if key in CHROMA else ""))
+                                       "  (альфа)" if img.mode == "RGBA" else ""))
 
 
 def main():

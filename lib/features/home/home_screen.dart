@@ -26,6 +26,7 @@ import '../meta/player_state.dart';
 import '../path/path_screen.dart';
 import '../path/unit_screen.dart';
 import '../progress/progress_screen.dart';
+import '../theater/theater_screen.dart';
 import '../vocab/vocab_hub_screen.dart';
 import '../vocab/vocab_state.dart';
 import '../../core/l10n/l10n.dart';
@@ -192,6 +193,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(end: 1.03, duration: 900.ms),
                   const SizedBox(height: 14),
                   const _VocabButton(),
+                  const SizedBox(height: 10),
+                  JuicyButton(
+                    label: tr('Театр языка', 'Language Theatre'),
+                    icon: Icons.theater_comedy_rounded,
+                    gradient: const LinearGradient(colors: [Color(0xFF8E5BC0), Color(0xFF5B3A8E)]),
+                    shadow: const Color(0xFF3A2362),
+                    textColor: Colors.white,
+                    fontSize: 16,
+                    height: 50,
+                    padding: 12,
+                    expand: true,
+                    onTap: () => Navigator.of(context).push(fadeRoute(const TheaterScreen())),
+                  ),
                   const SizedBox(height: 10),
                   Row(
                     children: [

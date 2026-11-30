@@ -9,6 +9,7 @@ import 'core/assets/asset_registry.dart';
 import 'features/meta/player_state.dart';
 import 'features/vocab/vocab_state.dart';
 import 'games/games.dart';
+import 'theater/play.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,6 +21,7 @@ Future<void> main() async {
   await Hive.openBox(kPlayerBox);
   await Hive.openBox(kVocabBox);
   await AssetRegistry.init();
+  await TheaterData.load();
   registerBuiltInGames();
 
   runApp(const ProviderScope(child: AybBenApp()));

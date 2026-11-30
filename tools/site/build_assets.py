@@ -68,6 +68,15 @@ def trim(img, pad=8):
     return img.crop((max(0, l - pad), max(0, t - pad), min(img.width, r + pad), min(img.height, b + pad)))
 
 
+def theater():
+    """Афиши Театра языка из его фонов (4:5)."""
+    for play, key in (("persian", "bgt_persian_court"), ("mashtots", "bgt_mashtots_cell"), ("msho", "bgt_msho_monastery")):
+        img = Image.open(os.path.join(ASSETS, "theater", key + ".webp"))
+        h = round(img.width * 1.25)
+        y = (img.height - h) // 2
+        save(img.crop((0, y, img.width, y + h)), "theater-%s.webp" % play, 520, 82)
+
+
 def art():
     hero = Image.open(os.path.join(SRC, "hero.jpg")).convert("RGB")
     save(hero, "hero.webp", quality=82)
@@ -165,4 +174,5 @@ def data():
 
 if __name__ == "__main__":
     art()
+    theater()
     data()

@@ -22,7 +22,7 @@ void main() {
     expect(levels, hasLength(6));
     expect(levels.whereType<WordBattleLevel>(), hasLength(3));
     expect(levels.whereType<ReactionLevel>(), hasLength(3));
-    expect(MiniGameRegistry.all, hasLength(6));
+    expect(MiniGameRegistry.all, hasLength(7));
   });
 
   test('every battle word only uses real alphabet letters', () {
